@@ -29,6 +29,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate app JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", source, flags=re.IGNORECASE)
+          if not scripts:
+              raise SystemExit("No inline application script found.")
+          Path("/tmp/darts-wm-app.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/darts-wm-app.js
       - name: Fetch and parse Darts1 results
         run: python scripts/refresh_results.py --output live-results.json
       - name: Save result changes
