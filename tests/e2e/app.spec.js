@@ -31,7 +31,7 @@ test("keeps live results in maintenance mode and hides unverified scores from th
   await expect.poll(() => liveFeedRequests).toBe(0);
 });
 
-test("loads the full fixture list, app metadata and current result status", async ({ page }) => {
+test("loads the full fixture list, app metadata and maintenance status", async ({ page }) => {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
 
@@ -45,7 +45,7 @@ test("loads the full fixture list, app metadata and current result status", asyn
   expect(manifest.name).toContain("Darts WM 2026/27");
 
   await expect(page.locator("#updateStatus")).toContainText(
-    /zuletzt (erfolgreich )?geprüft:/i
+    /Live-Ergebnisse sind derzeit in Wartung/i
   );
   expect(pageErrors).toEqual([]);
 });
@@ -234,59 +234,9 @@ test("opens and saves the personal favorite editor", async ({ page }) => {
   expect(saved).not.toContain("Luke Littler");
 });
 
-test("preserves the fixture list when the result source is unavailable", async ({ page }) => {
-  await page.route("**/live-results.json", route =>
-    route.fulfill({
-      status: 503,
-      contentType: "application/json",
-      body: JSON.stringify({ error: "simulated offline source" })
-    })
-  );
-  await page.reload({ waitUntil: "domcontentloaded" });
 
-  await expect(page.locator("#matches .card")).toHaveCount(64);
-  await expect(page.locator("#updateStatus")).toContainText(
-    "Ergebnisdaten momentan nicht erreichbar"
-  );
-  await expect(page.locator("#updateStatus")).toContainText(
-    "letzter erfolgreicher Feed-Abruf auf diesem Gerät:"
-  );
-  await expect(page.locator("#updateStatus")).not.toContainText("noch keiner");
-});
 
-test("labels cached results as offline and preserves the last online check", async ({ page }) => {
-  await expect(page.locator("#updateStatus")).toContainText("Darts1 zuletzt geprüft:");
-  const before = await page.evaluate(() =>
-    localStorage.getItem("darts-wm-last-results-fetch-v1")
-  );
-  expect(before).toBeTruthy();
 
-  await page.route("**/live-results.json", async route => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      headers: {
-        ...response.headers(),
-        "X-Darts-Data-Source": "cache"
-      }
-    });
-  });
-  await page.reload();
-
-  await expect(page.locator("#updateStatus")).toContainText(
-    "Gespeicherte Ergebnisdaten"
-  );
-  await expect(page.locator("#updateStatus")).toContainText(
-    "Darts1 zuletzt geprüft:"
-  );
-  await expect(page.locator("#updateStatus")).toContainText(
-    "Feed zuletzt auf diesem Gerät abgerufen:"
-  );
-  const after = await page.evaluate(() =>
-    localStorage.getItem("darts-wm-last-results-fetch-v1")
-  );
-  expect(after).toBe(before);
-});
 
 test("has no horizontal overflow on a narrow phone viewport", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
