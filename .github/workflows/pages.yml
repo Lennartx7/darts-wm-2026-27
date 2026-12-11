@@ -42,7 +42,12 @@ jobs:
           PY
           node --check /tmp/darts-wm-app.js
           node --check sw.js
-          python -m py_compile scripts/check_integrity.py scripts/refresh_results.py
+          python - <<'PY'
+          from pathlib import Path
+          for filename in ("scripts/check_integrity.py", "scripts/refresh_results.py"):
+              compile(Path(filename).read_text(encoding="utf-8"), filename, "exec")
+              print(f"Syntax OK: {filename}")
+          PY
       - name: Fetch and parse Darts1 results
         run: python scripts/refresh_results.py --output live-results.json
       - name: Validate fixture and result integrity
