@@ -132,7 +132,7 @@ def main() -> None:
         'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
         "button.dataset.player", "toggleProfileFavorite",
         "Quelle zuletzt erfolgreich geprüft:", "darts-wm-last-results-fetch-v1",
-        "Offline · gespeicherte Ergebnisse geladen",
+        "Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf",
         "const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
         "darts-wm-published-app-version-v1",
         "aria-pressed",
