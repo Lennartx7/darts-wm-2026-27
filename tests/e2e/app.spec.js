@@ -111,6 +111,7 @@ test("preserves the fixture list when the result source is unavailable", async (
 });
 
 test("labels cached results as offline and preserves the last online check", async ({ page }) => {
+  await expect(page.locator("#updateStatus")).toContainText("Quelle zuletzt erfolgreich geprüft:");
   const before = await page.evaluate(() =>
     localStorage.getItem("darts-wm-last-results-fetch-v1")
   );
