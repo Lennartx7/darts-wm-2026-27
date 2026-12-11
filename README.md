@@ -1,44 +1,67 @@
-# Darts WM 2026/27 – gemeinsame App mit persönlichen Favoriten
+# Darts WM 2026/27
 
-Installierbare, mobil optimierte Web-App für alle Darts-WM-Fans. Alle nutzen denselben Spielplan und wählen ihre Favoriten unabhängig voneinander.
+Die installierbare Darts-WM-Begleit-App für den gemeinsamen Spielplan, persönliche Favoriten und die laufende Turnierverfolgung.
 
-## Enthalten
-- Vollständiger Spielplan für alle Besucher (alle 64 Erstrundenpartien; kommende Runden werden nach den Ergebnissen konkretisiert)
-- Individuell auswählbare Favoritenliste mit allen 128 Teilnehmern
-- Favoriten werden pro Gerät lokal gespeichert; dieselbe App-URL kann mit Freunden geteilt werden
-- Pflichtspiele und zusätzliche Highlights
-- Filter nach Favoriten, Highlights, offenen Spielen, Datum und Suche
-- Mögliche Paarungen der zweiten Runde, ausdrücklich vorläufig
-- Session-Startzeiten der späteren Runden
-- Spiele abhaken und Sieger manuell eintragen
-- Kalenderexport mit Erinnerungen
-- Lokale Speicherung persönlicher Markierungen
-- PWA-Manifest und Offline-Grundfunktionen
+**App öffnen:** https://lennartx7.github.io/darts-wm-2026-27/
+
+## Was die App kann
+
+- Der vollständige Spielplan mit allen 64 Erstrundenpartien und den vorläufigen Paarungen der zweiten Runde.
+- Persönliche Favoriten aus allen 128 Teilnehmern. Jeder Besucher wählt unabhängig auf seinem eigenen Gerät.
+- Spielerprofile direkt aus einer Begegnung heraus: Turnierpartien, mögliche nächste Begegnungen und bestätigte Qualifikation, sobald Ergebnisse vorliegen.
+- Filter nach Favoriten, Highlights, offenen Spielen, Datum und Spielersuche.
+- Ergebnisse und Satzstände der 64 Erstrundenpartien aus dem veröffentlichten Darts1-Ergebnisfeed.
+- Set-Formate je Runde, Kalenderexport und lokale Markierungen.
+- Installierbare PWA mit automatischer Versionsprüfung und Offline-Grundfunktionen.
+
+## Installation
+
+**iPhone / iPad:** App-Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → Hinzufügen.
+
+**Android:** App-Adresse in Chrome öffnen → Menü → „App installieren“ oder „Zum Startbildschirm hinzufügen“.
+
+Alle Besucher verwenden denselben öffentlichen Spielplan. Favoriten, Markierungen und manuell gespeicherte Notizen bleiben auf dem jeweiligen Gerät und werden nicht zwischen Freunden synchronisiert. Eine Registrierung ist nicht erforderlich.
+
+## Daten und Aktualisierung
+
+- GitHub Actions ruft Darts1 ungefähr alle 15 Minuten ab und aktualisiert den Ergebnisfeed nur bei tatsächlichen Änderungen.
+- Die App fragt die Ergebnisdaten während der Nutzung ungefähr alle 5 Minuten ab.
+- Die automatische Ergebniszuordnung deckt aktuell die 64 Erstrundenpartien ab. Mit deren Siegern werden bekannte Teilnehmer der zweiten Runde ergänzt.
+- Ergebnisse späterer Runden werden nicht als automatisch verifiziert ausgegeben. Vorläufige Paarungen und Session-Startzeiten sind entsprechend gekennzeichnet.
+- Die Statusanzeige unterscheidet den letzten erfolgreichen Online-Abruf von der letzten tatsächlichen Ergebnisänderung. Bei einem fehlgeschlagenen Abruf bleibt der letzte gültige Stand erhalten und wird als gespeicherte Daten gekennzeichnet.
+- Die App-Version wird während der Nutzung regelmäßig geprüft. Ein neuer veröffentlichter Stand wird automatisch neu geladen, sobald das Gerät online ist.
+- Anwurfzeiten können sich durch längere vorherige Spiele verschieben. Der Ergebnisabruf ist kein sekundengenauer Live-Ticker.
+- Push-Mitteilungen sind nicht aktiviert.
+
+Quellen: [Darts1 – Spielplan](https://www.darts1.de/dart-wm/dart-wm-startzeiten.php) · [Darts1 – Ergebnisse](https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php) · [PDC](https://www.pdc.tv/).
+
+## Qualität und Entwicklung
+
+Die Produkt- und Designleitlinien liegen in `PRODUCT.md` und `DESIGN.md`. Die Repository-Arbeitsregeln stehen in `AGENTS.md`.
+
+Bei normalen Codeänderungen prüft GitHub Actions vor der Veröffentlichung:
+
+- JavaScript- und Service-Worker-Syntax sowie Spielplan-, Spieler-, Paarungs- und Ergebnisintegrität.
+- Playwright-Browserabläufe auf Desktop-Chromium, mobilem Chromium und iPhone-großem WebKit.
+- Accessibility mit axe-core auf dem Spielplan und im Spielerprofil.
+- Den Impeccable-Detektor auf Designprobleme. Neue Findings blockieren die Veröffentlichung.
+
+Die Browserprüfungen decken unter anderem Spielplan, Filter, Spielerprofile, Favoriten, Tastaturbedienung, mobile Breite, Fehlerzustände und Offline-Wiederherstellung ab.
+
+### Lokale Entwicklungstests
+
+Node.js 22 oder neuer und Python 3 werden benötigt:
+
+```bash
+npm install
+npx playwright install --with-deps chromium webkit
+npm run test:e2e
+npx impeccable@4.13.6 detect --json index.html
+python scripts/check_integrity.py
+```
+
+Die Testpakete und Impeccable sind Entwicklungswerkzeuge und werden nicht in die öffentliche PWA geladen. Die produktive App bleibt eine schlanke statische Website auf GitHub Pages.
 
 ## Veröffentlichung
-GitHub Actions veröffentlicht die statische Website über GitHub Pages bei jedem Push auf `main`.
 
-App-Adresse: https://lennartx7.github.io/darts-wm-2026-27/
-
-Falls Pages für das Repository noch nicht aktiviert ist: **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen.
-
-## iPhone-Installation
-1. Veröffentlichte HTTPS-Adresse in Safari öffnen.
-2. Auf „Teilen“ tippen.
-3. „Zum Home-Bildschirm“ wählen.
-4. „Hinzufügen“ tippen.
-
-## Automatische Ergebnisse
-- GitHub Actions ruft die veröffentlichte Darts1-Ergebnisseite ungefähr alle 15 Minuten ab.
-- Die Tabelle wird lokal im Workflow in ein JSON-Format umgewandelt; dafür ist kein kostenpflichtiger API-Dienst erforderlich.
-- Die App lädt den letzten veröffentlichten Ergebnisstand beim Öffnen und während der Nutzung erneut.
-- Abgeschlossene Erstrundenpartien zeigen den Satzstand und den Sieger; daraus werden bekannte Teilnehmer der zweiten Runde ergänzt.
-- Neue Daten werden nur dann im Repository gespeichert, wenn sich die Ergebnisse tatsächlich geändert haben.
-- Vor jeder Veröffentlichung prüft ein Integritätstest alle 64 Erstrundenpartien, 128 Teilnehmer, 32 Zweitrundenpartien und die eindeutige Zuordnung aller 64 Ergebnisdatensätze.
-- Ändert Darts1 die Tabellenstruktur oder ist die Seite vorübergehend nicht erreichbar, bleibt der letzte gültige Datenstand erhalten.
-
-Die Quelle ist die öffentlich sichtbare Ergebnisübersicht von Darts1. Die Anwurfzeiten können sich durch längere vorherige Spiele verschieben. Der Abruf ist kein sekundengenauer Live-Ticker. Push-Benachrichtigungen benötigen weiterhin einen separaten Push-Dienst und sind nicht aktiviert.
-
-Der Service Worker hält den letzten Ergebnisstand auch für den Offline-Fall vor.
-
-Quelle für Spielplan und Startzeiten: https://www.darts1.de/dart-wm/dart-wm-startzeiten.php
+Ein Push auf `main` durchläuft zuerst die Qualitätsprüfung und wird anschließend über GitHub Pages veröffentlicht. Der geplante 15-Minuten-Ergebnisabruf führt die Ergebnis- und Integritätsprüfung erneut aus, ohne die vollständigen Browserprüfungen jedes Mal zu starten.
