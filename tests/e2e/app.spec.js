@@ -166,6 +166,38 @@ test("shows live set scores and recent finished matches in the dedicated live vi
   await expect(page.locator("#liveFeedNote")).toContainText("Darts1");
 });
 
+test("shows live and finished set scores directly in the schedule cards", async ({ page }) => {
+  await page.route("**/live-results.json", route =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        status: "ok",
+        checkedAt: "2026-12-11T18:00:00Z",
+        matches: [
+          { matchNumber: 3, player1: "J.Cullen", player2: "T.Morris", score1: 2, score2: 1, status: "in_progress" },
+          { matchNumber: 1, player1: "L.Littler", player2: "C.Kist", score1: 3, score2: 1, status: "finished" }
+        ]
+      })
+    })
+  );
+  await page.reload();
+
+  const joeCard = page.locator("#matches .card").filter({ hasText: "Joe Cullen" });
+  await expect(joeCard.locator(".live-score")).toHaveText("2 : 1");
+  await expect(joeCard).toContainText("LIVE");
+  await expect(joeCard).toContainText("Aktueller Satzstand");
+
+  const lukeCard = page.locator("#matches .card").filter({ hasText: "Luke Littler" });
+  await expect(lukeCard.locator(".live-score")).toHaveText("3 : 1");
+  await expect(lukeCard).toContainText("BEENDET");
+  await expect(lukeCard).toContainText("Sieger: Luke Littler");
+
+  await page.locator('#filters [data-filter="important"]').click();
+  await expect(joeCard).toBeVisible();
+  await expect(joeCard.locator(".live-score")).toHaveText("2 : 1");
+});
+
 test("switches between schedule, tournament overview and highlights", async ({ page }) => {
   await page.locator(".tabs [data-view='bracket']").click();
   await expect(page.locator("#view-bracket")).toBeVisible();
