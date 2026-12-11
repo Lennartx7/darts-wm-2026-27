@@ -108,6 +108,17 @@ def main() -> None:
     if len(re.findall(r"""\$\(['"]#refresh['"]\)\.onclick""", source)) != 1:
         fail("The result refresh button must have exactly one click handler.")
 
+    if re.search(r"\${3,}\s*\(", source):
+        fail("Malformed multi-selector helper call detected.")
+    if re.search(r"(?<!\$)\$\([^;\n]{0,180}\)\.forEach", source):
+        fail("A single-element querySelector result is incorrectly used with .forEach().")
+    required_collection_handlers = (
+        "$$('[data-view]').forEach(b=>b.addEventListener",
+        "$$( '#filters button').forEach(b=>b.onclick=()=>{$$( '#filters button').forEach(x=>{",
+    )
+    for required in required_collection_handlers:
+        if required not in source:
+            fail(f"Missing collection-based navigation or filter handler: {required}")
     source_overrides = re.search(r"const SOURCE_NAME_OVERRIDES=\{([^}]*)\};", source)
     if not source_overrides or not re.search(r"""['"]L\.Wen['"]\s*:\s*['"]Lihao Wen['"]""", source_overrides.group(1)):
         fail("The live-results alias L.Wen must map to Lihao Wen in the app.")
