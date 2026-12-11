@@ -43,6 +43,8 @@ jobs:
           node --check /tmp/darts-wm-app.js
       - name: Fetch and parse Darts1 results
         run: python scripts/refresh_results.py --output live-results.json
+      - name: Validate fixture and result integrity
+        run: python scripts/check_integrity.py
       - name: Save result changes
         run: |
           if ! git diff --quiet -- live-results.json; then
