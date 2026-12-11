@@ -125,6 +125,13 @@ def main() -> None:
     if len(first) != 64 or len(second) != 32:
         fail(f"Expected 64 first-round and 32 second-round fixtures; found {len(first)} and {len(second)}.")
 
+    if "fetch('./app-version.json',{cache:'no-store'})" not in source:
+        fail("The app must poll a network-fresh app-version marker.")
+    if "window.__dartsVersionCheck=window.setInterval(checkPublishedVersion,2*60*1000)" not in source:
+        fail("The app version must be checked every two minutes.")
+    if 'url.pathname.endsWith("/app-version.json")' not in Path("sw.js").read_text(encoding="utf-8"):
+        fail("The service worker must fetch the app-version marker network-first.")
+
     # Keep the displayed set formats aligned with the official 2026/27 tournament rules.
     required_formats = (
         "BEST OF 5 SETS · 3 ZUM SIEG",
