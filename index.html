@@ -255,7 +255,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 <nav class="tabs"><button class="active" data-view="plan">Spielplan</button><button data-view="bracket">Turnierbaum</button><button data-view="highlights">Highlights</button><button data-view="more">Mehr</button></nav>
 <section id="view-plan"><div class="toolbar"><input id="search" class="search" placeholder="Spieler oder Gegner suchen …"><select id="day" class="filter"><option value="all">Alle Tage</option></select></div><div class="chips" id="filters"><button data-filter="important">Wichtig für mich</button><button data-filter="favorites">Meine Favoriten</button><button data-filter="highlights">Highlights</button><button class="active" data-filter="all">Alle Spiele</button><button data-filter="open">Noch offen</button></div><div id="matches"></div></section>
 <section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Mögliche Zweitrunden-Paarungen sind vorläufig. Spätere Matchzeiten werden erst mit der offiziellen Ansetzung konkret.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
-<section id="view-highlights" class="hidden"><h2 class="section-title">Die Extra-Highlights</h2><p class="sub">Zusätzliche Begegnungen, die unabhängig von deinen Favoriten interessant sein könnten.</p><div id="highlights"></div><div class="panel"><h3>Auswahlkriterien</h3><p>Bekannte Namen, interessante Außenseiter, große sportliche Konstellationen und besondere Duelle. Die Markierung ist eine redaktionelle Empfehlung, keine Garantie für ein enges Match.</p></div></section>
+<section id="view-highlights" class="hidden"><h2 class="section-title">Die Extra-Highlights</h2><p class="sub">Zusätzliche Begegnungen, die unabhängig von deinen Favoriten interessant sein könnten.</p><div id="highlights"></div><div class="panel"><h3>Auswahlkriterien</h3><p>Die Zusatz-Highlights orientieren sich an der offiziellen PDC-Turniervorschau und ergänzen diese um besondere sportliche oder historische Konstellationen. Die Auswahl ist bewusst großzügig, damit interessante Partien nicht zu schnell herausgefiltert werden. Sie ist eine redaktionelle Orientierung – keine Rangliste und keine Garantie für ein enges Match. Ergebnisse und Sieger ändern diese Auswahl nicht automatisch.</p></div></section>
 <section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" placeholder="Spieler suchen …"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Aktuelle Ergebnisse & Spielplan</h3><p>Die App prüft den veröffentlichten Ergebnisstand regelmäßig. Satzstände und Sieger abgeschlossener Spiele erscheinen automatisch; die möglichen Paarungen der zweiten Runde werden mit den Ergebnissen konkretisiert. Der Datenabruf erfolgt kostenlos ungefähr alle 15 Minuten.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem iPhone installieren</h3><p>In Safari über HTTPS öffnen → Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“. Die App kann anschließend wie eine eigene App gestartet werden.</p><p class="note">Deine Häkchen und eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
 <p class="source">Spielplan und Anwurfzeiten: <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" target="_blank" rel="noopener">Darts1</a> · <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener">Ergebnisse</a> · <a href="https://www.pdc.tv/" target="_blank" rel="noopener">PDC</a>. Alle Zeiten sind deutsche Ortszeit.</p>
 </div><nav class="bottom"><div class="bottominner"><button class="active" data-view="plan"><b>▤</b>Spielplan</button><button data-view="bracket"><b>⌘</b>Turnierbaum</button><button data-view="highlights"><b>✦</b>Highlights</button><button data-view="more"><b>⚙</b>Mehr</button></div></nav><div class="toast" id="toast"></div>
@@ -266,7 +266,7 @@ const FAVORITES_KEY='darts-wm-2027-favorites-v1';
 let FAVORITES=(()=>{try{const saved=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'null');return Array.isArray(saved)?saved.filter(name=>typeof name==='string'):[...DEFAULT_FAVORITES]}catch(e){return [...DEFAULT_FAVORITES]}})();
 const RAW=`r1-01|2026-12-11|20:15|Joe Cullen|Tommy Morris|1|1|Eröffnungsspiel; Tommy Morris war zuletzt Halbfinalist beim Players Championship Finals.
 r1-02|2026-12-11|21:15|Max Hopp|Greg Ritchie|1|0|
-r1-03|2026-12-11|22:15|Luke Littler|Christian Kist|1|0|
+r1-03|2026-12-11|22:15|Luke Littler|Christian Kist|1|1|Titelverteidiger Luke Littler beginnt die Jagd auf den dritten WM-Titel in Folge.
 r1-04|2026-12-11|23:15|Jeffrey de Graaf|David Fidler|1|0|
 r1-05|2026-12-12|13:45|Scott Williams|Jeffrey de Zwaan|1|0|
 r1-06|2026-12-12|14:45|Cameron Menzies|Jack Drayton|1|0|
@@ -282,19 +282,19 @@ r1-15|2026-12-13|15:45|Andrew Gilding|Lok Yin Lee|1|0|
 r1-16|2026-12-13|16:45|Chris Dobey|Cor Dekker|1|0|
 r1-17|2026-12-13|20:15|Madars Razma|Paolo Nebrida|1|0|
 r1-18|2026-12-13|21:15|Lukas Wenig|Vicky Pruim|1|0|
-r1-19|2026-12-13|22:15|Gian van Veen|Fred Krueger|1|0|
-r1-20|2026-12-13|23:15|Gary Anderson|Jurjen van der Velde|1|0|
+r1-19|2026-12-13|22:15|Gian van Veen|Fred Krueger|1|1|Weltmeisterschaftsfinalist und Nummer zwei Gian van Veen eröffnet gegen US-Debütant Fred Krueger.
+r1-20|2026-12-13|23:15|Gary Anderson|Jurjen van der Velde|1|1|Zweifacher Weltmeister Gary Anderson trifft auf den früheren Jugend-WM-Finalisten Jurjen van der Velde.
 r1-21|2026-12-14|20:15|Kim Huybrechts|Haruki Muramatsu|1|0|
 r1-22|2026-12-14|21:15|Rob Cross|Derek Coulson|1|1|Rob Cross ist ein ehemaliger PDC-Weltmeister.
-r1-23|2026-12-14|22:15|Ross Smith|Rusty-Jake Rodriguez|1|0|
+r1-23|2026-12-14|22:15|Ross Smith|Rusty-Jake Rodriguez|1|1|Europameister Ross Smith trifft auf den gefährlichen Österreicher Rusty-Jake Rodriguez.
 r1-24|2026-12-14|23:15|Michael Smith|Brody Klinge|1|0|
 r1-25|2026-12-15|13:45|Justin Hood|Daniel Larsson|1|0|
 r1-26|2026-12-15|14:45|Daryl Gurney|András Borbély|1|0|
 r1-27|2026-12-15|15:45|Alan Soutar|Alexander Merkx|1|0|
-r1-28|2026-12-15|16:45|Ryan Searle|Tom Sykes|1|0|
+r1-28|2026-12-15|16:45|Ryan Searle|Tom Sykes|1|1|Vorjahres-Halbfinalist Ryan Searle gegen Debütant Tom Sykes.
 r1-29|2026-12-15|20:15|Cristo Reyes|Archie Self|1|0|
 r1-30|2026-12-15|21:15|James Hurrell|Charlie Manby|1|0|
-r1-31|2026-12-15|22:15|Jonny Clayton|Joe Hunt|1|0|
+r1-31|2026-12-15|22:15|Jonny Clayton|Joe Hunt|1|1|Premier-League-Sieger Jonny Clayton gegen den erfolgreichen Challenge-Tour-Spieler Joe Hunt.
 r1-32|2026-12-15|23:15|Damon Heta|Anton Östlund|1|0|
 r1-33|2026-12-16|13:45|Sebastian Bialecki|Christian Perez|1|0|
 r1-34|2026-12-16|14:45|Rob Owen|David Cameron|1|0|
@@ -302,29 +302,29 @@ r1-35|2026-12-16|15:45|Kevin Doets|Dawid Herberg|1|0|
 r1-36|2026-12-16|16:45|Josh Rock|Adam Gawlas|1|1|Duell zweier spielstarker Akteure mit Potenzial für hohes Niveau.
 r1-37|2026-12-16|20:15|Karel Sedláček|David Munyua|1|0|
 r1-38|2026-12-16|21:15|Raymond van Barneveld|Gemma Hayter|1|1|Großer Name gegen eine interessante Herausforderin.
-r1-39|2026-12-16|22:15|Luke Humphries|Owen Bates|1|0|
+r1-39|2026-12-16|22:15|Luke Humphries|Owen Bates|1|1|Weltmeister und Nummer vier Luke Humphries startet gegen Owen Bates.
 r1-40|2026-12-16|23:15|Niko Springer|Tom Bissell|1|0|
 r1-41|2026-12-17|13:45|Mensur Suljović|Stef Kosters|1|0|
 r1-42|2026-12-17|14:45|Ritchie Edhouse|Darius Labanauskas|1|0|
 r1-43|2026-12-17|15:45|Dirk van Duijvenbode|Rudie van Staden|1|0|
-r1-44|2026-12-17|16:45|Stephen Bunting|Motomu Sakai|1|0|
+r1-44|2026-12-17|16:45|Stephen Bunting|Motomu Sakai|1|1|Zweifacher WM-Halbfinalist Stephen Bunting trifft auf den japanischen Publikumsliebling Motomu Sakai.
 r1-45|2026-12-17|20:15|Bradley Brooks|Paul Krohne|1|0|
 r1-46|2026-12-17|21:15|Jermaine Wattimena|Jesús Salate|1|0|
-r1-47|2026-12-17|22:15|Gerwyn Price|Raymond Smith|1|0|
+r1-47|2026-12-17|22:15|Gerwyn Price|Raymond Smith|1|1|Weltmeister Gerwyn Price trifft auf ANZ-Premier-League-Sieger Raymond Smith.
 r1-48|2026-12-17|23:15|Ricky Evans|Darryl Pilgrim|1|0|
 r1-49|2026-12-18|13:45|Brendan Dolan|Ryuta Arihara|1|0|
 r1-50|2026-12-18|14:45|Ryan Joyce|Leon Weber|1|0|
-r1-51|2026-12-18|15:45|Peter Wright|Henry Coates|1|0|
+r1-51|2026-12-18|15:45|Peter Wright|Henry Coates|1|1|Zweifacher Weltmeister Peter Wright gegen das aufstrebende Talent Henry Coates.
 r1-52|2026-12-18|16:45|Martin Schindler|Mario Vandenbogaerde|1|0|
 r1-53|2026-12-18|20:15|Mickey Mansell|Cam Crabtree|1|0|
 r1-54|2026-12-18|21:15|Keane Barry|Fallon Sherrock|1|0|
-r1-55|2026-12-18|22:15|Michael van Gerwen|José Marques|1|0|
+r1-55|2026-12-18|22:15|Michael van Gerwen|José Marques|1|1|Dreifacher Weltmeister Michael van Gerwen beginnt seine Titelmission gegen Jose Marques.
 r1-56|2026-12-18|23:15|William O'Connor|Lihao Wen|1|0|
 r1-57|2026-12-19|13:45|Richard Veenstra|Man Lok Leung|1|0|
 r1-58|2026-12-19|14:45|Dave Chisnall|Lisa Ashton|1|1|Bekannte Namen mit besonderem Duellcharakter.
 r1-59|2026-12-19|15:45|Krzysztof Ratajski|Jim Long|1|0|
 r1-60|2026-12-19|16:45|Danny Noppert|Brayden Hall|1|0|
-r1-61|2026-12-19|20:15|Mike De Decker|Nitin Kumar|1|0|
+r1-61|2026-12-19|20:15|Mike De Decker|Nitin Kumar|1|1|Mike De Decker gegen Nitin Kumar – der indische Darts-Pionier steht im Fokus.
 r1-62|2026-12-19|21:15|Ricardo Pietreczko|Daniel Klose|1|0|
 r1-63|2026-12-19|22:15|Nathan Aspinall|Jimmy van Schie|1|1|Aspinall ist ein etablierter Topspieler; van Schie ist ein reizvoller Herausforderer.
 r1-64|2026-12-19|23:15|Luke Woodhouse|Ben Robb|1|0|
