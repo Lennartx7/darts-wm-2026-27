@@ -726,7 +726,7 @@ async function loadLiveResults(manual){
       const dateText=changed&&!Number.isNaN(changed.getTime())?changed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht angegeben';
       const checkedText=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'auf diesem Gerät nicht gespeichert';
       if(loadedFromCache){
-        setUpdateStatus('Offline · gespeicherte Ergebnisse geladen · letzter erfolgreicher Online-Abruf: '+checkedText+' · letzte Ergebnisänderung: '+dateText);
+        setUpdateStatus('Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf · letzter erfolgreicher Online-Abruf: '+checkedText+' · letzte Ergebnisänderung: '+dateText);
       }else{
         setUpdateStatus('Quelle zuletzt erfolgreich geprüft: '+checkedText+' · letzte Ergebnisänderung: '+dateText+' · automatischer Abruf ca. alle 15 Minuten');
       }
