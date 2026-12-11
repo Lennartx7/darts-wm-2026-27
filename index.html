@@ -297,9 +297,9 @@ html{-webkit-tap-highlight-color:rgba(197,245,139,.18)}
 </main>
 <p class="source">Spielplan und Anwurfzeiten: <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" target="_blank" rel="noopener">Darts1</a> · <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener">Ergebnisse</a> · <a href="https://www.pdc.tv/" target="_blank" rel="noopener">PDC</a>. Alle Zeiten sind deutsche Ortszeit.</p>
 </div><nav class="bottom" aria-label="Mobile Hauptnavigation"><div class="bottominner"><button class="active" data-view="plan"><b>▤</b>Spielplan</button><button data-view="bracket"><b>⌘</b>Turnierverlauf</button><button data-view="highlights"><b>✦</b>Highlights</button><button data-view="more"><b>⚙</b>Mehr</button></div></nav><div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="profile-modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+<div class="profile-modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" aria-describedby="playerSummary">
   <button class="profile-scrim" type="button" aria-label="Spielerprofil schließen" data-close-profile tabindex="-1"></button>
-  <section class="profile-sheet" aria-describedby="playerSummary">
+  <section class="profile-sheet">
     <div class="profile-head"><span class="profile-eyebrow">SPIELERPROFIL · DARTS-WM 2026/27</span><button class="profile-close" id="closePlayerProfile" type="button" aria-label="Spielerprofil schließen" data-close-profile>×</button></div>
     <h2 class="profile-title" id="playerTitle"></h2>
     <p class="profile-summary" id="playerSummary"></p>
@@ -614,7 +614,7 @@ function card(m){
   el.innerHTML='<div class="meta"><span class="time">'+escapeHtml(m.time)+' UHR · '+(m.round===1?'1. RUNDE':'2. RUNDE')+'</span>'+tag+'</div>'+
     '<div class="format-note">BEST OF 5 SETS · 3 ZUM SIEG</div>'+
     '<div class="versus"><div class="player">'+playerMarkup(participants.a)+'</div><div class="'+scoreClass+'">'+scoreText+'</div><div class="player right">'+playerMarkup(participants.b)+'</div></div>'+
-    '<div class="foot"><small>'+escapeHtml(footText)+'</small><div><button class="mini '+(done?'done':'')+'" data-seen>'+(done?'✓ Gesehen':'Gesehen')+'</button> <button class="mini" data-open aria-label="Weitere Spieldetails anzeigen" aria-expanded="'+(state[m.id]?.open?'true':'false')+'">Details</button></div></div>'+
+    '<div class="foot"><small>'+escapeHtml(footText)+'</small><div><button class="mini '+(done?'done':'')+'" data-seen>'+(done?'✓ Gesehen':'Gesehen')+'</button> <button class="mini" data-open aria-label="Details anzeigen" aria-expanded="'+(state[m.id]?.open?'true':'false')+'">Details</button></div></div>'+
     '<div class="detail"><p class="note">'+escapeHtml(note)+'</p><label class="note" for="winner-'+escapeHtml(m.id)+'">Sieger eintragen</label><select id="winner-'+escapeHtml(m.id)+'" data-winner '+(canChooseWinner?'':'disabled')+'><option value="">Ergebnis / Sieger wählen …</option><option>'+escapeHtml(participants.a)+'</option><option>'+escapeHtml(participants.b)+'</option></select><p><button class="mini" data-clear>Status löschen</button></p></div>';
   el.querySelectorAll('[data-player]').forEach(button=>button.addEventListener('click',()=>openPlayerProfile(button.dataset.player)));
   el.querySelector('[data-seen]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].status=status(m)==='seen'?'open':'seen';save();render()};
