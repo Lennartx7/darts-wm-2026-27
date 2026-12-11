@@ -1,0 +1,138 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+});
+
+test("loads the full fixture list, app metadata and current result status", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+
+  await expect(page).toHaveTitle(/Darts WM 2026\/27/);
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+
+  const manifestResponse = await page.request.get("/manifest.webmanifest");
+  expect(manifestResponse.ok()).toBeTruthy();
+  const manifest = await manifestResponse.json();
+  expect(manifest.display).toBe("standalone");
+  expect(manifest.name).toContain("Darts WM 2026/27");
+
+  await expect(page.locator("#updateStatus")).toContainText(
+    /zuletzt (erfolgreich )?geprüft:/i
+  );
+  expect(pageErrors).toEqual([]);
+});
+
+test("searches players and filters the schedule by date", async ({ page }) => {
+  const search = page.locator("#search");
+  await search.fill("Luke Littler");
+  await expect(page.locator("#matches .card")).toHaveCount(1);
+  await expect(page.locator("#matches")).toContainText("Luke Littler");
+
+  await search.fill("");
+  await page.locator("#day").selectOption("2026-12-11");
+  await expect(page.locator("#matches .card")).toHaveCount(4);
+});
+
+test("opens a player profile and saves a personal favorite", async ({ page }) => {
+  await page.locator('#matches [data-player="Joe Cullen"]').click();
+
+  const dialog = page.locator("#playerModal");
+  await expect(dialog).toBeVisible();
+  await expect(page.locator("#playerTitle")).toHaveText("Joe Cullen");
+  await expect(page.locator("#playerMatches .profile-match")).toHaveCount(2);
+  await expect(page.locator("#playerSummary")).toContainText(
+    "noch nicht als Favorit markiert"
+  );
+
+  const favoriteButton = page.locator("#toggleFavorite");
+  await expect(favoriteButton).toHaveText("☆ Zu meinen Favoriten hinzufügen");
+  await favoriteButton.click();
+  await expect(favoriteButton).toHaveText("★ Aus meinen Favoriten entfernen");
+
+  const savedFavorites = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
+  );
+  expect(savedFavorites).toContain("Joe Cullen");
+});
+
+test("keeps the player profile keyboard accessible", async ({ page }) => {
+  const trigger = page.locator('#matches [data-player="Joe Cullen"]');
+  await trigger.click();
+
+  const dialog = page.locator("#playerModal");
+  const closeButton = page.locator("#closePlayerProfile");
+  const favoriteButton = page.locator("#toggleFavorite");
+
+  await expect(dialog).toBeVisible();
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await expect(favoriteButton).toBeFocused();
+
+  await page.keyboard.press("Tab");
+  await expect(closeButton).toBeFocused();
+
+  await page.keyboard.press("Shift+Tab");
+  await expect(favoriteButton).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+test("switches between schedule, tournament overview and highlights", async ({ page }) => {
+  await page.locator(".tabs [data-view='bracket']").click();
+  await expect(page.locator("#view-bracket")).toBeVisible();
+  await expect(page.locator("#view-bracket")).toContainText("Runde 2");
+
+  await page.locator(".tabs [data-view='highlights']").click();
+  await expect(page.locator("#view-highlights")).toBeVisible();
+  await expect(page.locator("#view-highlights .card").first()).toBeVisible();
+
+  await page.locator(".tabs [data-view='plan']").click();
+  await expect(page.locator("#view-plan")).toBeVisible();
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+});
+
+test("preserves the fixture list when the result source is unavailable", async ({ page }) => {
+  await page.route("**/live-results.json", route => route.abort());
+  await page.reload();
+
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+  await expect(page.locator("#updateStatus")).toContainText(
+    "Ergebnisdaten momentan nicht erreichbar"
+  );
+  await expect(page.locator("#updateStatus")).toContainText(
+    "letzter erfolgreicher Abruf: noch keiner"
+  );
+});
+
+test("has no horizontal overflow on a narrow phone viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+
+  const searchFontSize = await page.locator("#search").evaluate(element =>
+    Number.parseFloat(getComputedStyle(element).fontSize)
+  );
+  expect(searchFontSize).toBeGreaterThanOrEqual(16);
+});
+
+test("passes automated accessibility checks on the schedule and player profile", async ({ page }) => {
+  const homeAudit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(homeAudit.violations).toEqual([]);
+
+  await page.locator('#matches [data-player="Joe Cullen"]').click();
+  const profileAudit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(profileAudit.violations).toEqual([]);
+});
