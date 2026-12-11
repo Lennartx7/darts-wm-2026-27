@@ -90,10 +90,10 @@ jobs:
           import re
           from pathlib import Path
           source = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", source, flags=re.IGNORECASE)
+          scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", source, flags=re.IGNORECASE)
           if not scripts:
               raise SystemExit("No inline application script found.")
-          Path("/tmp/darts-wm-app.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/darts-wm-app.js").write_text("\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/darts-wm-app.js
           node --check sw.js
@@ -121,7 +121,7 @@ jobs:
       - name: Generate app version marker
         run: |
           VERSION=$(cat index.html sw.js | sha256sum | cut -d' ' -f1)
-          printf '{"version":"%s"}\\n' "$VERSION" > app-version.json
+          printf '{"version":"%s"}\n' "$VERSION" > app-version.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
