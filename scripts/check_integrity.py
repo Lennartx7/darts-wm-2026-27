@@ -125,6 +125,19 @@ def main() -> None:
     if len(first) != 64 or len(second) != 32:
         fail(f"Expected 64 first-round and 32 second-round fixtures; found {len(first)} and {len(second)}.")
 
+    # Keep the displayed set formats aligned with the official 2026/27 tournament rules.
+    required_formats = (
+        "BEST OF 5 SETS · 3 ZUM SIEG",
+        "Best of 5 Sets · 3 zum Sieg",
+        "Best of 7 Sets · 4 zum Sieg",
+        "Best of 9 Sets · 5 zum Sieg",
+        "Best of 11 Sets · 6 zum Sieg",
+        "Best of 13 Sets · 7 zum Sieg",
+    )
+    for label in required_formats:
+        if label not in source:
+            fail(f"Missing tournament format label: {label}")
+
     occurrences = Counter(name for row in first for name in (row["a"], row["b"]))
     players = sorted(occurrences)
     if len(players) != 128 or any(count != 1 for count in occurrences.values()):
