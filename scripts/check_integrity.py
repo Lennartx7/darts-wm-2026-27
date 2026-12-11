@@ -142,7 +142,7 @@ def main() -> None:
     ):
         if required not in source:
             fail(f"Missing player-profile or status-refresh feature: {required}")
-    if '<button data-view="bracket">Turnierverlauf</button>' not in source:
+    if '<button data-view="bracket" aria-pressed="false">Turnierverlauf</button>' not in source:
         fail("The navigation must not label the current round overview as a full bracket.")
 
     if "fetch('./app-version.json',{cache:'no-store'})" not in source:
