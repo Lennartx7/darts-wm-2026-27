@@ -451,7 +451,7 @@ function card(m){
   const liveFinished=!!live&&live.status==='finished';
   const liveInProgress=!!live&&live.status==='in_progress';
   const done=status(m)==='seen';
-  const winner=state[m.id]?.winner||(liveFinished?live.winner:null);
+  const winner=liveFinished?live.winner:(state[m.id]?.winner||null);
   let tag='';
   if(m.round===2){
     tag='<span class="tag poss">'+(participants.qualified===2?'Begegnung bestätigt':participants.qualified===1?'Ein Spieler qualifiziert':'Mögliche Paarung')+'</span>';
@@ -478,10 +478,11 @@ function card(m){
   const el=document.createElement('article');
   el.className='card '+(isFavorite(m)?'favorite ':'')+(isHighlight(m)?'highlight ':'')+(state[m.id]?.open?'open':'');
   const note=m.round===2&&participants.qualified>0?footText:(m.notes||'Darts-WM · Geplante Anwurfzeit laut veröffentlichtem Spielplan.');
+  const canChooseWinner=m.round===1?!liveFinished:participants.qualified===2;
   el.innerHTML='<div class="meta"><span class="time">'+escapeHtml(m.time)+' UHR · '+(m.round===1?'1. RUNDE':'2. RUNDE')+'</span>'+tag+'</div>'+
     '<div class="versus"><div class="player">'+escapeHtml(participants.a)+'</div><div class="'+scoreClass+'">'+scoreText+'</div><div class="player right">'+escapeHtml(participants.b)+'</div></div>'+
     '<div class="foot"><small>'+escapeHtml(footText)+'</small><div><button class="mini '+(done?'done':'')+'" data-seen>'+(done?'✓ Gesehen':'Gesehen')+'</button> <button class="mini" data-open>•••</button></div></div>'+
-    '<div class="detail"><p class="note">'+escapeHtml(note)+'</p><label class="note">Sieger eintragen</label><select data-winner><option value="">Ergebnis / Sieger wählen …</option><option>'+escapeHtml(m.a)+'</option><option>'+escapeHtml(m.b)+'</option></select><p><button class="mini" data-clear>Status löschen</button></p></div>';
+    '<div class="detail"><p class="note">'+escapeHtml(note)+'</p><label class="note">Sieger eintragen</label><select data-winner '+(canChooseWinner?'':'disabled')+'><option value="">Ergebnis / Sieger wählen …</option><option>'+escapeHtml(participants.a)+'</option><option>'+escapeHtml(participants.b)+'</option></select><p><button class="mini" data-clear>Status löschen</button></p></div>';
   el.querySelector('[data-seen]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].status=status(m)==='seen'?'open':'seen';save();render()};
   el.querySelector('[data-open]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].open=!state[m.id].open;render()};
   el.querySelector('[data-winner]').value=winner||'';
@@ -569,7 +570,18 @@ async function loadLiveResults(manual){
   }
 }
 $('#refresh').onclick=()=>loadLiveResults(true);
-$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#install').onclick=()=>alert('Auf dem iPhone: In Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen.');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
+$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#install').onclick=async()=>{
+  if(pendingInstall){
+    const installEvent=pendingInstall;
+    pendingInstall=null;
+    await installEvent.prompt();
+    const choice=await installEvent.userChoice;
+    toast(choice&&choice.outcome==='accepted'?'Installation gestartet':'Installation nicht gestartet');
+  }else{
+    alert('Auf dem iPhone: In Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen. Auf Android/Chrome: Browsermenü → App installieren bzw. Zum Startbildschirm hinzufügen.');
+  }
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
 renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   let reloadingForUpdate=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
