@@ -108,14 +108,14 @@ def main() -> None:
     if len(re.findall(r"""\$\(['"]#refresh['"]\)\.onclick""", source)) != 1:
         fail("The result refresh button must have exactly one click handler.")
 
-    source_overrides = re.search(r"const SOURCE_NAME_OVERRIDES=\\{([^}]*)\\};", source)
-    if not source_overrides or not re.search(r"""['"]L\\.Wen['"]\\s*:\\s*['"]Lihao Wen['"]""", source_overrides.group(1)):
+    source_overrides = re.search(r"const SOURCE_NAME_OVERRIDES=\{([^}]*)\};", source)
+        or not re.search(r"""['"]Wen['"]\s*:\s*['"]Lihao Wen['"]""", slot_overrides.group(1))
         fail("The live-results alias L.Wen must map to Lihao Wen in the app.")
-    slot_overrides = re.search(r"const ROUND_SLOT_NAME_OVERRIDES=\\{([^}]*)\\};", source)
+    slot_overrides = re.search(r"const ROUND_SLOT_NAME_OVERRIDES=\{([^}]*)\};", source)
     if (
         not slot_overrides
         or not re.search(r"""['"]Connor['"]\\s*:\\s*["']William O'Connor["']""", slot_overrides.group(1))
-        or not re.search(r"""['"]Wen['"]\\s*:\\s*['"]Lihao Wen['"]""", slot_overrides.group(1))
+        or not re.search(r"""['"]Wen['"]\s*:\s*['"]Lihao Wen['"]""", slot_overrides.group(1))
     ):
         fail("The Connor/Wen bracket aliases must resolve to William O'Connor and Lihao Wen.")
     if "if(ROUND_SLOT_NAME_OVERRIDES[cleaned])return ROUND_SLOT_NAME_OVERRIDES[cleaned];" not in source:
