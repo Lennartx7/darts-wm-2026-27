@@ -114,7 +114,7 @@ def main() -> None:
         fail("A single-element querySelector result is incorrectly used with .forEach().")
     required_collection_handlers = (
         "$$('[data-view]').forEach(b=>b.addEventListener",
-        "$$( '#filters button').forEach(b=>b.onclick=()=>{$$( '#filters button').forEach(x=>{",
+        "$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>{",
     )
     for required in required_collection_handlers:
         if required not in source:
