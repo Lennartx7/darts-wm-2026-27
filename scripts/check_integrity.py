@@ -110,7 +110,7 @@ def main() -> None:
 
     if re.search(r"\${3,}\s*\(", source):
         fail("Malformed multi-selector helper call detected.")
-    if re.search(r"(?<!\$)\$\([^;\n]{0,180}\)\.forEach", source):
+    if re.search(r"(?<!\$)\$\([^();\n]{0,180}\)\.forEach", source):
         fail("A single-element querySelector result is incorrectly used with .forEach().")
     required_collection_handlers = (
         "$$('[data-view]').forEach(b=>b.addEventListener",
