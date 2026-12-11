@@ -32,7 +32,7 @@ jobs:
       - name: Install development-only test tools
         run: npm install --no-audit --no-fund --no-package-lock
       - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Run browser and accessibility tests
         run: npm run test:e2e
       - name: Run Impeccable source design scan
