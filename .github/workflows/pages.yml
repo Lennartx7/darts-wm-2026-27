@@ -63,6 +63,10 @@ jobs:
           else
             echo "No score changes; no repository commit needed."
           fi
+      - name: Generate app version marker
+        run: |
+          VERSION=$(cat index.html sw.js | sha256sum | cut -d' ' -f1)
+          printf '{"version":"%s"}\\n' "$VERSION" > app-version.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
