@@ -38,6 +38,18 @@ self.addEventListener("fetch", event => {
 
   if (url.pathname.endsWith("/live-results.json")) {
     event.respondWith((async () => {
+      const fromCache = async () => {
+        const cached = await caches.match("./live-results.json");
+        if (!cached) return null;
+        const headers = new Headers(cached.headers);
+        headers.set("X-Darts-Data-Source", "cache");
+        return new Response(cached.body, {
+          status: cached.status,
+          statusText: cached.statusText,
+          headers
+        });
+      };
+
       try {
         const response = await fetch(request, { cache: "no-store" });
         if (response.ok) {
@@ -51,18 +63,14 @@ self.addEventListener("fetch", event => {
             headers
           });
         }
+        if (response.status >= 500) {
+          const cached = await fromCache();
+          if (cached) return cached;
+        }
         return response;
       } catch (error) {
-        const cached = await caches.match("./live-results.json");
-        if (cached) {
-          const headers = new Headers(cached.headers);
-          headers.set("X-Darts-Data-Source", "cache");
-          return new Response(cached.body, {
-            status: cached.status,
-            statusText: cached.statusText,
-            headers
-          });
-        }
+        const cached = await fromCache();
+        if (cached) return cached;
         return new Response("Ergebnisdaten offline nicht verfügbar.", {
           status: 503,
           headers: { "Content-Type": "text/plain; charset=utf-8" }
