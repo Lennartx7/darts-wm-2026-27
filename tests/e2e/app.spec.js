@@ -141,6 +141,57 @@ test("switches between schedule, tournament overview and highlights", async ({ p
   await expect(page.locator("#matches .card")).toHaveCount(64);
 });
 
+
+test("switches every schedule filter and keeps the selected state in sync", async ({ page }) => {
+  const cards = page.locator("#matches .card");
+  const allCount = await cards.count();
+  expect(allCount).toBe(64);
+
+  const filters = [
+    ["important", "Wichtig für mich"],
+    ["favorites", "Meine Favoriten"],
+    ["highlights", "Highlights"],
+    ["open", "Noch offen"],
+    ["all", "Alle Spiele"]
+  ];
+
+  for (const [value, label] of filters) {
+    const button = page.locator(`#filters [data-filter="${value}"]`);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(button).toHaveClass(/active/);
+    await expect(page.locator("#filters button[aria-pressed='true']")).toHaveCount(1);
+    if (value !== "all") {
+      await expect(cards).not.toHaveCount(allCount);
+    } else {
+      await expect(cards).toHaveCount(allCount);
+    }
+  }
+});
+
+test("opens and saves the personal favorite editor", async ({ page }) => {
+  await page.locator(".bottom [data-view='more']").click();
+  await expect(page.locator("#view-more")).toBeVisible();
+
+  const edit = page.locator("#editFavorites");
+  await edit.click();
+  await expect(page.locator("#favoriteEditor")).toBeVisible();
+  await expect(edit).toHaveAttribute("aria-expanded", "true");
+
+  await page.locator("#favoriteSearch").fill("Joe Cullen");
+  const option = page.locator("#favoriteOptions label").filter({ hasText: "Joe Cullen" });
+  await expect(option).toHaveCount(1);
+  await option.locator("input").check();
+  await page.locator("#saveFavorites").click();
+
+  await expect(page.locator("#favoriteEditor")).toBeHidden();
+  await expect(page.locator("#favlist")).toContainText("Joe Cullen");
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
+  );
+  expect(saved).toContain("Joe Cullen");
+});
+
 test("preserves the fixture list when the result source is unavailable", async ({ page }) => {
   await page.route("**/live-results.json", route =>
     route.fulfill({
