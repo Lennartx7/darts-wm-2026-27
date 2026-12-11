@@ -67,6 +67,8 @@ test("keeps the player profile keyboard accessible", async ({ page }) => {
 
   await expect(dialog).toBeVisible();
   await expect(closeButton).toBeFocused();
+  await expect(page.locator(".shell")).toHaveJSProperty("inert", true);
+  await expect(page.locator(".bottom")).toHaveJSProperty("inert", true);
 
   await page.keyboard.press("Tab");
   await expect(favoriteButton).toBeFocused();
@@ -79,6 +81,8 @@ test("keeps the player profile keyboard accessible", async ({ page }) => {
 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+  await expect(page.locator(".shell")).toHaveJSProperty("inert", false);
+  await expect(page.locator(".bottom")).toHaveJSProperty("inert", false);
   await expect(trigger).toBeFocused();
 });
 
