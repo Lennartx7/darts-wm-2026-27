@@ -131,7 +131,9 @@ def main() -> None:
         'id="playerMatches"', 'function playerMarkup(value)',
         'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
         "button.dataset.player", "toggleProfileFavorite",
-        "Quelle zuletzt erfolgreich geprüft:", "lastSuccessfulFetch=null",
+        "Quelle zuletzt erfolgreich geprüft:", "darts-wm-last-results-fetch-v1",
+        "Offline · gespeicherte Ergebnisse geladen",
+        "let loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
         "Android:</strong>"
     ):
         if required not in source:
@@ -143,8 +145,13 @@ def main() -> None:
         fail("The app must poll a network-fresh app-version marker.")
     if "window.__dartsVersionCheck=window.setInterval(checkPublishedVersion,2*60*1000)" not in source:
         fail("The app version must be checked every two minutes.")
-    if 'url.pathname.endsWith("/app-version.json")' not in Path("sw.js").read_text(encoding="utf-8"):
+    sw_source = Path("sw.js").read_text(encoding="utf-8")
+    if 'url.pathname.endsWith("/app-version.json")' not in sw_source:
         fail("The service worker must fetch the app-version marker network-first.")
+    if 'headers.set("X-Darts-Data-Source", "network")' not in sw_source:
+        fail("Online result responses must be labelled as network data.")
+    if 'headers.set("X-Darts-Data-Source", "cache")' not in sw_source:
+        fail("Offline result responses must be labelled as cached data.")
 
     # Keep the displayed set formats aligned with the official 2026/27 tournament rules.
     required_formats = (
