@@ -1,5 +1,5 @@
-const CACHE = "darts-wm-app-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
+const CACHE = "darts-wm-app-v2";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./live-results.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
   self.skipWaiting();
@@ -13,6 +13,13 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("/live-results.json")) {
+    event.respondWith(fetch(event.request, { cache: "no-store" }).then(response => {
+      if (response.ok) caches.open(CACHE).then(cache => cache.put("./live-results.json", response.clone()));
+      return response;
+    }).catch(() => caches.match("./live-results.json")));
+    return;
+  }
   if (event.request.mode === "navigate") {
     event.respondWith(fetch(event.request).then(response => {
       const copy = response.clone();
