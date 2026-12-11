@@ -3,7 +3,9 @@
 Installierbare, mobil optimierte Web-App für deinen persönlichen Darts-WM-Spielplan.
 
 ## Enthalten
-- 18 persönliche Favoriten
+- Vollständiger Spielplan für alle Besucher (alle 64 Erstrundenpartien; kommende Runden werden nach den Ergebnissen konkretisiert)
+- Individuell auswählbare Favoritenliste mit allen 128 Teilnehmern
+- Favoriten werden pro Gerät lokal gespeichert; dieselbe App-URL kann mit Freunden geteilt werden
 - Pflichtspiele und zusätzliche Highlights
 - Filter nach Favoriten, Highlights, offenen Spielen, Datum und Suche
 - Mögliche Paarungen der zweiten Runde, ausdrücklich vorläufig
