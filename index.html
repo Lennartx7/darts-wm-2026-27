@@ -774,7 +774,7 @@ async function loadLiveResults(manual){
       if(loadedFromCache){
         setUpdateStatus('Gespeicherte Ergebnisdaten · Darts1 zuletzt geprüft: '+sourceCheckedText+' · Feed zuletzt auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText);
       }else{
-        setUpdateStatus('Darts1 zuletzt geprüft: '+sourceCheckedText+' · Ergebnisfeed auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText+' · automatischer Abruf ca. alle 15 Minuten');
+        setUpdateStatus('Darts1 zuletzt geprüft: '+sourceCheckedText+' · Ergebnisfeed auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText+' · automatischer Darts1-Abgleich ca. alle 5 Minuten; App-Prüfung ca. jede Minute');
       }
       if(manual)toast('Ergebnisdaten neu geladen');
     }else{
@@ -814,7 +814,7 @@ document.addEventListener('keydown',event=>{
   }
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
-renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   let reloadingForUpdate=false;
   const publishedAppVersionKey='darts-wm-published-app-version-v1';
   let publishedAppVersion=(()=>{
