@@ -34,6 +34,7 @@ Falls Pages für das Repository noch nicht aktiviert ist: **Settings → Pages �
 - Die App lädt den letzten veröffentlichten Ergebnisstand beim Öffnen und während der Nutzung erneut.
 - Abgeschlossene Erstrundenpartien zeigen den Satzstand und den Sieger; daraus werden bekannte Teilnehmer der zweiten Runde ergänzt.
 - Neue Daten werden nur dann im Repository gespeichert, wenn sich die Ergebnisse tatsächlich geändert haben.
+- Vor jeder Veröffentlichung prüft ein Integritätstest alle 64 Erstrundenpartien, 128 Teilnehmer, 32 Zweitrundenpartien und die eindeutige Zuordnung aller 64 Ergebnisdatensätze.
 - Ändert Darts1 die Tabellenstruktur oder ist die Seite vorübergehend nicht erreichbar, bleibt der letzte gültige Datenstand erhalten.
 
 Die Quelle ist die öffentlich sichtbare Ergebnisübersicht von Darts1. Die Anwurfzeiten können sich durch längere vorherige Spiele verschieben. Der Abruf ist kein sekundengenauer Live-Ticker. Push-Benachrichtigungen benötigen weiterhin einen separaten Push-Dienst und sind nicht aktiviert.
