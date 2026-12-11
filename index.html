@@ -2,10 +2,256 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101611"><meta name="description" content="Dein persönlicher Spielplan zur Darts-WM 2026/27."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><title>Darts WM 2026/27 · Dein Spielplan</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#151e18;--panel2:#1d2b21;--line:#2c3b31;--txt:#f3f6f1;--muted:#a0afa2;--green:#c0f477;--gold:#ffcf74;--blue:#8dc9ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#2b442f 0,transparent 36%),var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(920px,100%);margin:auto;padding:0 15px}.top{padding:calc(18px + env(safe-area-inset-top)) 0 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px}.mark{width:44px;height:44px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#142010;font-weight:1000;font-size:17px;box-shadow:0 4px 24px #c0f47733}.eyebrow{font-size:9px;color:var(--green);font-weight:900;letter-spacing:1.6px}.brand h1{font-size:16px;margin:3px 0 0}.top button,.secondary{border:1px solid var(--line);background:#19231c;color:var(--txt);border-radius:11px;padding:10px 12px;font-weight:800}.hero{background:linear-gradient(125deg,#29422b,#18231b 68%,#1e2d20);border:1px solid #536e48;border-radius:23px;padding:19px;box-shadow:0 14px 35px #0005;position:relative;overflow:hidden}.kicker{color:#d8e8d0;text-transform:uppercase;letter-spacing:1.4px;font-size:10px;font-weight:900}.hero h2{font-size:clamp(27px,6vw,39px);line-height:1.05;letter-spacing:-1.3px;margin:13px 0 8px}.hero p{font-size:12px;color:#c5d3c4;line-height:1.5;margin:0;max-width:580px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{background:#0b130e88;border:1px solid #ffffff14;border-radius:13px;padding:10px}.stat b{display:block;font-size:21px}.stat span{font-size:10px;color:#c7d4c6}.next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:#0b130e88;border:1px solid #ffffff20}.next small{font-size:9px;color:#c2d0c0;letter-spacing:1px;font-weight:900}.next strong{display:block;font-size:13px;margin-top:4px}.next time{color:var(--green);font-size:19px;font-weight:900;white-space:nowrap}.tabs{display:flex;overflow:auto;gap:7px;padding:15px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#131b15;color:var(--muted);padding:10px 14px;border-radius:99px;font-size:11px;font-weight:900}.tabs button.active{background:var(--green);color:#14200e;border-color:var(--green)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}.search{flex:1;min-width:145px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--txt);outline:none}.filter{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--txt)}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.chips button{border:1px solid var(--line);border-radius:99px;background:#141d17;color:var(--muted);padding:8px 11px;font-size:10px;font-weight:900}.chips button.active{border-color:var(--green);color:var(--green);background:#1e2c1e}.day{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 8px}.day h3{margin:0;font-size:14px}.day span{font-size:9px;color:var(--muted);font-weight:800}.card{background:linear-gradient(145deg,#17211a,#111914);border:1px solid var(--line);border-radius:15px;padding:13px;margin:8px 0;box-shadow:0 5px 18px #0002}.card.favorite{border-color:#77994b99}.card.highlight{border-color:#b58d4377}.meta{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:11px}.time{font-size:11px;color:var(--green);font-weight:900}.tag{border-radius:99px;padding:5px 8px;font-size:9px;font-weight:900;text-transform:uppercase;background:#27342c;color:#c0d0c3}.tag.fav{background:#2b441e;color:#dbffad}.tag.hot{background:#49381d;color:#ffdc95}.tag.poss{background:#202f3b;color:#b8dafa}.versus{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;gap:7px}.player{font-weight:850;font-size:14px;line-height:1.25}.right{text-align:right}.vs{text-align:center;color:#6c8172;font-size:9px;font-weight:900}.vs.live-score{min-width:42px;color:var(--green);font-size:14px;letter-spacing:-.4px}.tag.result{background:#1d3d2a;color:#c0f477}.tag.live{background:#48331a;color:#ffcf74}.update-status{margin:11px 0 0;color:#a0afa2;font-size:10px;line-height:1.5}.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #ffffff10}.foot small{font-size:10px;color:var(--muted)}.mini{border:1px solid var(--line);background:#1d2a21;color:#e3eee2;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:850}.mini.done{color:#d5ff9b;border-color:#587c36;background:#24371c}.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #ffffff12}.card.open .detail{display:block}.detail select{width:100%;margin-top:7px;background:#0d1510;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px}.note{font-size:10px;color:var(--muted);line-height:1.5}.panel{border:1px solid var(--line);background:var(--panel);border-radius:15px;padding:14px;margin:10px 0}.panel h3{font-size:14px;margin:0 0 8px}.panel p{font-size:11px;color:var(--muted);line-height:1.55;margin:5px 0 12px}.route{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #ffffff10}.route:first-of-type{border-top:0}.route strong{font-size:12px}.route span{font-size:11px;color:var(--green);font-weight:900;white-space:nowrap}.favlist{display:flex;flex-wrap:wrap;gap:6px}.favorite-editor{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.favorite-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0;max-height:360px;overflow:auto}.favorite-option{display:flex;align-items:center;gap:7px;padding:8px 7px;border:1px solid var(--line);border-radius:9px;background:#111914;color:var(--txt);font-size:10px;min-width:0}.favorite-option input{accent-color:var(--green);width:15px;height:15px;flex:0 0 auto}.favorite-option span{overflow-wrap:anywhere}.favorite-actions{display:flex;gap:7px;flex-wrap:wrap}.favorite-actions button{flex:1}.favorite-count{font-size:10px;color:var(--muted)}.favchip{background:#26371e;border:1px solid #55723c;border-radius:99px;padding:7px 9px;color:#d9f9b9;font-size:10px;font-weight:800}.section-title{font-size:20px;letter-spacing:-.4px;margin:14px 0 5px}.sub{color:var(--muted);font-size:11px;line-height:1.5;margin:0 0 13px}.source{font-size:10px;color:var(--muted);line-height:1.5;margin:18px 2px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#0b110df0;backdrop-filter:blur(16px);border-top:1px solid #29372f}.bottominner{width:min(600px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.bottom button{background:transparent;border:0;color:#849287;padding:8px 3px;border-radius:10px;font-size:10px;font-weight:850;display:grid;gap:4px;justify-items:center}.bottom button b{font-size:17px}.bottom button.active{color:var(--green);background:#1b291d}.hidden{display:none!important}.empty{border:1px dashed var(--line);padding:24px;text-align:center;border-radius:14px;color:var(--muted);font-size:12px}.toast{position:fixed;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;transition:.2s;background:#e7f8d1;color:#1a2714;padding:10px 14px;border-radius:10px;font-size:11px;font-weight:850;z-index:20;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}a{color:var(--green)}@media(min-width:700px){.shell{padding:0 24px}.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.hero{padding:24px}.hero h2{font-size:40px}}
+</style><style>
+/* UI polish: clearer hierarchy, more comfortable touch targets and mobile spacing. */
+:root{
+  --bg:#0a100c;
+  --panel:#141e17;
+  --panel2:#1d2b21;
+  --line:#304034;
+  --txt:#f4f7f2;
+  --muted:#adbaae;
+  --green:#c5f58b;
+  --gold:#ffd37e;
+  --blue:#9bd0fa;
+}
+html{scroll-behavior:smooth}
+body{
+  font-size:15px;
+  line-height:1.45;
+  background:
+    radial-gradient(ellipse at 86% -8%,rgba(83,126,69,.28) 0,transparent 36%),
+    var(--bg);
+}
+button,input,select{font-size:inherit}
+button,input,select,.mini{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+}
+.shell{width:min(1040px,100%);padding:0 16px}
+.top{padding:calc(15px + env(safe-area-inset-top)) 0 16px}
+.brand{gap:11px}
+.mark{
+  width:46px;height:46px;border-radius:15px;
+  box-shadow:0 5px 22px rgba(197,245,139,.16);
+}
+.eyebrow{font-size:10px;letter-spacing:1.35px}
+.brand h1{font-size:17px;letter-spacing:.1px}
+.top button{
+  width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:14px;font-size:19px;
+  display:inline-grid;place-items:center;
+  transition:transform .16s ease,background .16s ease;
+}
+.top button:active,.mini:active,.secondary:active{transform:scale(.97)}
+#install{
+  background:var(--green);color:#15200f;border-color:var(--green);
+  box-shadow:0 4px 16px rgba(197,245,139,.13);
+  font-size:23px;
+}
+.hero{
+  padding:clamp(19px,4vw,27px);
+  border-radius:24px;
+  border:1px solid rgba(168,207,146,.37);
+  background:
+    radial-gradient(circle at 100% 0,rgba(197,245,139,.11),transparent 38%),
+    linear-gradient(125deg,#29422e 0%,#18251c 66%,#172219 100%);
+  box-shadow:0 16px 38px rgba(0,0,0,.24);
+}
+.kicker{font-size:10px;letter-spacing:1.25px}
+.hero h2{
+  font-size:clamp(29px,6.2vw,42px);
+  line-height:1.04;letter-spacing:-1.45px;
+  margin:12px 0 10px;
+}
+.hero p{font-size:13px;line-height:1.58;color:#d0ddcf}
+.stats{gap:9px;margin-top:18px}
+.stat{
+  min-width:0;padding:11px 10px;
+  border-radius:14px;background:rgba(7,15,9,.43);
+  border:1px solid rgba(255,255,255,.09);
+}
+.stat b{font-size:22px;line-height:1.1;margin-bottom:4px}
+.stat span{display:block;font-size:11px;line-height:1.3;color:#d0ddcf}
+.next{
+  margin-top:13px;padding:13px 14px;border-radius:15px;
+  background:rgba(7,15,9,.42);
+  border:1px solid rgba(255,255,255,.14);
+}
+.next small{font-size:10px;letter-spacing:.8px;line-height:1.35}
+.next strong{font-size:14px;line-height:1.35;margin-top:5px}
+.next time{font-size:21px}
+.update-status{font-size:11px;line-height:1.5;margin:12px 1px 0}
+.tabs{
+  gap:7px;padding:15px 0 14px;
+}
+.tabs button{
+  flex:1;min-height:44px;padding:10px 9px;
+  border-radius:13px;font-size:12px;
+  border-color:#2b3a2f;background:#121a14;
+  transition:background .16s ease,border-color .16s ease;
+}
+.tabs button.active{
+  background:var(--green);color:#14200f;border-color:var(--green);
+  box-shadow:0 4px 14px rgba(197,245,139,.12);
+}
+.toolbar{gap:9px;margin:2px 0 11px}
+.search,.filter{
+  min-height:46px;border-radius:13px;
+  border:1px solid #344538;background:#141e17;
+  font-size:13px;color:var(--txt);
+}
+.search{padding:11px 13px}
+.search::placeholder{color:#91a092;opacity:1}
+.search:focus,.filter:focus{border-color:var(--green);outline:none}
+.filter{padding:10px 12px}
+.chips{gap:7px;margin:0 0 15px}
+.chips button{
+  min-height:40px;padding:9px 12px;
+  border:1px solid #344337;border-radius:999px;
+  background:#141d17;color:#c0cbbf;
+  font-size:11px;font-weight:850;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+.chips button.active{
+  border-color:var(--green);color:#e1f9c8;
+  background:#263b24;box-shadow:inset 0 0 0 1px rgba(197,245,139,.08);
+}
+.day{
+  margin:23px 2px 9px;padding:0 1px 8px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.day h3{font-size:15px;font-weight:850;letter-spacing:-.15px}
+.day span{font-size:10px;letter-spacing:.55px;color:#aab8aa}
+.card{
+  position:relative;
+  padding:15px;margin:9px 0;
+  border:1px solid #2d3b31;border-radius:17px;
+  background:linear-gradient(145deg,#17221a 0%,#111912 100%);
+  box-shadow:0 7px 20px rgba(0,0,0,.16);
+  transition:border-color .16s ease,transform .16s ease;
+}
+.card.favorite{border-color:rgba(153,196,104,.58);border-left:3px solid #9dca68}
+.card.highlight{border-color:rgba(213,169,94,.48);border-left:3px solid #d5a95e}
+.meta{margin-bottom:13px}
+.time{font-size:11px;letter-spacing:.25px}
+.tag{font-size:9px;padding:6px 9px;letter-spacing:.25px}
+.versus{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px}
+.player{
+  font-size:clamp(14px,3.8vw,16px);
+  font-weight:850;line-height:1.28;overflow-wrap:anywhere;
+}
+.vs{
+  display:inline-flex;justify-content:center;align-items:center;
+  min-height:30px;padding:5px 6px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.08);
+  background:#0c130e;color:#a7b5a8;font-size:10px;
+}
+.vs.live-score{
+  min-width:46px;font-size:15px;font-weight:950;
+  color:var(--green);letter-spacing:0;
+}
+.foot{
+  margin-top:13px;padding-top:11px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.foot small{font-size:11px;line-height:1.4;color:#b1beb1}
+.mini{
+  min-height:36px;padding:8px 10px;
+  border:1px solid #394a3d;border-radius:10px;
+  background:#1b2a1e;color:#e5eee3;
+  font-size:10px;font-weight:850;
+}
+.mini.done{color:#e0fac4;border-color:#78964e;background:#2b401f}
+.detail{margin-top:12px;padding-top:12px}
+.detail .note{font-size:12px;line-height:1.55}
+.detail label{display:block;margin-top:8px}
+.detail select{
+  min-height:44px;padding:10px 12px;
+  border:1px solid #3a4b3e;border-radius:11px;
+  background:#0e1711;color:var(--txt);font-size:13px;
+}
+.note{font-size:11px;line-height:1.55;color:#b0beb1}
+.panel{
+  padding:16px;margin:11px 0;
+  border:1px solid #2e3e32;border-radius:17px;
+  background:linear-gradient(145deg,#151f18,#121a15);
+}
+.panel h3{font-size:15px;letter-spacing:-.15px;margin:0 0 9px}
+.panel p{font-size:12px;line-height:1.6;color:#b7c3b8;margin:6px 0 13px}
+.secondary{
+  min-height:43px;padding:10px 13px;
+  border:1px solid #3b4c3e;border-radius:12px;
+  background:#1b2a1e;color:#f0f5ed;font-size:12px;
+}
+.route{padding:13px 0}
+.route strong{font-size:12px;line-height:1.4}
+.route span{font-size:12px}
+.favorite-editor{margin-top:14px;padding-top:14px}
+.favorite-options{gap:7px;max-height:390px}
+.favorite-option{
+  min-height:42px;padding:9px;
+  border:1px solid #334336;border-radius:11px;
+  background:#101912;font-size:12px;
+}
+.favorite-option input{width:17px;height:17px}
+.favorite-actions{gap:8px}
+.favorite-count{font-size:11px;line-height:1.5}
+.favchip{padding:8px 10px;font-size:11px}
+.section-title{font-size:22px;margin:16px 0 6px}
+.sub{font-size:12px;line-height:1.55;margin-bottom:14px}
+.empty{
+  padding:28px 20px;border-radius:16px;
+  font-size:13px;line-height:1.5;background:rgba(255,255,255,.015);
+}
+.source{font-size:11px;line-height:1.6;margin:20px 2px}
+.bottom{
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(9,15,11,.94);
+  border-top:1px solid #2c3b30;
+  box-shadow:0 -8px 24px rgba(0,0,0,.16);
+}
+.bottominner{width:min(640px,100%);gap:5px}
+.bottom button{
+  min-height:49px;padding:6px 3px;border-radius:12px;
+  color:#a0afa2;font-size:11px;gap:3px;
+}
+.bottom button b{font-size:18px;line-height:1.2}
+.bottom button.active{color:var(--green);background:#1b2a1d}
+.toast{font-size:12px;line-height:1.4;padding:11px 15px}
+@media(min-width:700px){
+  .shell{padding:0 26px}
+  .hero{padding:27px 30px}
+  .matchgrid{gap:0 14px}
+  .card{padding:16px}
+  .hero p{font-size:14px}
+}
+@media(max-width:420px){
+  .shell{padding:0 12px}
+  .brand h1{font-size:15px}
+  .eyebrow{font-size:9px;letter-spacing:1.1px}
+  .hero{padding:18px 16px}
+  .stats{gap:6px}
+  .stat{padding:10px 7px}
+  .stat b{font-size:20px}
+  .stat span{font-size:10px}
+  .tabs{gap:5px}
+  .tabs button{padding:9px 5px;font-size:11px}
+  .chips{gap:6px}
+  .chips button{padding:8px 10px;font-size:10px}
+  .card{padding:13px}
+  .versus{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:6px}
+  .vs.live-score{min-width:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style></head>
 <body><div class="shell">
-<header class="top"><div class="brand"><div class="mark">180</div><div><div class="eyebrow">ALEXANDRA PALACE · LONDON</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div></div><div><button id="refresh" title="Ergebnisdaten neu laden" aria-label="Ergebnisdaten neu laden">↻</button><button id="install">＋</button></div></header>
-<section class="hero"><div class="kicker">● DEIN PERSÖNLICHER WM-PLAN</div><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="stats"><div class="stat"><b id="countFav">18</b><span>Lieblingsspieler</span></div><div class="stat"><b id="countMatches">17</b><span>Pflichtspiele · Runde 1</span></div><div class="stat"><b id="countDone">0</b><span>Abgehakt</span></div></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES PFLICHTSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus">Ergebnisdaten werden geladen …</p></section>
+<header class="top"><div class="brand"><div class="mark">180</div><div><div class="eyebrow">ALEXANDRA PALACE · LONDON</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div></div><div><button id="refresh" title="Ergebnisdaten neu laden" aria-label="Ergebnisdaten neu laden">↻</button><button id="install" title="App installieren" aria-label="App installieren">＋</button></div></header>
+<section class="hero"><div class="kicker">● DEIN PERSÖNLICHER WM-PLAN</div><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="stats"><div class="stat"><b id="countFav">18</b><span>Lieblingsspieler</span></div><div class="stat"><b id="countMatches">17</b><span>Spiele mit Favoriten</span></div><div class="stat"><b id="countDone">0</b><span>Gesehen</span></div></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES FAVORITENSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus">Ergebnisdaten werden geladen …</p></section>
 <nav class="tabs"><button class="active" data-view="plan">Spielplan</button><button data-view="bracket">Turnierbaum</button><button data-view="highlights">Highlights</button><button data-view="more">Mehr</button></nav>
 <section id="view-plan"><div class="toolbar"><input id="search" class="search" placeholder="Spieler oder Gegner suchen …"><select id="day" class="filter"><option value="all">Alle Tage</option></select></div><div class="chips" id="filters"><button data-filter="important">Wichtig für mich</button><button data-filter="favorites">Meine Favoriten</button><button data-filter="highlights">Highlights</button><button class="active" data-filter="all">Alle Spiele</button><button data-filter="open">Noch offen</button></div><div id="matches"></div></section>
 <section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Mögliche Zweitrunden-Paarungen sind vorläufig. Spätere Matchzeiten werden erst mit der offiziellen Ansetzung konkret.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
