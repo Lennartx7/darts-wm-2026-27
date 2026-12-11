@@ -14,6 +14,23 @@ test.afterEach(async ({ page }) => {
   expect(pageErrors.get(page)).toEqual([]);
 });
 
+test("keeps live results in maintenance mode and hides unverified scores from the schedule", async ({ page }) => {
+  let liveFeedRequests = 0;
+  page.on("request", request => {
+    if (request.url().includes("live-results.json")) liveFeedRequests += 1;
+  });
+  await page.reload();
+  await page.locator(".tabs [data-view='live']").click();
+
+  await expect(page.locator("#view-live")).toBeVisible();
+  await expect(page.locator("#view-live")).toContainText("Live-Ergebnisse pausiert");
+  await expect(page.locator("#view-live")).toContainText("Wartungsmodus");
+  await expect(page.locator("#view-live a[href="https://dartcloudapp.de/spiele"]")).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
+  await expect(page.locator("#matches .live-score, #matches .tag.live, #matches .tag.result")).toHaveCount(0);
+  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".vs")).toHaveText("VS");
+  await expect.poll(() => liveFeedRequests).toBe(0);
+});
+
 test("loads the full fixture list, app metadata and current result status", async ({ page }) => {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -137,71 +154,7 @@ test("keeps the player profile keyboard accessible", async ({ page }) => {
 });
 
 
-test("shows live set scores and recent finished matches in the dedicated live view", async ({ page }) => {
-  await page.route("**/live-results.json", route =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        status: "ok",
-        checkedAt: "2026-12-11T18:00:00Z",
-        matches: [
-          { matchNumber: 3, player1: "J.Cullen", player2: "T.Morris", score1: 2, score2: 1, status: "in_progress" },
-          { matchNumber: 1, player1: "L.Littler", player2: "C.Kist", score1: 3, score2: 1, status: "finished" }
-        ]
-      })
-    })
-  );
-  await page.reload();
-  await page.locator(".tabs [data-view='live']").click();
 
-  await expect(page.locator("#view-live")).toBeVisible();
-  await expect(page.locator("#liveSummary")).toContainText("1 laufende Partie");
-  await expect(page.locator("#liveNow")).toContainText("Joe Cullen");
-  await expect(page.locator("#liveNow")).toContainText("2 : 1");
-  await expect(page.locator("#liveNow")).toContainText("LIVE");
-  await expect(page.locator("#liveFinished")).toContainText("Luke Littler");
-  await expect(page.locator("#liveFinished")).toContainText("3 : 1");
-  await expect(page.locator("#liveFinished")).toContainText("BEENDET");
-  await expect(page.locator("#liveFeedNote")).toContainText("Darts1");
-  const fallback = page.locator("#view-live a[href=\"https://dartcloudapp.de/spiele\"]");
-  await expect(fallback).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
-  await expect(fallback).toHaveAttribute("target", "_blank");
-  await expect(fallback).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(page.locator("#view-live")).toContainText("automatische Übernahme in unseren Spielplan");
-});
-
-test("shows live and finished set scores directly in the schedule cards", async ({ page }) => {
-  await page.route("**/live-results.json", route =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        status: "ok",
-        checkedAt: "2026-12-11T18:00:00Z",
-        matches: [
-          { matchNumber: 3, player1: "J.Cullen", player2: "T.Morris", score1: 2, score2: 1, status: "in_progress" },
-          { matchNumber: 1, player1: "L.Littler", player2: "C.Kist", score1: 3, score2: 1, status: "finished" }
-        ]
-      })
-    })
-  );
-  await page.reload();
-
-  const joeCard = page.locator("#matches .card").filter({ hasText: "Joe Cullen" });
-  await expect(joeCard.locator(".live-score")).toHaveText("2 : 1");
-  await expect(joeCard).toContainText("LIVE");
-  await expect(joeCard).toContainText("Aktueller Satzstand");
-
-  const lukeCard = page.locator("#matches .card").filter({ hasText: "Luke Littler" });
-  await expect(lukeCard.locator(".live-score")).toHaveText("3 : 1");
-  await expect(lukeCard).toContainText("BEENDET");
-  await expect(lukeCard).toContainText("Sieger: Luke Littler");
-
-  await page.locator('#filters [data-filter="important"]').click();
-  await expect(joeCard).toBeVisible();
-  await expect(joeCard.locator(".live-score")).toHaveText("2 : 1");
-});
 
 test("switches between schedule, tournament overview and highlights", async ({ page }) => {
   await page.locator(".tabs [data-view='bracket']").click();
