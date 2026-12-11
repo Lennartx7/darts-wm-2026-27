@@ -301,15 +301,15 @@ h2{font-size:26px;line-height:1.2}
 </style></head>
 <body><div class="shell">
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<header class="top"><div class="brand"><div class="mark" aria-hidden="true">180</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div><div><button id="refresh" title="Ergebnisdaten neu laden" aria-label="Ergebnisdaten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M19.2 12a7.5 7.5 0 0 0-13.1-4.9L4 9"/><path d="M4 17v-5h5"/><path d="M4.8 12a7.5 7.5 0 0 0 13.1 4.9L20 15"/></svg></button><button id="install" title="App installieren" aria-label="App installieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
-<section class="hero"><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="summary-line" aria-label="Dein Turnierstatus"><span><b id="countFav">18</b> Favoriten</span><span><b id="countMatches">17</b> Spiele mit Favoriten</span><span><b id="countDone">0</b> Gesehen</span></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES FAVORITENSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus" aria-live="polite" aria-atomic="true">Ergebnisdaten werden geladen …</p></section>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">180</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div><div><button id="install" title="App installieren" aria-label="App installieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
+<section class="hero"><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="summary-line" aria-label="Dein Turnierstatus"><span><b id="countFav">18</b> Favoriten</span><span><b id="countMatches">17</b> Spiele mit Favoriten</span><span><b id="countDone">0</b> Gesehen</span></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES FAVORITENSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus" aria-live="polite" aria-atomic="true">Live-Ergebnisse sind derzeit in Wartung. Spielplan und persönliche Funktionen bleiben verfügbar.</p></section>
 <nav class="tabs" aria-label="Bereiche"><button class="active" data-view="plan" aria-pressed="true">Spielplan</button><button data-view="live" aria-pressed="false">Live</button><button data-view="bracket" aria-pressed="false">Turnierverlauf</button><button data-view="highlights" aria-pressed="false">Highlights</button><button data-view="more" aria-pressed="false">Mehr</button></nav>
 <main id="main-content" tabindex="-1">
-<section id="view-live" class="hidden"><h2 class="section-title">Live & Ergebnisse</h2><p class="sub">Aktuelle Satzstände und abgeschlossene Partien aus dem Ergebnisfeed. Der automatische Abgleich läuft ungefähr alle 5 Minuten; einzelne Legs und Würfe liefert Darts1 nicht.</p><div class="panel live-summary" id="liveSummary" aria-live="polite"></div><div class="panel"><h3><span class="live-dot" aria-hidden="true"></span> Laufende Partien</h3><div id="liveNow"></div></div><div class="panel"><h3>Zuletzt beendete Spiele</h3><div id="liveFinished"></div></div><p class="note" id="liveFeedNote">Ergebnisstand wird geladen …</p><div class="panel"><h3>Alternative Live-Quelle</h3><p class="note">DartCloud zeigt öffentliche PDC-Live-Ergebnisse mit Satz- und Legständen. Die Seite öffnet sich separat; eine automatische Übernahme in unseren Spielplan ist ohne dokumentierte bzw. freigegebene Schnittstelle noch nicht aktiviert.</p><a href="https://dartcloudapp.de/spiele" target="_blank" rel="noopener noreferrer">DartCloud Live-Ergebnisse öffnen ↗</a></div></section>
+<section id="view-live" class="hidden"><h2 class="section-title">Live-Ergebnisse pausiert</h2><p class="sub">Dieser Bereich befindet sich vorübergehend in Wartung. Wir aktivieren automatische Live-Spielstände erst wieder, wenn eine zuverlässige und frei nutzbare Datenquelle verfügbar ist.</p><div class="panel"><h3>Wartungsmodus</h3><p>Es werden derzeit keine Live-Ergebnisse automatisch abgerufen oder im Spielplan angezeigt. Dein Spielplan, deine Favoriten, Spielerprofile, Highlights und persönlichen Einstellungen funktionieren weiterhin ganz normal.</p></div><div class="panel"><h3>Ergebnisse extern ansehen</h3><p>Bis zur Wiederaufnahme kannst du die Ergebnisse direkt bei einer externen Quelle prüfen. Diese Daten werden nicht automatisch in unsere App übernommen.</p><p><a href="https://dartcloudapp.de/spiele" target="_blank" rel="noopener noreferrer">DartCloud Live-Ergebnisse öffnen ↗</a></p><p><a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener noreferrer">Darts1 Ergebnisse öffnen ↗</a></p></div></section>
 <section id="view-plan"><h2 class="visually-hidden">Spielplan</h2><div class="toolbar"><input id="search" class="search" type="search" aria-label="Spieler oder Gegner suchen" placeholder="Spieler oder Gegner suchen …" autocomplete="off"><select id="day" class="filter" aria-label="Nach Spieltag filtern"><option value="all">Alle Tage</option></select></div><div class="chips" id="filters" role="group" aria-label="Spielplan filtern"><button data-filter="important" aria-pressed="false">Wichtig für mich</button><button data-filter="favorites" aria-pressed="false">Meine Favoriten</button><button data-filter="highlights" aria-pressed="false">Highlights</button><button class="active" data-filter="all" aria-pressed="true">Alle Spiele</button><button data-filter="open" aria-pressed="false">Noch offen</button></div><div id="matches"></div></section>
 <section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Die Zweitrunden-Paarungen sind vorläufig. Auch die Reihenfolge und Anwurfzeiten können sich noch ändern; maßgeblich ist der aktuelle Spielplan.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
 <section id="view-highlights" class="hidden"><h2 class="section-title">Die Extra-Highlights</h2><p class="sub">Zusätzliche Begegnungen, die unabhängig von deinen Favoriten interessant sein könnten.</p><div id="highlights"></div><div class="panel"><h3>Auswahlkriterien</h3><p>Die Zusatz-Highlights orientieren sich an der offiziellen PDC-Turniervorschau und ergänzen diese um besondere sportliche oder historische Konstellationen. Die Auswahl ist bewusst großzügig, damit interessante Partien nicht zu schnell herausgefiltert werden. Sie ist eine redaktionelle Orientierung – keine Rangliste und keine Garantie für ein enges Match. Ergebnisse und Sieger ändern diese Auswahl nicht automatisch.</p></div></section>
-<section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites" aria-expanded="false" aria-controls="favoriteEditor">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" aria-label="Spieler in der Favoritenliste suchen" placeholder="Spieler suchen …" autocomplete="off"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Aktuelle Ergebnisse & Spielplan</h3><p>Die App prüft den veröffentlichten Ergebnisstand regelmäßig. Automatisch eingelesen werden aktuell die Ergebnisse der 64 Erstrundenpartien. Mit deren Siegern werden die Zweitrunden-Paarungen konkretisiert. Ergebnisse der zweiten Runde können bei bestätigten Teilnehmern manuell eingetragen werden; spätere Runden werden hier als Session-Startzeiten angezeigt. Der Datenabruf erfolgt kostenlos ungefähr alle 15 Minuten.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem Smartphone installieren</h3><p><strong>iPhone:</strong> Die App in Safari öffnen → auf „Teilen“ tippen → „Zum Home-Bildschirm“ wählen → „Hinzufügen“.</p><p><strong>Android:</strong> Die App in Chrome öffnen → Browsermenü öffnen → „App installieren“ oder „Zum Startbildschirm hinzufügen“ auswählen. Die Bezeichnung kann je nach Gerät leicht abweichen.</p><p class="note">Deine Favoriten, Häkchen und manuell eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
+<section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites" aria-expanded="false" aria-controls="favoriteEditor">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" aria-label="Spieler in der Favoritenliste suchen" placeholder="Spieler suchen …" autocomplete="off"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Ergebnisse & Spielplan</h3><p>Der automatische Ergebnisabruf ist vorübergehend pausiert. Die Paarungen der zweiten Runde können weiterhin manuell gepflegt werden; spätere Runden werden als Session-Startzeiten angezeigt.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem Smartphone installieren</h3><p><strong>iPhone:</strong> Die App in Safari öffnen → auf „Teilen“ tippen → „Zum Home-Bildschirm“ wählen → „Hinzufügen“.</p><p><strong>Android:</strong> Die App in Chrome öffnen → Browsermenü öffnen → „App installieren“ oder „Zum Startbildschirm hinzufügen“ auswählen. Die Bezeichnung kann je nach Gerät leicht abweichen.</p><p class="note">Deine Favoriten, Häkchen und manuell eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
 </main>
 <p class="source">Spielplan und Anwurfzeiten: <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" target="_blank" rel="noopener">Darts1</a> · <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener">Ergebnisse</a> · <a href="https://www.pdc.tv/" target="_blank" rel="noopener">PDC</a>. Alle Zeiten sind deutsche Ortszeit.</p>
 </div><nav class="bottom" aria-label="Mobile Hauptnavigation"><div class="bottominner"><button class="active" data-view="plan" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="15" rx="2"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>Spielplan</button><button data-view="live" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/></svg>Live</button><button data-view="bracket" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h4v14H5M9 12h6M15 12V6h4M15 12v6h4"/></svg>Turnierverlauf</button><button data-view="highlights" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>Highlights</button><button data-view="more" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.8" fill="var(--bg)"/><circle cx="15" cy="12" r="1.8" fill="var(--bg)"/><circle cx="11" cy="18" r="1.8" fill="var(--bg)"/></svg>Mehr</button></div></nav><div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -615,25 +615,11 @@ function updateStats(){const fav=matches.filter(m=>m.round===1&&isFavorite(m));$
 
 function card(m){
   const participants=displayParticipants(m);
-  const live=m.round===1?findLiveResult(m):null;
-  let leftScore=null,rightScore=null;
-  if(live&&live.score1!==null&&live.score2!==null){
-    const sameOrder=live.a===m.a;
-    leftScore=sameOrder?live.score1:live.score2;
-    rightScore=sameOrder?live.score2:live.score1;
-  }
-  const scoreAvailable=!!live&&(live.status==='finished'||live.status==='in_progress')&&leftScore!==null&&rightScore!==null;
-  const liveFinished=!!live&&live.status==='finished';
-  const liveInProgress=!!live&&live.status==='in_progress';
   const done=status(m)==='seen';
-  const winner=liveFinished?live.winner:(state[m.id]?.winner||null);
+  const winner=state[m.id]?.winner||null;
   let tag='';
   if(m.round===2){
     tag='<span class="tag poss">'+(participants.qualified===2?'Begegnung bestätigt':participants.qualified===1?'Ein Spieler qualifiziert':'Mögliche Paarung')+'</span>';
-  }else if(liveFinished){
-    tag='<span class="tag result">BEENDET</span>';
-  }else if(liveInProgress){
-    tag='<span class="tag live">LIVE</span>';
   }else if(isFavorite(m)){
     tag='<span class="tag fav">Pflicht · Favorit</span>';
   }else if(isHighlight(m)){
@@ -642,21 +628,17 @@ function card(m){
     tag='<span class="tag">Runde 1</span>';
   }
   let footText='';
-  if(liveFinished)footText='Sieger: '+live.winner;
-  else if(liveInProgress)footText='Aktueller Satzstand';
-  else if(winner)footText='Sieger: '+winner;
+  if(winner)footText='Sieger: '+winner;
   else if(m.round===2&&participants.qualified===2)footText='Beide Spieler haben sich qualifiziert';
   else if(m.round===2&&participants.qualified===1)footText='Ein Teilnehmer steht bereits fest';
   else footText=done?'Gesehen':'Noch offen';
-  const scoreText=scoreAvailable?leftScore+' : '+rightScore:'VS';
-  const scoreClass=scoreAvailable?'vs live-score':'vs';
   const el=document.createElement('article');
   el.className='card '+(isFavorite(m)?'favorite ':'')+(isHighlight(m)?'highlight ':'')+(state[m.id]?.open?'open':'');
   const note=m.round===2&&participants.qualified>0?footText:(m.notes||'Darts-WM · Geplante Anwurfzeit laut veröffentlichtem Spielplan.');
-  const canChooseWinner=m.round===1?!liveFinished:participants.qualified===2;
+  const canChooseWinner=m.round===1||participants.qualified===2;
   el.innerHTML='<div class="meta"><span class="time">'+escapeHtml(m.time)+' UHR · '+(m.round===1?'1. RUNDE':'2. RUNDE')+'</span>'+tag+'</div>'+
     '<div class="format-note">BEST OF 5 SETS · 3 ZUM SIEG</div>'+
-    '<div class="versus"><div class="player">'+playerMarkup(participants.a)+'</div><div class="'+scoreClass+'">'+scoreText+'</div><div class="player right">'+playerMarkup(participants.b)+'</div></div>'+
+    '<div class="versus"><div class="player">'+playerMarkup(participants.a)+'</div><div class="vs">VS</div><div class="player right">'+playerMarkup(participants.b)+'</div></div>'+
     '<div class="foot"><small>'+escapeHtml(footText)+'</small><div><button class="mini '+(done?'done':'')+'" data-seen aria-pressed="'+(done?'true':'false')+'">'+(done?'✓ Gesehen':'Gesehen')+'</button> <button class="mini" data-open aria-label="Details anzeigen" aria-expanded="'+(state[m.id]?.open?'true':'false')+'">Details</button></div></div>'+
     '<div class="detail"><p class="note">'+escapeHtml(note)+'</p><label class="note" for="winner-'+escapeHtml(m.id)+'">Sieger eintragen</label><select id="winner-'+escapeHtml(m.id)+'" data-winner '+(canChooseWinner?'':'disabled')+'><option value="">Ergebnis / Sieger wählen …</option><option>'+escapeHtml(participants.a)+'</option><option>'+escapeHtml(participants.b)+'</option></select><p><button class="mini" data-clear>Status löschen</button></p></div>';
   el.querySelectorAll('[data-player]').forEach(button=>button.addEventListener('click',()=>openPlayerProfile(button.dataset.player)));
@@ -668,21 +650,7 @@ function card(m){
   return el;
 }
 function renderList(target,items){const el=$(target);el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">Keine passenden Spiele gefunden.</div>';return}const groups={};items.forEach(m=>(groups[m.date]??=[]).push(m));Object.keys(groups).sort().forEach(d=>{const head=document.createElement('div');head.className='day';head.innerHTML='<h3>'+dateFmt(d)+'</h3><span>'+groups[d].length+' SPIEL(E)</span>';el.append(head);const grid=document.createElement('div');grid.className='matchgrid';groups[d].forEach(m=>grid.append(card(m)));el.append(grid)})}
-function renderLiveView(){
-  const fixtures=matches.filter(m=>m.round===1).map(m=>({fixture:m,result:findLiveResult(m)})).filter(item=>item.result);
-  const running=fixtures.filter(item=>item.result.status==='in_progress').sort((a,b)=>(a.fixture.date+a.fixture.time).localeCompare(b.fixture.date+b.fixture.time));
-  const finished=fixtures.filter(item=>item.result.status==='finished').sort((a,b)=>(b.fixture.date+b.fixture.time).localeCompare(a.fixture.date+a.fixture.time)).slice(0,8);
-  const summary=$('#liveSummary');
-  summary.innerHTML='<strong>'+running.length+' laufende '+(running.length===1?'Partie':'Partien')+'</strong><span> · '+fixtures.filter(item=>item.result.status==='finished').length+' von 64 Spielen beendet</span>';
-  const renderResult=(item,isFinished)=>{const m=item.fixture,r=item.result,sameOrder=r.a===m.a,left=sameOrder?r.score1:r.score2,right=sameOrder?r.score2:r.score1;return '<article class="live-result-card"><div class="meta"><span class="time">'+escapeHtml(dateFmt(m.date))+' · '+escapeHtml(m.time)+' UHR</span><span class="tag '+(isFinished?'result':'live')+'">'+(isFinished?'BEENDET':'LIVE')+'</span></div><div class="versus"><div class="player">'+playerMarkup(m.a)+'</div><div class="vs live-score">'+left+' : '+right+'</div><div class="player right">'+playerMarkup(m.b)+'</div></div><p class="note">'+(isFinished?'Sieger: '+escapeHtml(r.winner):'Aktueller Satzstand · Best of 5 Sets')+'</p></article>';};
-  $('#liveNow').innerHTML=running.length?running.map(item=>renderResult(item,false)).join(''):'<div class="empty">Aktuell meldet der Ergebnisfeed keine laufende Partie.</div>';
-  $('#liveFinished').innerHTML=finished.length?finished.map(item=>renderResult(item,true)).join(''):'<div class="empty">Noch keine Partie als beendet gemeldet.</div>';
-  const checked=liveData&&liveData.checkedAt?new Date(liveData.checkedAt):null;
-  $('#liveFeedNote').textContent='Quelle: Darts1 · Zuletzt geprüft: '+(checked&&!Number.isNaN(checked.getTime())?checked.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'Zeitpunkt nicht verfügbar')+'. Automatischer Abruf ungefähr alle 15 Minuten.';
-  $('#liveNow').querySelectorAll('[data-player]').forEach(button=>button.addEventListener('click',()=>openPlayerProfile(button.dataset.player)));
-  $('#liveFinished').querySelectorAll('[data-player]').forEach(button=>button.addEventListener('click',()=>openPlayerProfile(button.dataset.player)));
-}
-function render(){const q=$('#search').value.toLowerCase().trim(),d=$('#day').value;const filtered=matches.filter(m=>m.round===1&&(!q||(m.a+' '+m.b).toLowerCase().includes(q))&&(d==='all'||d===m.date)&& (filter==='all'||filter==='important'&&(isFavorite(m)||isHighlight(m))||filter==='favorites'&&isFavorite(m)||filter==='highlights'&&isHighlight(m)||filter==='open'&&status(m)==='open'));renderList('#matches',filtered);renderList('#highlights',matches.filter(m=>m.round===1&&isHighlight(m)));renderList('#round2',matches.filter(m=>m.round===2));renderLiveView();if(activeProfilePlayer){renderPlayerProfile(activeProfilePlayer);const replacement=[...document.querySelectorAll('[data-player]')].find(button=>button.dataset.player===activeProfilePlayer);if(replacement)previousProfileFocus=replacement;}}
+function render(){const q=$('#search').value.toLowerCase().trim(),d=$('#day').value;const filtered=matches.filter(m=>m.round===1&&(!q||(m.a+' '+m.b).toLowerCase().includes(q))&&(d==='all'||d===m.date)&& (filter==='all'||filter==='important'&&(isFavorite(m)||isHighlight(m))||filter==='favorites'&&isFavorite(m)||filter==='highlights'&&isHighlight(m)||filter==='open'&&status(m)==='open'));renderList('#matches',filtered);renderList('#highlights',matches.filter(m=>m.round===1&&isHighlight(m)));renderList('#round2',matches.filter(m=>m.round===2));if(activeProfilePlayer){renderPlayerProfile(activeProfilePlayer);const replacement=[...document.querySelectorAll('[data-player]')].find(button=>button.dataset.player===activeProfilePlayer);if(replacement)previousProfileFocus=replacement;}}
 function setView(v){const changed=view!==v;view=v;['plan','live','bracket','highlights','more'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));$$('[data-view]').forEach(b=>{const active=b.dataset.view===v;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});if(v==='bracket')renderLater();if(changed)window.scrollTo({top:0,behavior:'smooth'})}
 function renderLater(){const data=[['Sonntag, 20. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Montag, 21. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Dienstag, 22. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Mittwoch, 23. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['27.–28. Dezember','Runde 3','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['29. Dezember','Runde 3 & 4','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['30. Dezember','Runde 4','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['1. Januar 2027','Viertelfinale','13:30 · 20:00','Best of 9 Sets · 5 zum Sieg'],['2. Januar 2027','Halbfinale','20:30','Best of 11 Sets · 6 zum Sieg'],['3. Januar 2027','Finale','21:00','Best of 13 Sets · 7 zum Sieg']];$('#later').innerHTML=data.map(x=>'<div class="route"><div><strong>'+x[0]+' · '+x[1]+'</strong><small>'+x[3]+'</small></div><span>'+x[2]+'</span></div>').join('')}
 $$('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
@@ -746,48 +714,6 @@ $('#resetFavorites').onclick=()=>{favoriteDraft=[...DEFAULT_FAVORITES];$('#favor
 function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function exportICS(){const ev=matches.filter(m=>(m.round===1&&(isFavorite(m)||isHighlight(m)))||(m.round===2&&isFavorite(m)));const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Darts WM//Persoenlicher Plan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Darts-WM · Meine Spiele','X-WR-TIMEZONE:Europe/Berlin'];ev.forEach(m=>{const [y,mo,d]=m.date.split('-'),[hh,mm]=m.time.split(':');const start=y+mo+d+'T'+hh+mm+'00';const end=new Date(m.date+'T'+m.time+':00');end.setMinutes(end.getMinutes()+75);const endstr=end.getFullYear()+String(end.getMonth()+1).padStart(2,'0')+String(end.getDate()).padStart(2,'0')+'T'+String(end.getHours()).padStart(2,'0')+String(end.getMinutes()).padStart(2,'0')+'00';out.push('BEGIN:VEVENT','UID:'+m.id+'@darts-wm-2027','DTSTAMP:'+stamp,'DTSTART;TZID=Europe/Berlin:'+start,'DTEND;TZID=Europe/Berlin:'+endstr,'SUMMARY:'+esc('Darts-WM: '+m.a+' – '+m.b),'DESCRIPTION:'+esc((m.round===2?'Mögliche Paarung. ':'')+'Startzeit nach Darts1; Verzögerungen möglich. Quelle: '+SOURCE),'LOCATION:Alexandra Palace, London','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Darts-WM-Spiel beginnt in 30 Minuten','END:VALARM','END:VEVENT')});out.push('END:VCALENDAR');const blob=new Blob([out.join('\r\n')],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Darts-WM-2027-persoenlicher-Spielplan.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);toast(ev.length+' Termine exportiert')}
 
-async function loadLiveResults(manual){
-  try{
-    const response=await fetch('./live-results.json',{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
-    if(!data||!Array.isArray(data.matches))throw new Error('Ungültiges Ergebnisformat');
-    const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache';
-    if(!loadedFromCache){
-      lastSuccessfulFetch=new Date();
-      try{localStorage.setItem(LAST_SUCCESSFUL_FETCH_KEY,lastSuccessfulFetch.toISOString());}catch(error){}
-    }
-    liveData=data;
-    rebuildLiveIndex();
-    render();
-    const expectedFixtures=matches.filter(m=>m.round===1);
-    const missingFixtures=expectedFixtures.filter(m=>!findLiveResult(m));
-    const mappingComplete=data.matches.length===64&&liveMatches.length===64&&missingFixtures.length===0;
-    const formatTimestamp=value=>{
-      const parsed=value?new Date(value):null;
-      return parsed&&!Number.isNaN(parsed.getTime())?parsed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'im Ergebnisfeed nicht verfügbar';
-    };
-    const sourceCheckedText=formatTimestamp(data.checkedAt);
-    const feedFetchedText=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'auf diesem Gerät nicht lokal gespeichert';
-    const changedText=formatTimestamp(data.updatedAt);
-    if(data.status==='ok'&&mappingComplete){
-      if(loadedFromCache){
-        setUpdateStatus('Gespeicherte Ergebnisdaten · Darts1 zuletzt geprüft: '+sourceCheckedText+' · Feed zuletzt auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText);
-      }else{
-        setUpdateStatus('Darts1 zuletzt geprüft: '+sourceCheckedText+' · Ergebnisfeed auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText+' · automatischer Darts1-Abgleich ca. alle 5 Minuten; App-Prüfung ca. jede Minute');
-      }
-      if(manual)toast('Ergebnisdaten neu geladen');
-    }else{
-      setUpdateStatus('Datenzuordnung unvollständig · Darts1 zuletzt geprüft: '+sourceCheckedText+' · '+liveMatches.length+' von 64 Partien eindeutig zugeordnet.');
-      if(manual)toast('Ergebnisdaten sind nicht vollständig zugeordnet');
-    }
-  }catch(error){
-    const lastFetch=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch keiner';
-    setUpdateStatus('Ergebnisdaten momentan nicht erreichbar · letzter erfolgreicher Feed-Abruf auf diesem Gerät: '+lastFetch+'. Der zuletzt geladene Stand bleibt erhalten.');
-    if(manual)toast('Aktualisierung derzeit nicht möglich');
-  }
-}
-$('#refresh').onclick=()=>loadLiveResults(true);
 $('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');
 $('#toggleFavorite').onclick=toggleProfileFavorite;
 document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closePlayerProfile));
@@ -814,7 +740,7 @@ document.addEventListener('keydown',event=>{
   }
 };
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
-renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+renderFavoriteSummary();updateStats();render();if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   let reloadingForUpdate=false;
   const publishedAppVersionKey='darts-wm-published-app-version-v1';
   let publishedAppVersion=(()=>{
@@ -854,7 +780,6 @@ renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterva
     if(document.visibilityState==='visible'){
       checkAppUpdate();
       checkPublishedVersion();
-      loadLiveResults(false);
     }
   };
   window.addEventListener('load',()=>{
