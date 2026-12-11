@@ -244,6 +244,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   .versus{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:6px}
   .vs.live-score{min-width:42px}
 }
+.versus{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)}
+.vs.live-score{display:flex;align-items:center;justify-content:center;min-width:56px;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex-wrap:nowrap;font-variant-numeric:tabular-nums;}
+@media(max-width:420px){.versus{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:5px}.vs.live-score{min-width:54px;padding-inline:3px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
