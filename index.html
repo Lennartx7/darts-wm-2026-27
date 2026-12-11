@@ -434,7 +434,16 @@ function resolveSourcePlayer(alias){
   return candidates.length===1?candidates[0]:null;
 }
 const pairKey=(a,b)=>[foldText(a),foldText(b)].sort().join('::');
-let liveData=null,liveMatches=[],lastSuccessfulFetch=null;
+const LAST_SUCCESSFUL_FETCH_KEY='darts-wm-last-results-fetch-v1';
+let liveData=null,liveMatches=[];
+let lastSuccessfulFetch=(()=>{
+  try{
+    const saved=localStorage.getItem(LAST_SUCCESSFUL_FETCH_KEY);
+    if(!saved)return null;
+    const parsed=new Date(saved);
+    return Number.isNaN(parsed.getTime())?null:parsed;
+  }catch(error){return null;}
+})();
 function rebuildLiveIndex(){
   liveMatches=(liveData&&Array.isArray(liveData.matches)?liveData.matches:[]).map(row=>{
     const a=resolveSourcePlayer(row.player1),b=resolveSourcePlayer(row.player2);
@@ -685,7 +694,11 @@ async function loadLiveResults(manual){
     if(!response.ok)throw new Error('HTTP '+response.status);
     const data=await response.json();
     if(!data||!Array.isArray(data.matches))throw new Error('Ungültiges Ergebnisformat');
-    lastSuccessfulFetch=new Date();
+    const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache';
+    if(!loadedFromCache){
+      lastSuccessfulFetch=new Date();
+      try{localStorage.setItem(LAST_SUCCESSFUL_FETCH_KEY,lastSuccessfulFetch.toISOString());}catch(error){}
+    }
     liveData=data;
     rebuildLiveIndex();
     render();
@@ -695,8 +708,12 @@ async function loadLiveResults(manual){
     if(data.status==='ok'&&mappingComplete){
       const changed=data.updatedAt?new Date(data.updatedAt):null;
       const dateText=changed&&!Number.isNaN(changed.getTime())?changed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht angegeben';
-      const checkedText=lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-      setUpdateStatus('Quelle zuletzt erfolgreich geprüft: '+checkedText+' Uhr · letzte Ergebnisänderung: '+dateText+' · automatischer Abruf ca. alle 15 Minuten');
+      const checkedText=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'auf diesem Gerät nicht gespeichert';
+      if(loadedFromCache){
+        setUpdateStatus('Offline · gespeicherte Ergebnisse geladen · letzter erfolgreicher Online-Abruf: '+checkedText+' · letzte Ergebnisänderung: '+dateText);
+      }else{
+        setUpdateStatus('Quelle zuletzt erfolgreich geprüft: '+checkedText+' · letzte Ergebnisänderung: '+dateText+' · automatischer Abruf ca. alle 15 Minuten');
+      }
       if(manual)toast('Ergebnisdaten neu geladen');
     }else{
       const checkedText=lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
