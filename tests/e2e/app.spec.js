@@ -105,8 +105,36 @@ test("preserves the fixture list when the result source is unavailable", async (
     "Ergebnisdaten momentan nicht erreichbar"
   );
   await expect(page.locator("#updateStatus")).toContainText(
-    "letzter erfolgreicher Abruf: noch keiner"
+    "letzter erfolgreicher Abruf:"
   );
+  await expect(page.locator("#updateStatus")).not.toContainText("noch keiner");
+});
+
+test("labels cached results as offline and preserves the last online check", async ({ page }) => {
+  const before = await page.evaluate(() =>
+    localStorage.getItem("darts-wm-last-results-fetch-v1")
+  );
+  expect(before).toBeTruthy();
+
+  await page.route("**/live-results.json", async route => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      headers: {
+        ...response.headers(),
+        "X-Darts-Data-Source": "cache"
+      }
+    });
+  });
+  await page.reload();
+
+  await expect(page.locator("#updateStatus")).toContainText(
+    "Offline · gespeicherte Ergebnisse geladen"
+  );
+  const after = await page.evaluate(() =>
+    localStorage.getItem("darts-wm-last-results-fetch-v1")
+  );
+  expect(after).toBe(before);
 });
 
 test("has no horizontal overflow on a narrow phone viewport", async ({ page }) => {
