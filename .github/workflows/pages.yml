@@ -49,7 +49,8 @@ jobs:
             echo "::error::Impeccable could not scan index.html."
             exit 1
           elif [ "$status" -eq 2 ]; then
-            echo "::warning::Impeccable found design issues. See the attached report; review and fix relevant findings."
+            echo "::error::Impeccable found design issues. See the attached report and fix all findings before deployment."
+            exit 2
           elif [ "$status" -ne 0 ]; then
             echo "::error::Unexpected Impeccable detector exit code: $status"
             exit "$status"
