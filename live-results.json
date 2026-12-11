@@ -1,6 +1,519 @@
 {
-  "status": "pending",
+  "status": "ok",
   "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
-  "updatedAt": null,
-  "matches": []
+  "updatedAt": "2026-12-11T12:29:52Z",
+  "matches": [
+    {
+      "matchNumber": 1,
+      "player1": "L.Littler",
+      "player2": "C.Kist",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 2,
+      "player1": "M.Kuivenhoven",
+      "player2": "A.Sevada",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 3,
+      "player1": "J.Cullen",
+      "player2": "T.Morris",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 4,
+      "player1": "S.Williams",
+      "player2": "J.d.Zwaan",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 5,
+      "player1": "C.Dobey",
+      "player2": "C.Dekker",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 6,
+      "player1": "I.White",
+      "player2": "K.W.Cheng",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 7,
+      "player1": "K.Doets",
+      "player2": "D.Herberg",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 8,
+      "player1": "C.Scutt",
+      "player2": "C.Wilson",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 9,
+      "player1": "J.Wade",
+      "player2": "B.Greaves",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 10,
+      "player1": "G.Clemens",
+      "player2": "M.Cuming",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 11,
+      "player1": "C.Menzies",
+      "player2": "J.Drayton",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 12,
+      "player1": "J.d.Graaf",
+      "player2": "D.Fidler",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 13,
+      "player1": "N.Aspinall",
+      "player2": "J.v.Schie",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 14,
+      "player1": "C.Rydz",
+      "player2": "K.Baysal",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 15,
+      "player1": "R.Cross",
+      "player2": "D.Coulson",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 16,
+      "player1": "R.Pietreczko",
+      "player2": "D.Klose",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 17,
+      "player1": "L.Humphries",
+      "player2": "O.Bates",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 18,
+      "player1": "B.Brooks",
+      "player2": "P.Krohne",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 19,
+      "player1": "W.O'Connor",
+      "player2": "L.Wen",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 20,
+      "player1": "R.Edhouse",
+      "player2": "D.Labanauskas",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 21,
+      "player1": "J.Rock",
+      "player2": "A.Gawlas",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 22,
+      "player1": "J.Hurrell",
+      "player2": "C.Manby",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 23,
+      "player1": "J.Wattimena",
+      "player2": "J.Salate",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 24,
+      "player1": "R.Evans",
+      "player2": "D.Pilgrim",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 25,
+      "player1": "J.Clayton",
+      "player2": "J.Hunt",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 26,
+      "player1": "C.Reyes",
+      "player2": "A.Self",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 27,
+      "player1": "A.Gilding",
+      "player2": "L.Y.Lee",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 28,
+      "player1": "K.Huybrechts",
+      "player2": "H.Muramatsu",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 29,
+      "player1": "M.Schindler",
+      "player2": "Vandenbogaerde",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 30,
+      "player1": "K.Sedlacek",
+      "player2": "D.Munyua",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 31,
+      "player1": "K.Ratajski",
+      "player2": "J.Long",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 32,
+      "player1": "S.Bialecki",
+      "player2": "C.Perez",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 33,
+      "player1": "G.v.Veen",
+      "player2": "F.Krueger",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 34,
+      "player1": "P.Wright",
+      "player2": "H.Coates",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 35,
+      "player1": "D.Gurney",
+      "player2": "A.Borbely",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 36,
+      "player1": "M.Suljovic",
+      "player2": "S.Kosters",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 37,
+      "player1": "D.Noppert",
+      "player2": "B.Hall",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 38,
+      "player1": "J.Hood",
+      "player2": "D.Larsson",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 39,
+      "player1": "G.Anderson",
+      "player2": "J.v.d.Velde",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 40,
+      "player1": "M.Smith",
+      "player2": "B.Klinge",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 41,
+      "player1": "Ro.Smith",
+      "player2": "R.Rodriguez",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 42,
+      "player1": "R.Owen",
+      "player2": "D.Cameron",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 43,
+      "player1": "N.Zonneveld",
+      "player2": "G.Mawson",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 44,
+      "player1": "M.Razma",
+      "player2": "P.Nebrida",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 45,
+      "player1": "S.Bunting",
+      "player2": "M.Sakai",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 46,
+      "player1": "L.Wenig",
+      "player2": "V.Pruim",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 47,
+      "player1": "D.v.Duijvenbode",
+      "player2": "R.v.Staden",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 48,
+      "player1": "R.v.Barneveld",
+      "player2": "G.Hayter",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 49,
+      "player1": "G.Price",
+      "player2": "Ra.Smith",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 50,
+      "player1": "A.Soutar",
+      "player2": "A.Merkx",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 51,
+      "player1": "N.Springer",
+      "player2": "T.Bissell",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 52,
+      "player1": "B.Dolan",
+      "player2": "R.Arihara",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 53,
+      "player1": "R.Searle",
+      "player2": "T.Sykes",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 54,
+      "player1": "M.Mansell",
+      "player2": "C.Crabtree",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 55,
+      "player1": "L.Woodhouse",
+      "player2": "B.Robb",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 56,
+      "player1": "R.Veenstra",
+      "player2": "M.L.Leung",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 57,
+      "player1": "M.v.Gerwen",
+      "player2": "J.Marques",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 58,
+      "player1": "K.Barry",
+      "player2": "F.Sherrock",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 59,
+      "player1": "R.Joyce",
+      "player2": "L.Weber",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 60,
+      "player1": "M.D.Decker",
+      "player2": "N.Kumar",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 61,
+      "player1": "W.Nijman",
+      "player2": "J.v.d.Herik",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 62,
+      "player1": "M.Hopp",
+      "player2": "G.Ritchie",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 63,
+      "player1": "D.Heta",
+      "player2": "A.Östlund",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    },
+    {
+      "matchNumber": 64,
+      "player1": "D.Chisnall",
+      "player2": "L.Ashton",
+      "score1": 0,
+      "score2": 0,
+      "status": "not_started"
+    }
+  ]
 }
