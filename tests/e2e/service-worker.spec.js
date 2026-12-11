@@ -17,7 +17,7 @@ test("reopens the maintenance-mode app from the service-worker cache offline", a
   expect(controlled).toBeTruthy();
 
   await expect(page.locator("#updateStatus")).toContainText(
-    "Live-Ergebnisse sind derzeit in Wartung"
+    "abgeschlossene Ergebnisse geladen"
   );
   await expect(page.locator("#matches .card")).toHaveCount(64);
 
@@ -27,6 +27,6 @@ test("reopens the maintenance-mode app from the service-worker cache offline", a
   await expect(page).toHaveTitle(/Darts WM 2026\/27/);
   await expect(page.locator("#matches .card")).toHaveCount(64);
   await expect(page.locator("#updateStatus")).toContainText(
-    "Live-Ergebnisse sind derzeit in Wartung"
+    "abgeschlossene Ergebnisse geladen"
   );
 });
