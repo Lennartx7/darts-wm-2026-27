@@ -776,7 +776,10 @@ document.addEventListener('keydown',event=>{
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
 renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
   let reloadingForUpdate=false;
-  let publishedAppVersion=null;
+  const publishedAppVersionKey='darts-wm-published-app-version-v1';
+  let publishedAppVersion=(()=>{
+    try{return localStorage.getItem(publishedAppVersionKey)||null;}catch(error){return null;}
+  })();
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(reloadingForUpdate)return;
     reloadingForUpdate=true;
@@ -794,8 +797,14 @@ renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterva
       if(!response.ok)return;
       const data=await response.json();
       if(!data||typeof data.version!=='string')return;
-      if(publishedAppVersion===null){publishedAppVersion=data.version;return;}
+      if(publishedAppVersion===null){
+        publishedAppVersion=data.version;
+        try{localStorage.setItem(publishedAppVersionKey,data.version);}catch(error){}
+        return;
+      }
       if(data.version!==publishedAppVersion&&!reloadingForUpdate){
+        publishedAppVersion=data.version;
+        try{localStorage.setItem(publishedAppVersionKey,data.version);}catch(error){}
         reloadingForUpdate=true;
         window.location.reload();
       }
