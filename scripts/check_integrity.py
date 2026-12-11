@@ -97,6 +97,16 @@ def main() -> None:
     rows = parse_fixtures(source)
     if len({row["id"] for row in rows}) != len(rows):
         fail("Fixture IDs are not unique.")
+
+    html_ids = re.findall(r'\\bid="([^"]+)"', source)
+    if len(html_ids) != len(set(html_ids)):
+        fail("Duplicate HTML element IDs detected.")
+    referenced_ids = set(re.findall(r"\\$\\(['\\"]#([A-Za-z][A-Za-z0-9_-]*)['\\"]\\)", source))
+    missing_ids = sorted(referenced_ids - set(html_ids))
+    if missing_ids:
+        fail(f"JavaScript refers to missing HTML element IDs: {missing_ids}")
+    if len(re.findall(r"\\$\\(['\\"]#refresh['\\"]\\)\\.onclick", source)) != 1:
+        fail("The result refresh button must have exactly one click handler.")
     first = [row for row in rows if row["round"] == "1"]
     second = [row for row in rows if row["round"] == "2"]
     if len(first) != 64 or len(second) != 32:
