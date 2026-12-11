@@ -24,6 +24,30 @@ test("loads the full fixture list, app metadata and current result status", asyn
   expect(pageErrors).toEqual([]);
 });
 
+test("detects an app deployment after being opened offline", async ({ page }) => {
+  await page.evaluate(() =>
+    localStorage.setItem("darts-wm-published-app-version-v1", "previous-build")
+  );
+  let versionRequests = 0;
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/app-version.json")) versionRequests += 1;
+  });
+  await page.route("**/app-version.json", route =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ version: "current-build" })
+    })
+  );
+
+  await page.reload();
+  await expect.poll(() => versionRequests).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() =>
+    localStorage.getItem("darts-wm-published-app-version-v1")
+  )).toBe("current-build");
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+});
+
 test("searches players and filters the schedule by date", async ({ page }) => {
   const search = page.locator("#search");
   await search.fill("Luke Littler");
