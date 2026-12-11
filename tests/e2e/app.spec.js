@@ -1,8 +1,17 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+const pageErrors = new WeakMap();
+
 test.beforeEach(async ({ page }) => {
+  const errors = [];
+  pageErrors.set(page, errors);
+  page.on("pageerror", error => errors.push(error.message));
   await page.goto("/");
+});
+
+test.afterEach(async ({ page }) => {
+  expect(pageErrors.get(page)).toEqual([]);
 });
 
 test("loads the full fixture list, app metadata and current result status", async ({ page }) => {
@@ -267,4 +276,22 @@ test("passes automated accessibility checks on the schedule and player profile",
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(profileAudit.violations).toEqual([]);
+});
+
+
+test("keeps top and bottom navigation states synchronized on every view", async ({ page }) => {
+  for (const view of ["bracket", "highlights", "more", "plan"]) {
+    await page.locator(`.tabs [data-view="${view}"]`).click();
+    await expect(page.locator(`#view-${view}`)).toBeVisible();
+    await expect(page.locator(`[data-view="${view}"]`)).toHaveCount(2);
+    await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
+    await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
+  }
+
+  for (const view of ["highlights", "more", "bracket", "plan"]) {
+    await page.locator(`.bottom [data-view="${view}"]`).click();
+    await expect(page.locator(`#view-${view}`)).toBeVisible();
+    await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
+    await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
+  }
 });
