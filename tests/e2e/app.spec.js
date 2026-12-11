@@ -188,10 +188,21 @@ test("opens and saves the personal favorite editor", async ({ page }) => {
   await expect(page.locator("#favoriteEditor")).toBeVisible();
   await expect(edit).toHaveAttribute("aria-expanded", "true");
 
+  await page.locator("#favoriteSearch").fill("Luke Littler");
+  const luke = page.locator("#favoriteOptions label").filter({ hasText: "Luke Littler" });
+  await expect(luke).toHaveCount(1);
+  await luke.locator("input").uncheck();
+
   await page.locator("#favoriteSearch").fill("Joe Cullen");
-  const option = page.locator("#favoriteOptions label").filter({ hasText: "Joe Cullen" });
-  await expect(option).toHaveCount(1);
-  await option.locator("input").check();
+  const joe = page.locator("#favoriteOptions label").filter({ hasText: "Joe Cullen" });
+  await expect(joe).toHaveCount(1);
+  await joe.locator("input").check();
+
+  // Searching must not discard unsaved changes to players outside the current result set.
+  await page.locator("#favoriteSearch").fill("Luke Littler");
+  await expect(page.locator("#favoriteOptions input[value='Luke Littler']")).not.toBeChecked();
+
+  await page.locator("#favoriteSearch").fill("Joe Cullen");
   await page.locator("#saveFavorites").click();
 
   await expect(page.locator("#favoriteEditor")).toBeHidden();
@@ -200,6 +211,7 @@ test("opens and saves the personal favorite editor", async ({ page }) => {
     JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
   );
   expect(saved).toContain("Joe Cullen");
+  expect(saved).not.toContain("Luke Littler");
 });
 
 test("preserves the fixture list when the result source is unavailable", async ({ page }) => {
@@ -294,4 +306,50 @@ test("keeps top and bottom navigation states synchronized on every view", async 
     await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
     await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
   }
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.locator(".bottom [data-view='bracket']").click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+});
+
+
+
+test("keeps the favorite editor open and reports a storage failure honestly", async ({ page }) => {
+  await page.addInitScript(() => {
+    const originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, value) {
+      if (key === "darts-wm-2027-favorites-v1") {
+        throw new DOMException("Storage blocked", "QuotaExceededError");
+      }
+      return originalSetItem.call(this, key, value);
+    };
+  });
+  await page.reload();
+
+  await page.locator(".bottom [data-view='more']").click();
+  await page.locator("#editFavorites").click();
+  await page.locator("#favoriteSearch").fill("Joe Cullen");
+  await page.locator("#favoriteOptions input[value='Joe Cullen']").check();
+  await page.locator("#saveFavorites").click();
+
+  await expect(page.locator("#favoriteEditor")).toBeVisible();
+  await expect(page.locator("#toast")).toContainText("Favoriten konnten nicht gespeichert werden");
+  const stored = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
+  );
+  expect(stored).not.toContain("Joe Cullen");
+});
+
+test("passes accessibility checks in every navigation view and the favorite editor", async ({ page }) => {
+  const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+  for (const view of ["bracket", "highlights", "more"]) {
+    await page.locator(`.tabs [data-view="${view}"]`).click();
+    const audit = await new AxeBuilder({ page }).withTags(tags).analyze();
+    expect(audit.violations).toEqual([]);
+  }
+
+  await page.locator("#editFavorites").click();
+  const editorAudit = await new AxeBuilder({ page }).withTags(tags).analyze();
+  expect(editorAudit.violations).toEqual([]);
 });

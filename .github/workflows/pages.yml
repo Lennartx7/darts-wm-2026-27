@@ -29,8 +29,16 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - name: Install development-only test tools
         run: npm install --no-audit --no-fund --no-package-lock
+      - name: Run service worker unit tests
+        run: npm run test:unit
+      - name: Run result scraper unit tests
+        run: python -m unittest discover -s tests/python -v
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium webkit
       - name: Run browser and accessibility tests

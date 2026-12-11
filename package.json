@@ -4,7 +4,8 @@
   "description": "Development-only browser and accessibility checks for the Darts WM PWA.",
   "scripts": {
     "test:e2e": "playwright test",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "test:unit": "node --test tests/unit/*.test.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

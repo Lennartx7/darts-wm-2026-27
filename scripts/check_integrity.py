@@ -222,8 +222,12 @@ def main() -> None:
             fail(f"Could not map result source players: {row.get('player1')} / {row.get('player2')}.")
         result_pairs.append(pair_key(a, b))
         score1, score2 = row.get("score1"), row.get("score2")
-        if not isinstance(score1, int) or not isinstance(score2, int) or min(score1, score2) < 0:
-            fail(f"Invalid set score for {row.get('player1')} / {row.get('player2')}.")
+        if (
+            not isinstance(score1, int) or not isinstance(score2, int)
+            or min(score1, score2) < 0 or max(score1, score2) > 3
+            or (score1 >= 3 and score2 >= 3)
+        ):
+            fail(f"Invalid Best-of-5 set score for {row.get('player1')} / {row.get('player2')}.")
         expected_status = (
             "finished" if max(score1, score2) >= 3
             else "in_progress" if score1 > 0 or score2 > 0

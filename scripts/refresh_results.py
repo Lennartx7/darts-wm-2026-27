@@ -93,16 +93,22 @@ def extract_player_rows(document: str) -> list[tuple[int, str]]:
         )
     rows = best[:EXPECTED_PLAYERS]
     names = [name for _, name in rows]
-    if len(set(names)) < 120:
-        raise ValueError("The extracted player rows are not sufficiently unique; refusing to publish.")
+    if len(set(names)) != EXPECTED_PLAYERS:
+        raise ValueError(
+            f"Expected {EXPECTED_PLAYERS} unique player names in the result table, found {len(set(names))}; refusing to publish."
+        )
     return rows
 
 
 def make_matches(rows: list[tuple[int, str]]) -> list[dict[str, object]]:
+    if len(rows) != EXPECTED_PLAYERS:
+        raise ValueError(f"Expected {EXPECTED_PLAYERS} player rows, found {len(rows)}.")
     matches: list[dict[str, object]] = []
     for index in range(0, EXPECTED_PLAYERS, 2):
         score1, player1 = rows[index]
         score2, player2 = rows[index + 1]
+        if min(score1, score2) < 0 or max(score1, score2) > 3 or (score1 >= 3 and score2 >= 3):
+            raise ValueError(f"Invalid Best-of-5 set score: {player1} {score1} – {player2} {score2}.")
         if max(score1, score2) >= 3:
             status = "finished"
         elif score1 > 0 or score2 > 0:

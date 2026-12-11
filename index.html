@@ -596,12 +596,13 @@ function closePlayerProfile(){
 function toggleProfileFavorite(){
   if(!activeProfilePlayer)return;
   const name=activeProfilePlayer,wasFavorite=FAVORITES.includes(name);
-  FAVORITES=wasFavorite?FAVORITES.filter(player=>player!==name):[...FAVORITES,name];
-  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(FAVORITES));}catch(error){toast('Speichern im Browser nicht möglich');return;}
+  const nextFavorites=wasFavorite?FAVORITES.filter(player=>player!==name):[...FAVORITES,name];
+  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(nextFavorites));}catch(error){toast('Favoriten konnten nicht gespeichert werden.');return;}
+  FAVORITES=nextFavorites;
   renderFavoriteSummary();updateStats();render();renderPlayerProfile(name);
   toast(wasFavorite?'Favorit entfernt':'Als Favorit gespeichert');
 }
-function save(){localStorage.setItem(stateKey,JSON.stringify(state));updateStats()}
+function save(){try{localStorage.setItem(stateKey,JSON.stringify(state));updateStats();return true}catch(error){updateStats();toast('Änderungen können nicht dauerhaft gespeichert werden.');return false}}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
 function updateStats(){const fav=matches.filter(m=>m.round===1&&isFavorite(m));$('#countFav').textContent=FAVORITES.length;$('#countMatches').textContent=fav.length;$('#countDone').textContent=fav.filter(m=>status(m)!=='open').length;const next=fav.filter(m=>status(m)==='open'&&new Date(m.date+'T'+m.time+':00')>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];$('#nextMatch').textContent=next?next.a+' – '+next.b:(FAVORITES.length?'Alle Pflichtspiele abgehakt':'Noch keine Favoriten ausgewählt');$('#nextTime').textContent=next?next.time:'✓';$('#nextLabel').textContent=next?dateFmt(next.date).toUpperCase():'DEINE AUSWAHL'}
 
@@ -655,13 +656,13 @@ function card(m){
   el.querySelector('[data-seen]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].status=status(m)==='seen'?'open':'seen';save();render()};
   el.querySelector('[data-open]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].open=!state[m.id].open;render()};
   el.querySelector('[data-winner]').value=winner||'';
-  el.querySelector('[data-winner]').onchange=e=>{state[m.id]=state[m.id]||{};state[m.id].winner=e.target.value;state[m.id].status=e.target.value?'seen':'open';save();render();toast('Ergebnis gespeichert')};
+  el.querySelector('[data-winner]').onchange=e=>{state[m.id]=state[m.id]||{};state[m.id].winner=e.target.value;state[m.id].status=e.target.value?'seen':'open';const saved=save();render();if(saved)toast('Ergebnis gespeichert')};
   el.querySelector('[data-clear]').onclick=()=>{delete state[m.id];save();render()};
   return el;
 }
 function renderList(target,items){const el=$(target);el.innerHTML='';if(!items.length){el.innerHTML='<div class="empty">Keine passenden Spiele gefunden.</div>';return}const groups={};items.forEach(m=>(groups[m.date]??=[]).push(m));Object.keys(groups).sort().forEach(d=>{const head=document.createElement('div');head.className='day';head.innerHTML='<h3>'+dateFmt(d)+'</h3><span>'+groups[d].length+' SPIEL(E)</span>';el.append(head);const grid=document.createElement('div');grid.className='matchgrid';groups[d].forEach(m=>grid.append(card(m)));el.append(grid)})}
 function render(){const q=$('#search').value.toLowerCase().trim(),d=$('#day').value;const filtered=matches.filter(m=>m.round===1&&(!q||(m.a+' '+m.b).toLowerCase().includes(q))&&(d==='all'||d===m.date)&& (filter==='all'||filter==='important'&&(isFavorite(m)||isHighlight(m))||filter==='favorites'&&isFavorite(m)||filter==='highlights'&&isHighlight(m)||filter==='open'&&status(m)==='open'));renderList('#matches',filtered);renderList('#highlights',matches.filter(m=>m.round===1&&isHighlight(m)));renderList('#round2',matches.filter(m=>m.round===2));if(activeProfilePlayer){renderPlayerProfile(activeProfilePlayer);const replacement=[...document.querySelectorAll('[data-player]')].find(button=>button.dataset.player===activeProfilePlayer);if(replacement)previousProfileFocus=replacement;}}
-function setView(v){view=v;['plan','bracket','highlights','more'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));$$('[data-view]').forEach(b=>{const active=b.dataset.view===v;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});if(v==='bracket')renderLater()}
+function setView(v){const changed=view!==v;view=v;['plan','bracket','highlights','more'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));$$('[data-view]').forEach(b=>{const active=b.dataset.view===v;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});if(v==='bracket')renderLater();if(changed)window.scrollTo({top:0,behavior:'smooth'})}
 function renderLater(){const data=[['Sonntag, 20. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Montag, 21. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Dienstag, 22. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['Mittwoch, 23. Dezember','Runde 2','13:30 · 20:00','Best of 5 Sets · 3 zum Sieg'],['27.–28. Dezember','Runde 3','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['29. Dezember','Runde 3 & 4','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['30. Dezember','Runde 4','13:30 · 20:00','Best of 7 Sets · 4 zum Sieg'],['1. Januar 2027','Viertelfinale','13:30 · 20:00','Best of 9 Sets · 5 zum Sieg'],['2. Januar 2027','Halbfinale','20:30','Best of 11 Sets · 6 zum Sieg'],['3. Januar 2027','Finale','21:00','Best of 13 Sets · 7 zum Sieg']];$('#later').innerHTML=data.map(x=>'<div class="route"><div><strong>'+x[0]+' · '+x[1]+'</strong><small>'+x[3]+'</small></div><span>'+x[2]+'</span></div>').join('')}
 $$$('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active));});filter=b.dataset.filter;render()});$('#search').oninput=render;$('#day').innerHTML+=[...new Set(matches.filter(m=>m.round===1).map(m=>m.date))].sort().map(d=>'<option value="'+d+'">'+dateFmt(d)+'</option>').join('');$('#day').onchange=render;
@@ -675,18 +676,25 @@ function renderFavoriteSummary(){
   FAVORITES.forEach(name=>{const chip=document.createElement('span');chip.className='favchip';chip.textContent=name;list.append(chip)});
   count.textContent=FAVORITES.length+' von '+PLAYER_NAMES.length+' Spielern ausgewählt · nur auf diesem Gerät gespeichert';
 }
+let favoriteDraft=null;
 function renderFavoriteOptions(){
   const target=$('#favoriteOptions'),query=foldText($('#favoriteSearch').value);
   if(!target)return;
   target.innerHTML='';
+  const selected=favoriteDraft||FAVORITES;
   PLAYER_NAMES.slice().sort((a,b)=>a.localeCompare(b,'de')).filter(name=>!query||foldText(name).includes(query)).forEach(name=>{
     const label=document.createElement('label');label.className='favorite-option';
-    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.value=name;checkbox.checked=FAVORITES.includes(name);
+    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.value=name;checkbox.checked=selected.includes(name);
+    checkbox.addEventListener('change',()=>{
+      const current=favoriteDraft||FAVORITES;
+      favoriteDraft=checkbox.checked?[...new Set([...current,name])]:current.filter(player=>player!==name);
+    });
     const textNode=document.createElement('span');textNode.textContent=name;
     label.append(checkbox,textNode);target.append(label);
   });
 }
 function openFavoriteEditor(){
+  favoriteDraft=[...FAVORITES];
   $('#favoriteEditor').classList.remove('hidden');
   $('#editFavorites').setAttribute('aria-expanded','true');
   $('#favoriteSearch').value='';
@@ -694,13 +702,16 @@ function openFavoriteEditor(){
   $('#editFavorites').textContent='Auswahl schließen';
 }
 function closeFavoriteEditor(){
+  favoriteDraft=null;
   $('#favoriteEditor').classList.add('hidden');
   $('#editFavorites').setAttribute('aria-expanded','false');
   $('#editFavorites').textContent='Lieblingsspieler auswählen / ändern';
 }
 function saveFavoriteSelection(){
-  FAVORITES=[...$('#favoriteOptions').querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value);
-  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(FAVORITES))}catch(e){toast('Speichern im Browser nicht möglich');}
+  const nextFavorites=[...(favoriteDraft||FAVORITES)];
+  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(nextFavorites));}
+  catch(error){toast('Favoriten konnten nicht gespeichert werden.');return;}
+  FAVORITES=nextFavorites;
   renderFavoriteSummary();
   updateStats();
   render();
@@ -710,7 +721,7 @@ function saveFavoriteSelection(){
 $('#editFavorites').onclick=()=>$('#favoriteEditor').classList.contains('hidden')?openFavoriteEditor():closeFavoriteEditor();
 $('#favoriteSearch').oninput=renderFavoriteOptions;
 $('#saveFavorites').onclick=saveFavoriteSelection;
-$('#resetFavorites').onclick=()=>{FAVORITES=[...DEFAULT_FAVORITES];$('#favoriteSearch').value='';renderFavoriteOptions();toast('Startauswahl geladen – jetzt speichern')};
+$('#resetFavorites').onclick=()=>{favoriteDraft=[...DEFAULT_FAVORITES];$('#favoriteSearch').value='';renderFavoriteOptions();toast('Startauswahl geladen – jetzt speichern')};
 function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function exportICS(){const ev=matches.filter(m=>(m.round===1&&(isFavorite(m)||isHighlight(m)))||(m.round===2&&isFavorite(m)));const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Darts WM//Persoenlicher Plan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Darts-WM · Meine Spiele','X-WR-TIMEZONE:Europe/Berlin'];ev.forEach(m=>{const [y,mo,d]=m.date.split('-'),[hh,mm]=m.time.split(':');const start=y+mo+d+'T'+hh+mm+'00';const end=new Date(m.date+'T'+m.time+':00');end.setMinutes(end.getMinutes()+75);const endstr=end.getFullYear()+String(end.getMonth()+1).padStart(2,'0')+String(end.getDate()).padStart(2,'0')+'T'+String(end.getHours()).padStart(2,'0')+String(end.getMinutes()).padStart(2,'0')+'00';out.push('BEGIN:VEVENT','UID:'+m.id+'@darts-wm-2027','DTSTAMP:'+stamp,'DTSTART;TZID=Europe/Berlin:'+start,'DTEND;TZID=Europe/Berlin:'+endstr,'SUMMARY:'+esc('Darts-WM: '+m.a+' – '+m.b),'DESCRIPTION:'+esc((m.round===2?'Mögliche Paarung. ':'')+'Startzeit nach Darts1; Verzögerungen möglich. Quelle: '+SOURCE),'LOCATION:Alexandra Palace, London','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Darts-WM-Spiel beginnt in 30 Minuten','END:VALARM','END:VEVENT')});out.push('END:VCALENDAR');const blob=new Blob([out.join('\r\n')],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Darts-WM-2027-persoenlicher-Spielplan.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);toast(ev.length+' Termine exportiert')}
 

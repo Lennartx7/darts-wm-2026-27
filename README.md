@@ -42,6 +42,7 @@ Die Produkt- und Designleitlinien liegen in `PRODUCT.md` und `DESIGN.md`. Die Re
 Bei normalen Codeänderungen prüft GitHub Actions vor der Veröffentlichung:
 
 - JavaScript- und Service-Worker-Syntax sowie Spielplan-, Spieler-, Paarungs- und Ergebnisintegrität.
+- Unit-Tests für die isolierte Cache-Verwaltung des Service Workers und den Ergebnisdaten-Scraper.
 - Playwright-Browserabläufe auf Desktop-Chromium, mobilem Chromium und iPhone-großem WebKit.
 - Accessibility mit axe-core auf dem Spielplan und im Spielerprofil.
 - Den Impeccable-Detektor auf Designprobleme. Neue Findings blockieren die Veröffentlichung.
@@ -57,6 +58,8 @@ npm install
 npx playwright install --with-deps chromium webkit
 npm run test:e2e
 npx impeccable@4.13.6 detect --json index.html
+npm run test:unit
+python -m unittest discover -s tests/python -v
 python scripts/check_integrity.py
 ```
 
