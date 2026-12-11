@@ -1,35 +1,70 @@
-const CACHE = "darts-wm-app-v3";
+const CACHE = "darts-wm-app-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./live-results.json"];
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
-  self.skipWaiting();
+  event.waitUntil(Promise.all([
+    caches.open(CACHE).then(cache => cache.addAll(CORE)),
+    self.skipWaiting()
+  ]));
 });
+
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
+
 self.addEventListener("fetch", event => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
   if (url.pathname.endsWith("/live-results.json")) {
-    event.respondWith(fetch(event.request, { cache: "no-store" }).then(response => {
-      if (response.ok) caches.open(CACHE).then(cache => cache.put("./live-results.json", response.clone()));
-      return response;
-    }).catch(() => caches.match("./live-results.json")));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          await cache.put("./live-results.json", response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await caches.match("./live-results.json")) ||
+          new Response("Ergebnisdaten offline nicht verfügbar.", {
+            status: 503,
+            headers: { "Content-Type": "text/plain; charset=utf-8" }
+          });
+      }
+    })());
     return;
   }
-  if (event.request.mode === "navigate") {
-    event.respondWith(fetch(new Request(event.request, { cache: "no-cache" })).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put("./index.html", copy));
-      return response;
-    }).catch(() => caches.match("./index.html")));
+
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(new Request(request, { cache: "no-cache" }));
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          await cache.put("./index.html", response.clone());
+        }
+        return response;
+      } catch (error) {
+        return (await caches.match("./index.html")) || Response.error();
+      }
+    })());
     return;
   }
-  event.respondWith(caches.match(event.request).then(hit => hit || fetch(event.request).then(response => {
-    if (response.ok) caches.open(CACHE).then(cache => cache.put(event.request, response.clone()));
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) {
+      const cache = await caches.open(CACHE);
+      await cache.put(request, response.clone());
+    }
     return response;
-  })));
+  })());
 });
