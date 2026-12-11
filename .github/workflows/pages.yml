@@ -3,30 +3,85 @@ name: Deploy Darts WM app to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: "pages"
+  group: "${{ github.workflow }}-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
+  quality:
+    if: ${{ github.event_name != 'schedule' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install development-only test tools
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run browser and accessibility tests
+        run: npm run test:e2e
+      - name: Run Impeccable source design scan
+        id: impeccable
+        shell: bash
+        run: |
+          set +e
+          npx --yes impeccable@4.13.6 detect --json index.html > impeccable-findings.json
+          status=$?
+          set -e
+          echo "Impeccable detector exit code: $status"
+          cat impeccable-findings.json
+          if [ "$status" -eq 1 ]; then
+            echo "::error::Impeccable could not scan index.html."
+            exit 1
+          elif [ "$status" -eq 2 ]; then
+            echo "::warning::Impeccable found design issues. See the attached report; review and fix relevant findings."
+          elif [ "$status" -ne 0 ]; then
+            echo "::error::Unexpected Impeccable detector exit code: $status"
+            exit "$status"
+          fi
+      - name: Upload browser and design audit reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: darts-wm-quality-reports
+          path: |
+            playwright-report/
+            test-results/
+            impeccable-findings.json
+          if-no-files-found: warn
+          retention-days: 30
+
   deploy:
+    needs: quality
+    if: ${{ always() && github.event_name != 'pull_request' && (needs.quality.result == 'success' || needs.quality.result == 'skipped') }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Validate app JavaScript
@@ -35,10 +90,10 @@ jobs:
           import re
           from pathlib import Path
           source = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", source, flags=re.IGNORECASE)
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", source, flags=re.IGNORECASE)
           if not scripts:
               raise SystemExit("No inline application script found.")
-          Path("/tmp/darts-wm-app.js").write_text("\n".join(scripts), encoding="utf-8")
+          Path("/tmp/darts-wm-app.js").write_text("\\n".join(scripts), encoding="utf-8")
           PY
           node --check /tmp/darts-wm-app.js
           node --check sw.js
