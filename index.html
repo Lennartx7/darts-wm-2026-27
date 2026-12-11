@@ -154,11 +154,14 @@ function findLiveResult(m){
 function resolveRoundSlotPlayer(label){
   const cleaned=String(label||'').trim();
   const target=foldText(cleaned);
-  const singleWord=!/\\s/.test(cleaned);
-  const candidates=PLAYER_NAMES.filter(full=>{
-    const tokens=full.split(/\\s+/);
+  const singleWord=!/\s/.test(cleaned);
+  let candidates=PLAYER_NAMES.filter(full=>{
+    const tokens=full.split(/\s+/);
     return singleWord?foldText(tokens[tokens.length-1])===target:foldText(full).endsWith(target);
   });
+  if(singleWord&&!candidates.length){
+    candidates=PLAYER_NAMES.filter(full=>foldText(full.split(/\s+/)[0]).startsWith(target));
+  }
   return candidates.length===1?candidates[0]:null;
 }
 function getPotentialWinner(slot){
