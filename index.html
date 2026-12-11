@@ -100,7 +100,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 .search{padding:11px 13px}
 .search::placeholder{color:#91a092;opacity:1}
-.search:focus,.filter:focus{border-color:var(--green);outline:none}
+.search:focus,.filter:focus{border-color:var(--green)}
+.search:focus-visible,.filter:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .filter{padding:10px 12px}
 .chips{gap:7px;margin:0 0 15px}
 .chips button{
@@ -574,11 +575,15 @@ function openPlayerProfile(name){
   $('#playerTitle').textContent=name;
   renderPlayerProfile(name);
   $('#playerModal').classList.remove('hidden');
+  document.querySelector('.shell').inert=true;
+  document.querySelector('.bottom').inert=true;
   document.body.style.overflow='hidden';
   $('#closePlayerProfile').focus();
 }
 function closePlayerProfile(){
   $('#playerModal').classList.add('hidden');
+  document.querySelector('.shell').inert=false;
+  document.querySelector('.bottom').inert=false;
   document.body.style.overflow='';
   activeProfilePlayer=null;
   if(previousProfileFocus&&typeof previousProfileFocus.focus==='function')previousProfileFocus.focus();
