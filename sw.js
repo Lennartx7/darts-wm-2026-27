@@ -1,4 +1,4 @@
-const CACHE = "darts-wm-app-v5";
+const CACHE = "darts-wm-app-v6";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./live-results.json"];
 
 self.addEventListener("install", event => {
@@ -43,14 +43,30 @@ self.addEventListener("fetch", event => {
         if (response.ok) {
           const cache = await caches.open(CACHE);
           await cache.put("./live-results.json", response.clone());
+          const headers = new Headers(response.headers);
+          headers.set("X-Darts-Data-Source", "network");
+          return new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers
+          });
         }
         return response;
       } catch (error) {
-        return (await caches.match("./live-results.json")) ||
-          new Response("Ergebnisdaten offline nicht verfügbar.", {
-            status: 503,
-            headers: { "Content-Type": "text/plain; charset=utf-8" }
+        const cached = await caches.match("./live-results.json");
+        if (cached) {
+          const headers = new Headers(cached.headers);
+          headers.set("X-Darts-Data-Source", "cache");
+          return new Response(cached.body, {
+            status: cached.status,
+            statusText: cached.statusText,
+            headers
           });
+        }
+        return new Response("Ergebnisdaten offline nicht verfügbar.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
       }
     })());
     return;
