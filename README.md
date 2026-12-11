@@ -26,9 +26,16 @@ Falls Pages für das Repository noch nicht aktiviert ist: **Settings → Pages �
 3. „Zum Home-Bildschirm“ wählen.
 4. „Hinzufügen“ tippen.
 
-## Aktualität und Grenzen
-Die eingebauten Begegnungen und Startzeiten sind ein gepflegter Spielplanstand. Die App hat noch keine verifizierte Live-Ergebnis-API und behauptet daher nicht, Ergebnisse automatisch zu aktualisieren. Über die Links in der App lassen sich die aktuellen Ergebnisse und der veröffentlichte Spielplan beim Anbieter öffnen.
+## Automatische Ergebnisse
+- GitHub Actions ruft die veröffentlichte Darts1-Ergebnisseite ungefähr alle 15 Minuten ab.
+- Die Tabelle wird lokal im Workflow in ein JSON-Format umgewandelt; dafür ist kein kostenpflichtiger API-Dienst erforderlich.
+- Die App lädt den letzten veröffentlichten Ergebnisstand beim Öffnen und während der Nutzung erneut.
+- Abgeschlossene Erstrundenpartien zeigen den Satzstand und den Sieger; daraus werden bekannte Teilnehmer der zweiten Runde ergänzt.
+- Neue Daten werden nur dann im Repository gespeichert, wenn sich die Ergebnisse tatsächlich geändert haben.
+- Ändert Darts1 die Tabellenstruktur oder ist die Seite vorübergehend nicht erreichbar, bleibt der letzte gültige Datenstand erhalten.
 
-Der Service Worker ermöglicht das erneute Öffnen der zuletzt geladenen App bei schlechter Verbindung. Push-Benachrichtigungen benötigen einen separaten Push-Dienst und sind derzeit nicht aktiviert.
+Die Quelle ist die öffentlich sichtbare Ergebnisübersicht von Darts1. Die Anwurfzeiten können sich durch längere vorherige Spiele verschieben. Der Abruf ist kein sekundengenauer Live-Ticker. Push-Benachrichtigungen benötigen weiterhin einen separaten Push-Dienst und sind nicht aktiviert.
+
+Der Service Worker hält den letzten Ergebnisstand auch für den Offline-Fall vor.
 
 Quelle für Spielplan und Startzeiten: https://www.darts1.de/dart-wm/dart-wm-startzeiten.php
