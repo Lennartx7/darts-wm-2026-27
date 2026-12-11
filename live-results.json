@@ -1,8 +1,8 @@
 {
   "status": "ok",
   "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
-  "checkedAt": "2026-12-11T22:31:29Z",
-  "updatedAt": "2026-12-11T22:31:29Z",
+  "checkedAt": "2026-12-11T23:19:21Z",
+  "updatedAt": "2026-12-11T23:19:21Z",
   "matches": [
     {
       "matchNumber": 1,
@@ -96,9 +96,9 @@
       "matchNumber": 12,
       "player1": "J.d.Graaf",
       "player2": "D.Fidler",
-      "score1": 0,
+      "score1": 3,
       "score2": 0,
-      "status": "not_started"
+      "status": "finished"
     },
     {
       "matchNumber": 13,
