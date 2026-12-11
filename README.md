@@ -12,7 +12,7 @@ Die installierbare Darts-WM-Begleit-App für den gemeinsamen Spielplan, persönl
 - Filter nach Favoriten, Highlights, offenen Spielen, Datum und Spielersuche.
 - Ergebnisse und Satzstände der 64 Erstrundenpartien aus dem veröffentlichten Darts1-Ergebnisfeed.
 - Set-Formate je Runde, Kalenderexport und lokale Markierungen.
-- Installierbare PWA mit automatischer Versionsprüfung und Offline-Grundfunktionen.
+- Installierbare PWA mit automatischer Versionsprüfung und Offline-Grundfunktionen. Der Service Worker verwaltet ausschließlich eigene Darts-WM-Caches.
 
 ## Installation
 
