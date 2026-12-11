@@ -7,6 +7,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
+    # Poll the published results table every five minutes.
     - cron: "*/5 * * * *"
 
 permissions:
