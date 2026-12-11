@@ -30,6 +30,11 @@ test("keeps live polling paused while preserving completed match results", async
   await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".tag.result")).toHaveText("BEENDET");
   await expect(page.locator("#matches .card").filter({ hasText: "Tommy Morris" })).toContainText("Sieger: Joe Cullen");
   await expect.poll(() => liveFeedRequests).toBe(1);
+  const refresh = page.getByRole("button", { name: "Fertige Ergebnisse aktualisieren" });
+  await expect(refresh).toBeVisible();
+  await refresh.click();
+  await expect.poll(() => liveFeedRequests).toBe(2);
+  await expect(page.locator("#updateStatus")).toContainText(/abgeschlossene Ergebnisse geladen/i);
 });
 
 test("loads the full fixture list, app metadata and maintenance status", async ({ page }) => {
