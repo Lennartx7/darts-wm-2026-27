@@ -254,7 +254,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 <section class="hero"><div class="kicker">● DEIN PERSÖNLICHER WM-PLAN</div><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="stats"><div class="stat"><b id="countFav">18</b><span>Lieblingsspieler</span></div><div class="stat"><b id="countMatches">17</b><span>Spiele mit Favoriten</span></div><div class="stat"><b id="countDone">0</b><span>Gesehen</span></div></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES FAVORITENSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus">Ergebnisdaten werden geladen …</p></section>
 <nav class="tabs"><button class="active" data-view="plan">Spielplan</button><button data-view="bracket">Turnierbaum</button><button data-view="highlights">Highlights</button><button data-view="more">Mehr</button></nav>
 <section id="view-plan"><div class="toolbar"><input id="search" class="search" placeholder="Spieler oder Gegner suchen …"><select id="day" class="filter"><option value="all">Alle Tage</option></select></div><div class="chips" id="filters"><button data-filter="important">Wichtig für mich</button><button data-filter="favorites">Meine Favoriten</button><button data-filter="highlights">Highlights</button><button class="active" data-filter="all">Alle Spiele</button><button data-filter="open">Noch offen</button></div><div id="matches"></div></section>
-<section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Mögliche Zweitrunden-Paarungen sind vorläufig. Spätere Matchzeiten werden erst mit der offiziellen Ansetzung konkret.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
+<section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Die Zweitrunden-Paarungen sind vorläufig. Auch die Reihenfolge und Anwurfzeiten können sich noch ändern; maßgeblich ist der aktuelle Spielplan.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
 <section id="view-highlights" class="hidden"><h2 class="section-title">Die Extra-Highlights</h2><p class="sub">Zusätzliche Begegnungen, die unabhängig von deinen Favoriten interessant sein könnten.</p><div id="highlights"></div><div class="panel"><h3>Auswahlkriterien</h3><p>Die Zusatz-Highlights orientieren sich an der offiziellen PDC-Turniervorschau und ergänzen diese um besondere sportliche oder historische Konstellationen. Die Auswahl ist bewusst großzügig, damit interessante Partien nicht zu schnell herausgefiltert werden. Sie ist eine redaktionelle Orientierung – keine Rangliste und keine Garantie für ein enges Match. Ergebnisse und Sieger ändern diese Auswahl nicht automatisch.</p></div></section>
 <section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" placeholder="Spieler suchen …"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Aktuelle Ergebnisse & Spielplan</h3><p>Die App prüft den veröffentlichten Ergebnisstand regelmäßig. Satzstände und Sieger abgeschlossener Spiele erscheinen automatisch; die möglichen Paarungen der zweiten Runde werden mit den Ergebnissen konkretisiert. Der Datenabruf erfolgt kostenlos ungefähr alle 15 Minuten.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem iPhone installieren</h3><p>In Safari über HTTPS öffnen → Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“. Die App kann anschließend wie eine eigene App gestartet werden.</p><p class="note">Deine Häkchen und eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
 <p class="source">Spielplan und Anwurfzeiten: <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" target="_blank" rel="noopener">Darts1</a> · <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener">Ergebnisse</a> · <a href="https://www.pdc.tv/" target="_blank" rel="noopener">PDC</a>. Alle Zeiten sind deutsche Ortszeit.</p>
@@ -369,7 +369,8 @@ const isHighlight=m=>m.extra;
 const status=m=>state[m.id]?.status||'open';
 const PLAYER_NAMES=[...new Set(matches.filter(m=>m.round===1).flatMap(m=>[m.a,m.b]))];
 const foldText=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const SOURCE_NAME_OVERRIDES={'L.Wen':'Lukas Wenig'};
+const SOURCE_NAME_OVERRIDES={'L.Wen':'Lihao Wen'};
+const ROUND_SLOT_NAME_OVERRIDES={'Connor':"William O'Connor",'Wen':'Lihao Wen'};
 function resolveSourcePlayer(alias){
   if(SOURCE_NAME_OVERRIDES[alias])return SOURCE_NAME_OVERRIDES[alias];
   const parts=String(alias||'').split('.').filter(Boolean);
@@ -401,6 +402,7 @@ function findLiveResult(m){
 }
 function resolveRoundSlotPlayer(label){
   const cleaned=String(label||'').trim();
+  if(ROUND_SLOT_NAME_OVERRIDES[cleaned])return ROUND_SLOT_NAME_OVERRIDES[cleaned];
   const target=foldText(cleaned);
   const singleWord=!/\s/.test(cleaned);
   let candidates=PLAYER_NAMES.filter(full=>{
@@ -549,14 +551,17 @@ async function loadLiveResults(manual){
     liveData=data;
     rebuildLiveIndex();
     render();
-    if(data.status==='ok'&&data.matches.length>=64){
+    const expectedFixtures=matches.filter(m=>m.round===1);
+    const missingFixtures=expectedFixtures.filter(m=>!findLiveResult(m));
+    const mappingComplete=data.matches.length===64&&liveMatches.length===64&&missingFixtures.length===0;
+    if(data.status==='ok'&&mappingComplete){
       const changed=data.updatedAt?new Date(data.updatedAt):null;
       const dateText=changed&&!Number.isNaN(changed.getTime())?changed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht angegeben';
       setUpdateStatus('Automatischer Datenabruf ca. alle 15 Minuten · letzter Ergebniswechsel: '+dateText+' · Quelle: Darts1');
       if(manual)toast('Ergebnisdaten neu geladen');
     }else{
-      setUpdateStatus('Noch keine verifizierten Ergebnisdaten verfügbar. Die Spielplanübersicht bleibt nutzbar.');
-      if(manual)toast('Derzeit keine neuen Ergebnisdaten verfügbar');
+      setUpdateStatus('Achtung: Ergebnisdaten konnten nur '+liveMatches.length+' von 64 Partien eindeutig zugeordnet werden. Bitte die Quelle prüfen.');
+      if(manual)toast('Ergebnisdaten sind nicht vollständig zugeordnet');
     }
   }catch(error){
     setUpdateStatus('Ergebnisdaten momentan nicht erreichbar. Es bleibt beim zuletzt geladenen Stand.');
