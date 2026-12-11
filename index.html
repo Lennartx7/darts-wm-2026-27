@@ -564,6 +564,26 @@ async function loadLiveResults(manual){
   }
 }
 $('#refresh').onclick=()=>loadLiveResults(true);
-$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#refresh').onclick=()=>{window.open(RESULTS,'_blank','noopener');toast('Aktuelle Ergebnisübersicht geöffnet')};$('#install').onclick=()=>alert('Auf dem iPhone: In Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen.');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
-renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#install').onclick=()=>alert('Auf dem iPhone: In Safari öffnen → Teilen → Zum Home-Bildschirm → Hinzufügen.');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e});
+renderFavoriteSummary();updateStats();render();loadLiveResults(false);setInterval(()=>loadLiveResults(false),5*60*1000);if('serviceWorker'in navigator&&location.protocol.startsWith('http')){
+  let reloadingForUpdate=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(reloadingForUpdate)return;
+    reloadingForUpdate=true;
+    window.location.reload();
+  });
+  const checkAppUpdate=async()=>{
+    try{
+      const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+      await registration.update();
+      if(!window.__dartsUpdateCheck){
+        window.__dartsUpdateCheck=window.setInterval(()=>registration.update().catch(()=>{}),5*60*1000);
+      }
+    }catch(error){}
+  };
+  window.addEventListener('load',checkAppUpdate,{once:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')checkAppUpdate();
+  });
+}
 </script></body></html>
