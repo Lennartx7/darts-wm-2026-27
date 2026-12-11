@@ -6,8 +6,6 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: read
@@ -112,33 +110,8 @@ jobs:
               compile(Path(filename).read_text(encoding="utf-8"), filename, "exec")
               print(f"Syntax OK: {filename}")
           PY
-      - name: Fetch and parse Darts1 results
-        run: python scripts/refresh_results.py --output live-results.json
       - name: Validate fixture and result integrity
         run: python scripts/check_integrity.py
-      - name: Save result changes
-        run: |
-          if python - <<'PY'
-          import json
-          import subprocess
-          import sys
-          from pathlib import Path
-
-          current = json.loads(Path("live-results.json").read_text(encoding="utf-8"))
-          previous = json.loads(subprocess.check_output(
-              ["git", "show", "HEAD:live-results.json"], text=True
-          ))
-          sys.exit(0 if current.get("matches") == previous.get("matches") else 1)
-          PY
-          then
-            echo "No result changes; publishing the fresh checkedAt timestamp without creating a commit."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add live-results.json
-            git commit -m "Update Darts WM results"
-            git push
-          fi
       - name: Generate app version marker
         run: |
           VERSION=$(cat index.html sw.js | sha256sum | cut -d' ' -f1)
