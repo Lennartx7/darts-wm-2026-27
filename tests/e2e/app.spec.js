@@ -40,12 +40,18 @@ test("detects an app deployment after being opened offline", async ({ page }) =>
     })
   );
 
+  const mainFrameNavigations = [];
+  page.on("framenavigated", frame => {
+    if (frame === page.mainFrame()) mainFrameNavigations.push(frame.url());
+  });
+
   await page.reload();
   await expect.poll(() => versionRequests).toBeGreaterThanOrEqual(1);
-  await expect.poll(() => page.evaluate(() =>
+  await expect.poll(() => mainFrameNavigations.length).toBeGreaterThanOrEqual(2);
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+  expect(await page.evaluate(() =>
     localStorage.getItem("darts-wm-published-app-version-v1")
   )).toBe("current-build");
-  await expect(page.locator("#matches .card")).toHaveCount(64);
 });
 
 test("searches players and filters the schedule by date", async ({ page }) => {
