@@ -248,6 +248,31 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+</style><style>
+.player-link{display:inline;padding:0;border:0;background:transparent;color:inherit;text-align:inherit;font:inherit;font-weight:inherit;line-height:inherit;text-decoration:underline;text-decoration-color:rgba(197,245,139,.35);text-underline-offset:3px;cursor:pointer}
+.player-link:active{color:var(--green)}
+.profile-modal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:rgba(0,0,0,.72);backdrop-filter:blur(9px)}
+.profile-modal.hidden{display:none!important}
+.profile-scrim{position:absolute;inset:0;border:0;background:transparent}
+.profile-sheet{position:relative;width:min(680px,100%);max-height:88vh;overflow:auto;padding:21px 17px calc(22px + env(safe-area-inset-bottom));border:1px solid #405344;border-radius:22px;background:linear-gradient(145deg,#19251c,#101711);box-shadow:0 20px 70px #0009}
+.profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.2px;color:var(--green)}
+.profile-close{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#1a271d;color:var(--txt);font-size:19px}
+.profile-title{margin:8px 0 3px;font-size:clamp(23px,5vw,30px);letter-spacing:-.7px;line-height:1.15}
+.profile-summary{margin:0;color:#b9c7ba;font-size:12px;line-height:1.5}
+.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:15px 0}
+.profile-stat{padding:10px 8px;border:1px solid #314236;border-radius:12px;background:#111a14;min-width:0}
+.profile-stat b{display:block;color:var(--green);font-size:18px;line-height:1.2}
+.profile-stat span{display:block;margin-top:3px;color:#b1beb2;font-size:10px;line-height:1.35}
+.profile-section-title{margin:17px 0 8px;font-size:14px}
+.profile-matches{display:grid;gap:7px}
+.profile-match{padding:11px 12px;border:1px solid #2f4033;border-radius:12px;background:#121b15}
+.profile-match-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;color:#aab8ab;font-size:9px;font-weight:900;letter-spacing:.35px}
+.profile-match strong{display:block;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.profile-match small{display:block;margin-top:4px;color:#b1beb2;font-size:11px;line-height:1.4}
+.profile-actions{display:flex;gap:8px;margin-top:13px}
+.profile-actions button{width:100%}
+@media(min-width:700px){.profile-modal{align-items:center}.profile-sheet{max-height:82vh;padding:24px}}
 </style></head>
 <body><div class="shell">
 <header class="top"><div class="brand"><div class="mark">180</div><div><div class="eyebrow">ALEXANDRA PALACE · LONDON</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div></div><div><button id="refresh" title="Ergebnisdaten neu laden" aria-label="Ergebnisdaten neu laden">↻</button><button id="install" title="App installieren" aria-label="App installieren">＋</button></div></header>
@@ -256,9 +281,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 <section id="view-plan"><div class="toolbar"><input id="search" class="search" placeholder="Spieler oder Gegner suchen …"><select id="day" class="filter"><option value="all">Alle Tage</option></select></div><div class="chips" id="filters"><button data-filter="important">Wichtig für mich</button><button data-filter="favorites">Meine Favoriten</button><button data-filter="highlights">Highlights</button><button class="active" data-filter="all">Alle Spiele</button><button data-filter="open">Noch offen</button></div><div id="matches"></div></section>
 <section id="view-bracket" class="hidden"><h2 class="section-title">Turnierverlauf</h2><p class="sub">Die Zweitrunden-Paarungen sind vorläufig. Auch die Reihenfolge und Anwurfzeiten können sich noch ändern; maßgeblich ist der aktuelle Spielplan.</p><div class="panel"><h3>Runde 2 · 20.–23. Dezember</h3><div id="round2"></div></div><div class="panel"><h3>Weitere Runden · Session-Startzeiten</h3><div id="later"></div><p class="note">Session-Start, nicht die garantierte Anwurfzeit eines einzelnen Matches. Ein vorheriges Spiel kann länger dauern.</p></div></section>
 <section id="view-highlights" class="hidden"><h2 class="section-title">Die Extra-Highlights</h2><p class="sub">Zusätzliche Begegnungen, die unabhängig von deinen Favoriten interessant sein könnten.</p><div id="highlights"></div><div class="panel"><h3>Auswahlkriterien</h3><p>Die Zusatz-Highlights orientieren sich an der offiziellen PDC-Turniervorschau und ergänzen diese um besondere sportliche oder historische Konstellationen. Die Auswahl ist bewusst großzügig, damit interessante Partien nicht zu schnell herausgefiltert werden. Sie ist eine redaktionelle Orientierung – keine Rangliste und keine Garantie für ein enges Match. Ergebnisse und Sieger ändern diese Auswahl nicht automatisch.</p></div></section>
-<section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" placeholder="Spieler suchen …"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Aktuelle Ergebnisse & Spielplan</h3><p>Die App prüft den veröffentlichten Ergebnisstand regelmäßig. Automatisch eingelesen werden aktuell die Ergebnisse der 64 Erstrundenpartien. Mit deren Siegern werden die Zweitrunden-Paarungen konkretisiert. Ergebnisse der zweiten Runde können bei bestätigten Teilnehmern manuell eingetragen werden; spätere Runden werden hier als Session-Startzeiten angezeigt. Der Datenabruf erfolgt kostenlos ungefähr alle 15 Minuten.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem iPhone installieren</h3><p>In Safari über HTTPS öffnen → Teilen → „Zum Home-Bildschirm“ → „Hinzufügen“. Die App kann anschließend wie eine eigene App gestartet werden.</p><p class="note">Deine Häkchen und eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
+<section id="view-more" class="hidden"><h2 class="section-title">Deine App</h2><div class="panel"><h3>Deine persönlichen Favoriten</h3><p>Alle Besucher nutzen denselben vollständigen Spielplan. Die erste Auswahl ist eine änderbare Startauswahl. Hier stellst du deine eigene Favoritenliste aus allen 128 WM-Teilnehmern zusammen. Deine Auswahl wird nur auf diesem Gerät im Browser gespeichert und verändert nicht die Ansicht deiner Freunde.</p><div class="favlist" id="favlist"></div><p class="note" id="favoriteCount"></p><button class="secondary" id="editFavorites">Lieblingsspieler auswählen / ändern</button><div id="favoriteEditor" class="favorite-editor hidden"><input id="favoriteSearch" class="search" type="search" placeholder="Spieler suchen …"><div id="favoriteOptions" class="favorite-options"></div><div class="favorite-actions"><button class="secondary" id="saveFavorites">Auswahl speichern</button><button class="secondary" id="resetFavorites">Startauswahl wiederherstellen</button></div></div></div><div class="panel"><h3>Kalender</h3><p>Exportiere Favoritenspiele und zusätzliche Highlights als Kalenderdatei. Die Anwurfzeiten können sich durch längere vorherige Matches verschieben.</p><button class="secondary" id="calendar">Persönliche Spiele als .ics exportieren</button></div><div class="panel"><h3>Aktuelle Ergebnisse & Spielplan</h3><p>Die App prüft den veröffentlichten Ergebnisstand regelmäßig. Automatisch eingelesen werden aktuell die Ergebnisse der 64 Erstrundenpartien. Mit deren Siegern werden die Zweitrunden-Paarungen konkretisiert. Ergebnisse der zweiten Runde können bei bestätigten Teilnehmern manuell eingetragen werden; spätere Runden werden hier als Session-Startzeiten angezeigt. Der Datenabruf erfolgt kostenlos ungefähr alle 15 Minuten.</p><button class="secondary" id="results">Darts1 · Ergebnisse öffnen ↗</button> <button class="secondary" id="official">PDC · Offizieller Spielplan ↗</button></div><div class="panel"><h3>Auf dem Smartphone installieren</h3><p><strong>iPhone:</strong> Die App in Safari öffnen → auf „Teilen“ tippen → „Zum Home-Bildschirm“ wählen → „Hinzufügen“.</p><p><strong>Android:</strong> Die App in Chrome öffnen → Browsermenü öffnen → „App installieren“ oder „Zum Startbildschirm hinzufügen“ auswählen. Die Bezeichnung kann je nach Gerät leicht abweichen.</p><p class="note">Deine Favoriten, Häkchen und manuell eingetragenen Sieger bleiben lokal auf diesem Gerät gespeichert. Push-Nachrichten sind in dieser Version noch nicht aktiviert.</p></div><div class="panel"><h3>Datenstand</h3><p id="dataStatus">Spielplan geprüft: 11.12.2026 · Quelle: Darts1 / PDC.</p><p class="note">Die Seite nutzt veröffentlichte Planzeiten. Ergebnisse und kurzfristige Änderungen müssen über die verlinkte Live-Ergebnisquelle geprüft werden.</p></div></section>
 <p class="source">Spielplan und Anwurfzeiten: <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" target="_blank" rel="noopener">Darts1</a> · <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" target="_blank" rel="noopener">Ergebnisse</a> · <a href="https://www.pdc.tv/" target="_blank" rel="noopener">PDC</a>. Alle Zeiten sind deutsche Ortszeit.</p>
 </div><nav class="bottom"><div class="bottominner"><button class="active" data-view="plan"><b>▤</b>Spielplan</button><button data-view="bracket"><b>⌘</b>Turnierbaum</button><button data-view="highlights"><b>✦</b>Highlights</button><button data-view="more"><b>⚙</b>Mehr</button></div></nav><div class="toast" id="toast"></div>
+<div class="profile-modal hidden" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+  <div class="profile-scrim" data-close-profile></div>
+  <section class="profile-sheet">
+    <div class="profile-head"><span class="profile-eyebrow">SPIELERPROFIL · DARTS-WM 2026/27</span><button class="profile-close" id="closePlayerProfile" type="button" aria-label="Spielerprofil schließen" data-close-profile>×</button></div>
+    <h2 class="profile-title" id="playerTitle"></h2>
+    <p class="profile-summary" id="playerSummary"></p>
+    <div class="profile-stats" id="playerStats"></div>
+    <h3 class="profile-section-title">Spiele im Turnier</h3>
+    <div class="profile-matches" id="playerMatches"></div>
+    <div class="profile-actions"><button class="secondary" id="toggleFavorite" type="button"></button></div>
+  </section>
+</div>
 <script>
 const SOURCE='https://www.darts1.de/dart-wm/dart-wm-startzeiten.php', RESULTS='https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php', PDC='https://www.pdc.tv/';
 const DEFAULT_FAVORITES=['Luke Littler','Gian van Veen','Luke Humphries','Michael van Gerwen','Gerwyn Price','Stephen Bunting','Martin Schindler','Gary Anderson','Niko Springer','Ricardo Pietreczko','Justin Hood','Gabriel Clemens','Max Hopp','Lukas Wenig','Leon Weber','Daniel Klose','Paul Krohne','Ricky Evans'];
@@ -384,7 +421,7 @@ function resolveSourcePlayer(alias){
   return candidates.length===1?candidates[0]:null;
 }
 const pairKey=(a,b)=>[foldText(a),foldText(b)].sort().join('::');
-let liveData=null,liveMatches=[];
+let liveData=null,liveMatches=[],lastSuccessfulFetch=null;
 function rebuildLiveIndex(){
   liveMatches=(liveData&&Array.isArray(liveData.matches)?liveData.matches:[]).map(row=>{
     const a=resolveSourcePlayer(row.player1),b=resolveSourcePlayer(row.player2);
@@ -428,12 +465,94 @@ function displayParticipants(m){
 function escapeHtml(value){
   return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
+function playerMarkup(value){
+  const parts=String(value||'').split('/');
+  return parts.map(part=>{
+    const label=part.trim(),resolved=resolveRoundSlotPlayer(label);
+    return resolved?'<button type="button" class="player-link" data-player="'+escapeHtml(resolved)+'" aria-label="Spielerprofil für '+escapeHtml(resolved)+' öffnen">'+escapeHtml(label)+'</button>':escapeHtml(label);
+  }).join(' <span aria-hidden="true">/</span> ');
+}
 function setUpdateStatus(message){
   const el=$('#updateStatus');
   if(el)el.textContent=message;
 }
 
 const dateFmt=d=>new Date(d+'T12:00:00').toLocaleDateString('de-DE',{weekday:'long',day:'2-digit',month:'long'});
+let activeProfilePlayer=null,previousProfileFocus=null;
+function playerMatchesFor(name){
+  return matches.filter(m=>{
+    if(m.round===1)return m.a===name||m.b===name;
+    return [m.a,m.b].some(slot=>slot.split('/').some(alias=>resolveRoundSlotPlayer(alias.trim())===name));
+  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+}
+function profileSlotText(slot){
+  const winner=getPotentialWinner(slot);
+  if(winner)return winner;
+  return slot.split('/').map(alias=>resolveRoundSlotPlayer(alias.trim())||alias.trim()).join(' / ');
+}
+function playerMatchInfo(m,name){
+  if(m.round===1){
+    const opponent=m.a===name?m.b:m.a,live=findLiveResult(m);
+    let statusText='Angesetzt';
+    if(live&&live.status==='finished'){
+      const sameOrder=live.a===m.a,left=sameOrder?live.score1:live.score2,right=sameOrder?live.score2:live.score1;
+      statusText='Beendet · '+left+':'+right+' Sätze'+(live.winner===name?' · gewonnen':' · verloren');
+    }else if(live&&live.status==='in_progress'){
+      const sameOrder=live.a===m.a,left=sameOrder?live.score1:live.score2,right=sameOrder?live.score2:live.score1;
+      statusText='Live · '+left+':'+right+' Sätze';
+    }else if(state[m.id]?.winner){
+      statusText='Manuell eingetragen · Sieger: '+state[m.id].winner;
+    }
+    return {opponent,statusText,roundLabel:'1. RUNDE'};
+  }
+  const ownSide=m.a.split('/').some(alias=>resolveRoundSlotPlayer(alias.trim())===name)?m.a:m.b;
+  const opponentSide=ownSide===m.a?m.b:m.a;
+  const qualified=getPotentialWinner(ownSide)===name;
+  const opponentQualified=!!getPotentialWinner(opponentSide);
+  let statusText=qualified?'Qualifiziert': 'Qualifikation noch offen';
+  if(opponentQualified)statusText+=' · Gegner steht fest';
+  if(state[m.id]?.winner)statusText='Manuell eingetragen · Sieger: '+state[m.id].winner;
+  return {opponent:profileSlotText(opponentSide),statusText,roundLabel:'MÖGLICHE 2. RUNDE'};
+}
+function renderPlayerProfile(name){
+  const playerMatches=playerMatchesFor(name),firstRound=playerMatches.filter(m=>m.round===1),secondRound=playerMatches.filter(m=>m.round===2);
+  const completed=firstRound.filter(m=>findLiveResult(m)?.status==='finished').length;
+  $('#playerSummary').textContent=FAVORITES.includes(name)?'Dein Favorit · persönliche Auswahl auf diesem Gerät':'Teilnehmer der Weltmeisterschaft · noch nicht als Favorit markiert';
+  $('#playerStats').innerHTML=
+    '<div class="profile-stat"><b>'+firstRound.length+'</b><span>Erstrundenspiel</span></div>'+
+    '<div class="profile-stat"><b>'+secondRound.length+'</b><span>Mögliche Spiele in Runde 2</span></div>'+
+    '<div class="profile-stat"><b>'+completed+'</b><span>Beendete Erstrundenspiele</span></div>';
+  $('#playerMatches').innerHTML=playerMatches.map(m=>{
+    const info=playerMatchInfo(m,name);
+    return '<article class="profile-match"><div class="profile-match-top"><span>'+info.roundLabel+'</span><time>'+dateFmt(m.date)+' · '+escapeHtml(m.time)+' Uhr</time></div><strong>Gegner: '+escapeHtml(info.opponent)+'</strong><small>'+escapeHtml(info.statusText)+'</small></article>';
+  }).join('')||'<div class="empty">Für diesen Spieler ist aktuell keine Partie hinterlegt.</div>';
+  const favorite=FAVORITES.includes(name);
+  $('#toggleFavorite').textContent=favorite?'★ Aus meinen Favoriten entfernen':'☆ Zu meinen Favoriten hinzufügen';
+  $('#toggleFavorite').setAttribute('aria-pressed',String(favorite));
+}
+function openPlayerProfile(name){
+  if(!PLAYER_NAMES.includes(name))return;
+  activeProfilePlayer=name;previousProfileFocus=document.activeElement;
+  $('#playerTitle').textContent=name;
+  renderPlayerProfile(name);
+  $('#playerModal').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+  $('#closePlayerProfile').focus();
+}
+function closePlayerProfile(){
+  $('#playerModal').classList.add('hidden');
+  document.body.style.overflow='';
+  activeProfilePlayer=null;
+  if(previousProfileFocus&&typeof previousProfileFocus.focus==='function')previousProfileFocus.focus();
+}
+function toggleProfileFavorite(){
+  if(!activeProfilePlayer)return;
+  const name=activeProfilePlayer,wasFavorite=FAVORITES.includes(name);
+  FAVORITES=wasFavorite?FAVORITES.filter(player=>player!==name):[...FAVORITES,name];
+  try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(FAVORITES));}catch(error){toast('Speichern im Browser nicht möglich');return;}
+  renderFavoriteSummary();updateStats();render();renderPlayerProfile(name);
+  toast(wasFavorite?'Favorit entfernt':'Als Favorit gespeichert');
+}
 function save(){localStorage.setItem(stateKey,JSON.stringify(state));updateStats()}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
 function updateStats(){const fav=matches.filter(m=>m.round===1&&isFavorite(m));$('#countFav').textContent=FAVORITES.length;$('#countMatches').textContent=fav.length;$('#countDone').textContent=fav.filter(m=>status(m)!=='open').length;const next=fav.filter(m=>status(m)==='open'&&new Date(m.date+'T'+m.time+':00')>=new Date()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];$('#nextMatch').textContent=next?next.a+' – '+next.b:(FAVORITES.length?'Alle Pflichtspiele abgehakt':'Noch keine Favoriten ausgewählt');$('#nextTime').textContent=next?next.time:'✓';$('#nextLabel').textContent=next?dateFmt(next.date).toUpperCase():'DEINE AUSWAHL'}
@@ -481,9 +600,10 @@ function card(m){
   const canChooseWinner=m.round===1?!liveFinished:participants.qualified===2;
   el.innerHTML='<div class="meta"><span class="time">'+escapeHtml(m.time)+' UHR · '+(m.round===1?'1. RUNDE':'2. RUNDE')+'</span>'+tag+'</div>'+
     '<div class="format-note">BEST OF 5 SETS · 3 ZUM SIEG</div>'+
-    '<div class="versus"><div class="player">'+escapeHtml(participants.a)+'</div><div class="'+scoreClass+'">'+scoreText+'</div><div class="player right">'+escapeHtml(participants.b)+'</div></div>'+
+    '<div class="versus"><div class="player">'+playerMarkup(participants.a)+'</div><div class="'+scoreClass+'">'+scoreText+'</div><div class="player right">'+playerMarkup(participants.b)+'</div></div>'+
     '<div class="foot"><small>'+escapeHtml(footText)+'</small><div><button class="mini '+(done?'done':'')+'" data-seen>'+(done?'✓ Gesehen':'Gesehen')+'</button> <button class="mini" data-open>•••</button></div></div>'+
     '<div class="detail"><p class="note">'+escapeHtml(note)+'</p><label class="note">Sieger eintragen</label><select data-winner '+(canChooseWinner?'':'disabled')+'><option value="">Ergebnis / Sieger wählen …</option><option>'+escapeHtml(participants.a)+'</option><option>'+escapeHtml(participants.b)+'</option></select><p><button class="mini" data-clear>Status löschen</button></p></div>';
+  el.querySelectorAll('[data-player]').forEach(button=>button.addEventListener('click',()=>openPlayerProfile(button.dataset.player)));
   el.querySelector('[data-seen]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].status=status(m)==='seen'?'open':'seen';save();render()};
   el.querySelector('[data-open]').onclick=()=>{state[m.id]=state[m.id]||{};state[m.id].open=!state[m.id].open;render()};
   el.querySelector('[data-winner]').value=winner||'';
@@ -550,6 +670,7 @@ async function loadLiveResults(manual){
     if(!response.ok)throw new Error('HTTP '+response.status);
     const data=await response.json();
     if(!data||!Array.isArray(data.matches))throw new Error('Ungültiges Ergebnisformat');
+    lastSuccessfulFetch=new Date();
     liveData=data;
     rebuildLiveIndex();
     render();
@@ -559,19 +680,25 @@ async function loadLiveResults(manual){
     if(data.status==='ok'&&mappingComplete){
       const changed=data.updatedAt?new Date(data.updatedAt):null;
       const dateText=changed&&!Number.isNaN(changed.getTime())?changed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht angegeben';
-      setUpdateStatus('Automatischer Datenabruf ca. alle 15 Minuten · letzter Ergebniswechsel: '+dateText+' · Quelle: Darts1');
+      const checkedText=lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      setUpdateStatus('Quelle zuletzt erfolgreich geprüft: '+checkedText+' Uhr · letzte Ergebnisänderung: '+dateText+' · automatischer Abruf ca. alle 15 Minuten');
       if(manual)toast('Ergebnisdaten neu geladen');
     }else{
-      setUpdateStatus('Achtung: Ergebnisdaten konnten nur '+liveMatches.length+' von 64 Partien eindeutig zugeordnet werden. Bitte die Quelle prüfen.');
+      const checkedText=lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+      setUpdateStatus('Quelle zuletzt geprüft: '+checkedText+' Uhr · Achtung: Nur '+liveMatches.length+' von 64 Partien konnten eindeutig zugeordnet werden.');
       if(manual)toast('Ergebnisdaten sind nicht vollständig zugeordnet');
     }
   }catch(error){
-    setUpdateStatus('Ergebnisdaten momentan nicht erreichbar. Es bleibt beim zuletzt geladenen Stand.');
+    const lastFetch=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'noch keiner';
+    setUpdateStatus('Ergebnisdaten momentan nicht erreichbar · letzter erfolgreicher Abruf: '+lastFetch+'. Der zuletzt geladene Stand bleibt erhalten.');
     if(manual)toast('Aktualisierung derzeit nicht möglich');
   }
 }
 $('#refresh').onclick=()=>loadLiveResults(true);
-$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#install').onclick=async()=>{
+$('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');
+$('#toggleFavorite').onclick=toggleProfileFavorite;
+document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closePlayerProfile));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('#playerModal').classList.contains('hidden'))closePlayerProfile()});$('#official').onclick=()=>window.open('https://www.pdc.tv/news/2026/december/01/2026-27-paddy-power-world-darts-championship-round-one-schedule/','_blank','noopener');$('#install').onclick=async()=>{
   if(pendingInstall){
     const installEvent=pendingInstall;
     pendingInstall=null;
