@@ -40,18 +40,25 @@ test("detects an app deployment after being opened offline", async ({ page }) =>
     })
   );
 
-  const mainFrameNavigations = [];
-  page.on("framenavigated", frame => {
-    if (frame === page.mainFrame()) mainFrameNavigations.push(frame.url());
-  });
+  let pageLoads = 0;
+  page.on("load", () => { pageLoads += 1; });
 
   await page.reload();
-  await expect.poll(() => versionRequests).toBeGreaterThanOrEqual(1);
-  await expect.poll(() => mainFrameNavigations.length).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => versionRequests, { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
+  // One reload is initiated by the test; the app performs a second reload after
+  // detecting the changed version. Wait for its load event before reading storage.
+  await expect.poll(() => pageLoads, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
   await expect(page.locator("#matches .card")).toHaveCount(64);
-  expect(await page.evaluate(() =>
-    localStorage.getItem("darts-wm-published-app-version-v1")
-  )).toBe("current-build");
+  await expect.poll(async () => {
+    try {
+      return await page.evaluate(() =>
+        localStorage.getItem("darts-wm-published-app-version-v1")
+      );
+    } catch (error) {
+      // Navigation can briefly destroy an execution context; retry on the new page.
+      return null;
+    }
+  }, { timeout: 10_000 }).toBe("current-build");
 });
 
 test("searches players and filters the schedule by date", async ({ page }) => {
