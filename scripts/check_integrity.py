@@ -131,7 +131,7 @@ def main() -> None:
         'id="playerMatches"', 'function playerMarkup(value)',
         'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
         "button.dataset.player", "toggleProfileFavorite",
-        "Quelle zuletzt erfolgreich geprüft:", "let lastSuccessfulFetch=null",
+        "Quelle zuletzt erfolgreich geprüft:", "lastSuccessfulFetch=null",
         "Android:</strong>"
     ):
         if required not in source:
