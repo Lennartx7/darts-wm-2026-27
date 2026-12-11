@@ -159,7 +159,7 @@ test("shows live set scores and recent finished matches in the dedicated live vi
   await expect(page.locator("#liveSummary")).toContainText("1 laufende Partie");
   await expect(page.locator("#liveNow")).toContainText("Joe Cullen");
   await expect(page.locator("#liveNow")).toContainText("2 : 1");
-  await expect(page.locator("#liveNow")).toContainText("SPIELT");
+  await expect(page.locator("#liveNow")).toContainText("LIVE");
   await expect(page.locator("#liveFinished")).toContainText("Luke Littler");
   await expect(page.locator("#liveFinished")).toContainText("3 : 1");
   await expect(page.locator("#liveFinished")).toContainText("BEENDET");
