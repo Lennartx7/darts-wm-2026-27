@@ -79,6 +79,10 @@ test("opens a player profile and saves a personal favorite", async ({ page }) =>
     JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
   );
   expect(savedFavorites).toContain("Joe Cullen");
+
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#playerModal")).toBeHidden();
+  await expect(page.locator('#matches [data-player="Joe Cullen"]')).toBeFocused();
 });
 
 test("keeps the player profile keyboard accessible", async ({ page }) => {
