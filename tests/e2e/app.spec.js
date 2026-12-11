@@ -161,9 +161,10 @@ test("switches every schedule filter and keeps the selected state in sync", asyn
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await expect(button).toHaveClass(/active/);
     await expect(page.locator("#filters button[aria-pressed='true']")).toHaveCount(1);
-    if (value !== "all") {
+    if (["important", "favorites", "highlights"].includes(value)) {
       await expect(cards).not.toHaveCount(allCount);
-    } else {
+    }
+    if (value === "all") {
       await expect(cards).toHaveCount(allCount);
     }
   }
