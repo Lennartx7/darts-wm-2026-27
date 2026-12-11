@@ -144,7 +144,7 @@ def main() -> None:
         "aria-pressed",
         ".search:focus-visible,.filter:focus-visible",
         "document.querySelector('.shell').inert=true",
-        "Live-Ergebnisse sind derzeit in Wartung",
+        "Fertige Spielergebnisse bleiben sichtbar",
         "Live-Ergebnisse pausiert",
         "Android:</strong>"
     ):
