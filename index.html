@@ -742,24 +742,27 @@ async function loadLiveResults(manual){
     const expectedFixtures=matches.filter(m=>m.round===1);
     const missingFixtures=expectedFixtures.filter(m=>!findLiveResult(m));
     const mappingComplete=data.matches.length===64&&liveMatches.length===64&&missingFixtures.length===0;
+    const formatTimestamp=value=>{
+      const parsed=value?new Date(value):null;
+      return parsed&&!Number.isNaN(parsed.getTime())?parsed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'im Ergebnisfeed nicht verfügbar';
+    };
+    const sourceCheckedText=formatTimestamp(data.checkedAt);
+    const feedFetchedText=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'auf diesem Gerät nicht lokal gespeichert';
+    const changedText=formatTimestamp(data.updatedAt);
     if(data.status==='ok'&&mappingComplete){
-      const changed=data.updatedAt?new Date(data.updatedAt):null;
-      const dateText=changed&&!Number.isNaN(changed.getTime())?changed.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch nicht angegeben';
-      const checkedText=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'auf diesem Gerät nicht gespeichert';
       if(loadedFromCache){
-        setUpdateStatus('Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf · letzter erfolgreicher Online-Abruf: '+checkedText+' · letzte Ergebnisänderung: '+dateText);
+        setUpdateStatus('Gespeicherte Ergebnisdaten · Darts1 zuletzt geprüft: '+sourceCheckedText+' · Feed zuletzt auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText);
       }else{
-        setUpdateStatus('Quelle zuletzt erfolgreich geprüft: '+checkedText+' · letzte Ergebnisänderung: '+dateText+' · automatischer Abruf ca. alle 15 Minuten');
+        setUpdateStatus('Darts1 zuletzt geprüft: '+sourceCheckedText+' · Ergebnisfeed auf diesem Gerät abgerufen: '+feedFetchedText+' · letzte Ergebnisänderung: '+changedText+' · automatischer Abruf ca. alle 15 Minuten');
       }
       if(manual)toast('Ergebnisdaten neu geladen');
     }else{
-      const checkedText=lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-      setUpdateStatus('Quelle zuletzt geprüft: '+checkedText+' Uhr · Achtung: Nur '+liveMatches.length+' von 64 Partien konnten eindeutig zugeordnet werden.');
+      setUpdateStatus('Datenzuordnung unvollständig · Darts1 zuletzt geprüft: '+sourceCheckedText+' · '+liveMatches.length+' von 64 Partien eindeutig zugeordnet.');
       if(manual)toast('Ergebnisdaten sind nicht vollständig zugeordnet');
     }
   }catch(error){
-    const lastFetch=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':'noch keiner';
-    setUpdateStatus('Ergebnisdaten momentan nicht erreichbar · letzter erfolgreicher Abruf: '+lastFetch+'. Der zuletzt geladene Stand bleibt erhalten.');
+    const lastFetch=lastSuccessfulFetch?lastSuccessfulFetch.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}):'noch keiner';
+    setUpdateStatus('Ergebnisdaten momentan nicht erreichbar · letzter erfolgreicher Feed-Abruf auf diesem Gerät: '+lastFetch+'. Der zuletzt geladene Stand bleibt erhalten.');
     if(manual)toast('Aktualisierung derzeit nicht möglich');
   }
 }

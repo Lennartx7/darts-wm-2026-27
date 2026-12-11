@@ -229,13 +229,13 @@ test("preserves the fixture list when the result source is unavailable", async (
     "Ergebnisdaten momentan nicht erreichbar"
   );
   await expect(page.locator("#updateStatus")).toContainText(
-    "letzter erfolgreicher Abruf:"
+    "letzter erfolgreicher Feed-Abruf auf diesem Gerät:"
   );
   await expect(page.locator("#updateStatus")).not.toContainText("noch keiner");
 });
 
 test("labels cached results as offline and preserves the last online check", async ({ page }) => {
-  await expect(page.locator("#updateStatus")).toContainText("Quelle zuletzt erfolgreich geprüft:");
+  await expect(page.locator("#updateStatus")).toContainText("Darts1 zuletzt geprüft:");
   const before = await page.evaluate(() =>
     localStorage.getItem("darts-wm-last-results-fetch-v1")
   );
@@ -254,7 +254,13 @@ test("labels cached results as offline and preserves the last online check", asy
   await page.reload();
 
   await expect(page.locator("#updateStatus")).toContainText(
-    "Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf"
+    "Gespeicherte Ergebnisdaten"
+  );
+  await expect(page.locator("#updateStatus")).toContainText(
+    "Darts1 zuletzt geprüft:"
+  );
+  await expect(page.locator("#updateStatus")).toContainText(
+    "Feed zuletzt auf diesem Gerät abgerufen:"
   );
   const after = await page.evaluate(() =>
     localStorage.getItem("darts-wm-last-results-fetch-v1")

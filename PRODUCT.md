@@ -26,7 +26,7 @@ A fast, trustworthy, installable companion for the PDC World Darts Championship 
 - **Personal, not shared state.** Favorites, seen markers, and manual notes belong to the current device unless a future, explicitly designed sync feature changes that.
 - **Mobile first.** The phone experience is the primary product; desktop should use the extra space well.
 - **Fast and resilient.** Keep the app lightweight, usable on a weak connection, and graceful when the results source is unavailable.
-- **Clear source transparency.** Distinguish the last successful fetch from the last time the source data actually changed.
+- **Clear source transparency.** The feed records the last successful upstream source check (`checkedAt`) separately from the last result change (`updatedAt`); the client fetch time is shown as a third, device-local value.
 
 ## Technical constraints
 

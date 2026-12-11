@@ -131,7 +131,7 @@ def main() -> None:
         'id="playerMatches"', 'function playerMarkup(value)',
         'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
         "button.dataset.player", "toggleProfileFavorite",
-        "Quelle zuletzt erfolgreich geprüft:", "darts-wm-last-results-fetch-v1",
+        "Darts1 zuletzt geprüft:", "Feed zuletzt auf diesem Gerät abgerufen:", "darts-wm-last-results-fetch-v1",
         "Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf",
         "const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
         "darts-wm-published-app-version-v1",
@@ -213,6 +213,11 @@ def main() -> None:
     feed_rows = feed.get("matches")
     if feed.get("status") != "ok" or not isinstance(feed_rows, list) or len(feed_rows) != 64:
         fail("live-results.json must contain exactly 64 valid first-round results.")
+    if feed.get("checkedAt"):
+        try:
+            datetime.fromisoformat(str(feed["checkedAt"]).replace("Z", "+00:00"))
+        except ValueError:
+            fail("The Darts1 source-check timestamp in live-results.json is invalid.")
 
     result_pairs: list[tuple[str, str]] = []
     for row in feed_rows:

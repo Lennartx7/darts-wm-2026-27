@@ -18,7 +18,7 @@ test("reopens from the service-worker cache when the network is unavailable", as
   expect(controlled).toBeTruthy();
 
   await expect(page.locator("#updateStatus")).toContainText(
-    "Quelle zuletzt erfolgreich geprüft:"
+    "Darts1 zuletzt geprüft:"
   );
   await expect(page.locator("#matches .card")).toHaveCount(64);
 
@@ -28,9 +28,9 @@ test("reopens from the service-worker cache when the network is unavailable", as
   await expect(page).toHaveTitle(/Darts WM 2026\/27/);
   await expect(page.locator("#matches .card")).toHaveCount(64);
   await expect(page.locator("#updateStatus")).toContainText(
-    "Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf"
+    "Gespeicherte Ergebnisdaten"
   );
   await expect(page.locator("#updateStatus")).toContainText(
-    "letzter erfolgreicher Online-Abruf:"
+    "Feed zuletzt auf diesem Gerät abgerufen:"
   );
 });

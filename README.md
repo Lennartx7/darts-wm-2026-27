@@ -28,7 +28,7 @@ Alle Besucher verwenden denselben öffentlichen Spielplan. Favoriten, Markierung
 - Die App fragt die Ergebnisdaten während der Nutzung ungefähr alle 5 Minuten ab.
 - Die automatische Ergebniszuordnung deckt aktuell die 64 Erstrundenpartien ab. Mit deren Siegern werden bekannte Teilnehmer der zweiten Runde ergänzt.
 - Ergebnisse späterer Runden werden nicht als automatisch verifiziert ausgegeben. Vorläufige Paarungen und Session-Startzeiten sind entsprechend gekennzeichnet.
-- Die Statusanzeige unterscheidet den letzten erfolgreichen Online-Abruf von der letzten tatsächlichen Ergebnisänderung. Bei einem fehlgeschlagenen Abruf bleibt der letzte gültige Stand erhalten und wird als gespeicherte Daten gekennzeichnet.
+- Der Ergebnisfeed speichert getrennt den Zeitpunkt der letzten erfolgreichen Darts1-Prüfung (`checkedAt`) und die letzte tatsächliche Ergebnisänderung (`updatedAt`). Die App zeigt zusätzlich, wann das Gerät den Feed zuletzt abgerufen hat. Bei Offline-Nutzung bleibt der letzte gültige Stand erhalten und wird ausdrücklich als gespeicherte Daten gekennzeichnet.
 - Die App-Version wird während der Nutzung regelmäßig geprüft. Ein neuer veröffentlichter Stand wird automatisch neu geladen, sobald das Gerät online ist.
 - Anwurfzeiten können sich durch längere vorherige Spiele verschieben. Der Ergebnisabruf ist kein sekundengenauer Live-Ticker.
 - Push-Mitteilungen sind nicht aktiviert.

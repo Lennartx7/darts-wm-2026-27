@@ -155,6 +155,7 @@ def write_payload(output: Path, matches: list[dict[str, object]]) -> None:
     payload = {
         "status": "ok",
         "source": SOURCE_URL,
+        "checkedAt": timestamp,
         "updatedAt": updated_at or timestamp,
         "matches": matches,
     }

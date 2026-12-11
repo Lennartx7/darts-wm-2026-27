@@ -60,12 +60,22 @@ class ResultScraperTests(unittest.TestCase):
     def test_preserves_last_change_timestamp_when_results_are_unchanged(self):
         matches = [{"player1": "A", "player2": "B", "score1": 0, "score2": 0}]
         old_timestamp = "2026-12-11T12:00:00Z"
+        old_checked_at = "2026-12-11T11:45:00Z"
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "live-results.json"
-            output.write_text(json.dumps({"matches": matches, "updatedAt": old_timestamp}), encoding="utf-8")
+            output.write_text(
+                json.dumps({
+                    "matches": matches,
+                    "updatedAt": old_timestamp,
+                    "checkedAt": old_checked_at,
+                }),
+                encoding="utf-8",
+            )
             refresh_results.write_payload(output, matches)
             payload = json.loads(output.read_text(encoding="utf-8"))
         self.assertEqual(payload["updatedAt"], old_timestamp)
+        self.assertNotEqual(payload["checkedAt"], old_checked_at)
+        self.assertIsNotNone(refresh_results.datetime.fromisoformat(payload["checkedAt"].replace("Z", "+00:00")))
         self.assertEqual(payload["matches"], matches)
 
 
