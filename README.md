@@ -1,6 +1,6 @@
-# Darts WM 2026/27 – persönlicher Spielplan
+# Darts WM 2026/27 – gemeinsame App mit persönlichen Favoriten
 
-Installierbare, mobil optimierte Web-App für deinen persönlichen Darts-WM-Spielplan.
+Installierbare, mobil optimierte Web-App für alle Darts-WM-Fans. Alle nutzen denselben Spielplan und wählen ihre Favoriten unabhängig voneinander.
 
 ## Enthalten
 - Vollständiger Spielplan für alle Besucher (alle 64 Erstrundenpartien; kommende Runden werden nach den Ergebnissen konkretisiert)
@@ -18,7 +18,7 @@ Installierbare, mobil optimierte Web-App für deinen persönlichen Darts-WM-Spie
 ## Veröffentlichung
 GitHub Actions veröffentlicht die statische Website über GitHub Pages bei jedem Push auf `main`.
 
-Geplante Adresse: https://lennartx7.github.io/darts-wm-2026-27/
+App-Adresse: https://lennartx7.github.io/darts-wm-2026-27/
 
 Falls Pages für das Repository noch nicht aktiviert ist: **Settings → Pages → Build and deployment → Source: GitHub Actions** wählen.
 
