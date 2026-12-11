@@ -6,8 +6,8 @@ const test = require("node:test");
 
 test("activation deletes only stale caches owned by the Darts WM app", async () => {
   const source = fs.readFileSync(path.join(__dirname, "../../sw.js"), "utf8");
-  assert.doesNotMatch(source, /caches\\.match\\(/, "all cache reads must be scoped to the app's named cache");
-  assert.match(source, /caches\\.open\\(CACHE\\)/, "the Darts WM cache namespace must be used for reads");
+  assert.doesNotMatch(source, /caches\.match\(/, "all cache reads must be scoped to the app's named cache");
+  assert.match(source, /caches\.open\(CACHE\)/, "the Darts WM cache namespace must be used for reads");
   const listeners = {};
   const deleted = [];
   const cacheNames = [
