@@ -1,0 +1,19 @@
+{
+  "name": "Darts WM 2026/27 – Dein Spielplan",
+  "short_name": "Darts WM",
+  "description": "Dein persönlicher Spielplan zur PDC Darts-WM 2026/27.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b100d",
+  "theme_color": "#101611",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
