@@ -164,6 +164,11 @@ test("shows live set scores and recent finished matches in the dedicated live vi
   await expect(page.locator("#liveFinished")).toContainText("3 : 1");
   await expect(page.locator("#liveFinished")).toContainText("BEENDET");
   await expect(page.locator("#liveFeedNote")).toContainText("Darts1");
+  const fallback = page.locator("#view-live a[href=\"https://dartcloudapp.de/spiele\"]");
+  await expect(fallback).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
+  await expect(fallback).toHaveAttribute("target", "_blank");
+  await expect(fallback).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.locator("#view-live")).toContainText("automatische Übernahme in unseren Spielplan");
 });
 
 test("shows live and finished set scores directly in the schedule cards", async ({ page }) => {
