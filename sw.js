@@ -63,7 +63,7 @@ self.addEventListener("fetch", event => {
             headers
           });
         }
-        if (response.status >= 500) {
+        if (!response.ok) {
           const cached = await fromCache();
           if (cached) return cached;
         }
