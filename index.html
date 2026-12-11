@@ -469,9 +469,9 @@ function card(m){
   let footText='';
   if(liveFinished)footText='Sieger: '+live.winner;
   else if(liveInProgress)footText='Aktueller Satzstand';
+  else if(winner)footText='Sieger: '+winner;
   else if(m.round===2&&participants.qualified===2)footText='Beide Spieler haben sich qualifiziert';
   else if(m.round===2&&participants.qualified===1)footText='Ein Teilnehmer steht bereits fest';
-  else if(winner)footText='Sieger: '+winner;
   else footText=done?'Gesehen':'Noch offen';
   const scoreText=scoreAvailable?leftScore+' : '+rightScore:'VS';
   const scoreClass=scoreAvailable?'vs live-score':'vs';
