@@ -105,8 +105,6 @@ def main() -> None:
     missing_ids = sorted(referenced_ids - set(html_ids))
     if missing_ids:
         fail(f"JavaScript refers to missing HTML element IDs: {missing_ids}")
-    if len(re.findall(r"""\$\(['"]#refresh['"]\)\.onclick""", source)) != 1:
-        fail("The result refresh button must have exactly one click handler.")
 
     if re.search(r"\${3,}\s*\(", source):
         fail("Malformed multi-selector helper call detected.")
@@ -142,14 +140,12 @@ def main() -> None:
         'id="playerMatches"', 'function playerMarkup(value)',
         'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
         "button.dataset.player", "toggleProfileFavorite",
-        "Darts1 zuletzt geprüft:", "Feed zuletzt auf diesem Gerät abgerufen:", "darts-wm-last-results-fetch-v1",
-        "Gespeicherte Ergebnisdaten · Darts1 zuletzt geprüft:",
-        "Ergebnisdaten momentan nicht erreichbar · letzter erfolgreicher Feed-Abruf auf diesem Gerät:",
-        "const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
         "darts-wm-published-app-version-v1",
         "aria-pressed",
         ".search:focus-visible,.filter:focus-visible",
         "document.querySelector('.shell').inert=true",
+        "Live-Ergebnisse sind derzeit in Wartung",
+        "Live-Ergebnisse pausiert",
         "Android:</strong>"
     ):
         if required not in source:
