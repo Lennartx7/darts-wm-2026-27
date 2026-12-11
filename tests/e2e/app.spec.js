@@ -238,6 +238,35 @@ test("opens and saves the personal favorite editor", async ({ page }) => {
 
 
 
+test("keeps match scores on one horizontal line on narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  const score = await page.evaluate(() => {
+    const row = document.createElement("div");
+    row.className = "versus";
+    row.style.width = "100%";
+    row.innerHTML = '<div class="player">Player A</div><div class="vs live-score">3:1</div><div class="player right">Player B</div>';
+    document.querySelector("#matches").prepend(row);
+    const middle = row.querySelector(".live-score");
+    const style = getComputedStyle(middle);
+    return {
+      text: middle.textContent,
+      whiteSpace: style.whiteSpace,
+      wrap: style.flexWrap,
+      width: middle.getBoundingClientRect().width,
+      height: middle.getBoundingClientRect().height,
+      lineHeight: Number.parseFloat(style.lineHeight) || 0,
+      scrollWidth: middle.scrollWidth,
+      clientWidth: middle.clientWidth
+    };
+  });
+  expect(score.text).toBe("3:1");
+  expect(score.whiteSpace).toBe("nowrap");
+  expect(score.wrap).toBe("nowrap");
+  expect(score.width).toBeGreaterThanOrEqual(50);
+  expect(score.height).toBeLessThan(42);
+  expect(score.scrollWidth).toBeLessThanOrEqual(score.clientWidth);
+});
+
 test("has no horizontal overflow on a narrow phone viewport", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
 
