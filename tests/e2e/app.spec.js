@@ -130,7 +130,7 @@ test("labels cached results as offline and preserves the last online check", asy
   await page.reload();
 
   await expect(page.locator("#updateStatus")).toContainText(
-    "Offline · gespeicherte Ergebnisse geladen"
+    "Gespeicherte Ergebnisse · kein aktueller Netzwerkabruf"
   );
   const after = await page.evaluate(() =>
     localStorage.getItem("darts-wm-last-results-fetch-v1")
