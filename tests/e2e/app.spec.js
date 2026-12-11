@@ -146,8 +146,8 @@ test("shows live set scores and recent finished matches in the dedicated live vi
         status: "ok",
         checkedAt: "2026-12-11T18:00:00Z",
         matches: [
-          { matchNumber: 1, player1: "Joe Cullen", player2: "Tommy Morris", score1: 2, score2: 1, status: "in_progress" },
-          { matchNumber: 2, player1: "Luke Littler", player2: "Christian Kist", score1: 3, score2: 1, status: "finished" }
+          { matchNumber: 3, player1: "J.Cullen", player2: "T.Morris", score1: 2, score2: 1, status: "in_progress" },
+          { matchNumber: 1, player1: "L.Littler", player2: "C.Kist", score1: 3, score2: 1, status: "finished" }
         ]
       })
     })
