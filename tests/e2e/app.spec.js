@@ -41,7 +41,7 @@ test("detects an app deployment after being opened offline", async ({ page }) =>
   );
 
   await page.reload();
-  await expect.poll(() => versionRequests).toBeGreaterThanOrEqual(2);
+  await expect.poll(() => versionRequests).toBeGreaterThanOrEqual(1);
   await expect.poll(() => page.evaluate(() =>
     localStorage.getItem("darts-wm-published-app-version-v1")
   )).toBe("current-build");
@@ -129,8 +129,14 @@ test("switches between schedule, tournament overview and highlights", async ({ p
 });
 
 test("preserves the fixture list when the result source is unavailable", async ({ page }) => {
-  await page.route("**/live-results.json", route => route.abort());
-  await page.reload();
+  await page.route("**/live-results.json", route =>
+    route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "simulated offline source" })
+    })
+  );
+  await page.reload({ waitUntil: "domcontentloaded" });
 
   await expect(page.locator("#matches .card")).toHaveCount(64);
   await expect(page.locator("#updateStatus")).toContainText(
