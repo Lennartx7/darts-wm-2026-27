@@ -26,7 +26,7 @@ self.addEventListener("fetch", event => {
       try {
         return await fetch(request, { cache: "no-store" });
       } catch (error) {
-        return (await caches.match("./app-version.json")) ||
+        return (await (await caches.open(CACHE)).match("./app-version.json")) ||
           new Response("App-Version offline nicht verfügbar.", {
             status: 503,
             headers: { "Content-Type": "application/json; charset=utf-8" }
@@ -39,7 +39,7 @@ self.addEventListener("fetch", event => {
   if (url.pathname.endsWith("/live-results.json")) {
     event.respondWith((async () => {
       const fromCache = async () => {
-        const cached = await caches.match("./live-results.json");
+        const cached = await (await caches.open(CACHE)).match("./live-results.json");
         if (!cached) return null;
         const headers = new Headers(cached.headers);
         headers.set("X-Darts-Data-Source", "cache");
@@ -90,18 +90,18 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (error) {
-        return (await caches.match("./index.html")) || Response.error();
+        return (await (await caches.open(CACHE)).match("./index.html")) || Response.error();
       }
     })());
     return;
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(request);
     if (cached) return cached;
     const response = await fetch(request);
     if (response.ok) {
-      const cache = await caches.open(CACHE);
       await cache.put(request, response.clone());
     }
     return response;

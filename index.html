@@ -424,7 +424,11 @@ r2-30|2026-12-23|21:15|Joyce / Weber|De Decker / Kumar|2|0|Mögliche Paarung –
 r2-31|2026-12-23|22:15|Nijman / Herik|Hopp / Ritchie|2|0|Mögliche Paarung – beide Spieler müssen sich erst qualifizieren.
 r2-32|2026-12-23|23:15|Heta / Östlund|Chisnall / Ashton|2|0|Mögliche Paarung – beide Spieler müssen sich erst qualifizieren.`;
 const matches=RAW.trim().split('\n').map(line=>{const [id,date,time,a,b,round,extra,notes='']=line.split('|');return{id,date,time,a,b,round:+round,extra:extra==='1',notes};});
-const stateKey='darts-wm-2027-state-v2';let state={};try{state=JSON.parse(localStorage.getItem(stateKey)||'{}')}catch(e){}
+const stateKey='darts-wm-2027-state-v2';let state={};
+try{
+  const savedState=JSON.parse(localStorage.getItem(stateKey)||'{}');
+  if(savedState&&typeof savedState==='object'&&!Array.isArray(savedState))state=savedState;
+}catch(error){}
 let view='plan',filter='all',pendingInstall=null;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const isFavorite=m=>m.round===1?FAVORITES.some(p=>(m.a+' '+m.b).toLowerCase().includes(p.toLowerCase())):m.round===2&&String(m.a+' / '+m.b).split('/').some(slot=>FAVORITES.includes(resolveRoundSlotPlayer(slot.trim())));

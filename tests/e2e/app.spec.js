@@ -359,3 +359,15 @@ test("passes accessibility checks in every navigation view and the favorite edit
   const editorAudit = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(editorAudit.violations).toEqual([]);
 });
+
+
+test("recovers safely when locally stored match state is malformed", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("darts-wm-2027-state-v2", "null");
+  });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.reload();
+  await expect(page.locator("#matches .card")).toHaveCount(64);
+  expect(errors).toEqual([]);
+});
