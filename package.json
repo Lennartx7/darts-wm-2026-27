@@ -1,0 +1,13 @@
+{
+  "name": "darts-wm-2026-27-quality",
+  "private": true,
+  "description": "Development-only browser and accessibility checks for the Darts WM PWA.",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:e2e:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
