@@ -152,8 +152,13 @@ function findLiveResult(m){
   return liveMatches.find(r=>pairKey(r.a,r.b)===key)||null;
 }
 function resolveRoundSlotPlayer(label){
-  const target=foldText(label.trim());
-  const candidates=PLAYER_NAMES.filter(full=>foldText(full).endsWith(target));
+  const cleaned=String(label||'').trim();
+  const target=foldText(cleaned);
+  const singleWord=!/\\s/.test(cleaned);
+  const candidates=PLAYER_NAMES.filter(full=>{
+    const tokens=full.split(/\\s+/);
+    return singleWord?foldText(tokens[tokens.length-1])===target:foldText(full).endsWith(target);
+  });
   return candidates.length===1?candidates[0]:null;
 }
 function getPotentialWinner(slot){
