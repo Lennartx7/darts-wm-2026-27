@@ -13,6 +13,8 @@ Read `PRODUCT.md` and `DESIGN.md` before making product or UI changes. This is a
 
 ## Design workflow
 
+For a compatible coding-agent environment, Impeccable can be enabled from the repository root with `npx impeccable install`. Restart the coding agent after installation, then use its `critique`, `audit`, `polish`, `adapt`, and `harden` commands on focused UI targets. Follow the tool's current official instructions for the agent-specific command syntax. This is a developer-only aid; never bundle it into the public PWA or make production builds depend on it.
+
 - For UI work, use the Impeccable skill when it is available in the coding environment. Prefer a narrow review target and use its `critique`, `audit`, `polish`, `adapt`, or `harden` workflows as appropriate. Do not claim that a skill or browser audit was run unless it actually was.
 - Review applicable rules from Vercel's Web Interface Guidelines: https://github.com/vercel-labs/web-interface-guidelines
 - Keep the product-specific design language in `DESIGN.md`. Avoid generic template styling and unnecessary visual effects.
