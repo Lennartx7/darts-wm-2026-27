@@ -1,4 +1,4 @@
-const CACHE = "darts-wm-app-v4";
+const CACHE = "darts-wm-app-v5";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg", "./live-results.json"];
 
 self.addEventListener("install", event => {
@@ -20,6 +20,21 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith("/app-version.json")) {
+    event.respondWith((async () => {
+      try {
+        return await fetch(request, { cache: "no-store" });
+      } catch (error) {
+        return (await caches.match("./app-version.json")) ||
+          new Response("App-Version offline nicht verfügbar.", {
+            status: 503,
+            headers: { "Content-Type": "application/json; charset=utf-8" }
+          });
+      }
+    })());
+    return;
+  }
 
   if (url.pathname.endsWith("/live-results.json")) {
     event.respondWith((async () => {
