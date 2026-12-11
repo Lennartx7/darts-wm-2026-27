@@ -4,9 +4,11 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -23,6 +25,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and parse Darts1 results
+        run: python scripts/refresh_results.py --output live-results.json
+      - name: Save result changes
+        run: |
+          if ! git diff --quiet -- live-results.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add live-results.json
+            git commit -m "Update Darts WM results"
+            git push
+          else
+            echo "No score changes; no repository commit needed."
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
