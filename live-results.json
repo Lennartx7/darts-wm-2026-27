@@ -1,7 +1,8 @@
 {
   "status": "ok",
   "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
-  "updatedAt": "2026-12-11T12:29:52Z",
+  "checkedAt": "2026-12-11T19:58:44Z",
+  "updatedAt": "2026-12-11T19:58:44Z",
   "matches": [
     {
       "matchNumber": 1,
@@ -23,9 +24,9 @@
       "matchNumber": 3,
       "player1": "J.Cullen",
       "player2": "T.Morris",
-      "score1": 0,
-      "score2": 0,
-      "status": "not_started"
+      "score1": 3,
+      "score2": 1,
+      "status": "finished"
     },
     {
       "matchNumber": 4,
