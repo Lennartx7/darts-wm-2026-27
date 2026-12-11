@@ -25,7 +25,7 @@ test("keeps live results in maintenance mode and hides unverified scores from th
   await expect(page.locator("#view-live")).toBeVisible();
   await expect(page.locator("#view-live")).toContainText("Live-Ergebnisse pausiert");
   await expect(page.locator("#view-live")).toContainText("Wartungsmodus");
-  await expect(page.locator("#view-live a[href="https://dartcloudapp.de/spiele"]")).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
+  await expect(page.locator('#view-live a[href="https://dartcloudapp.de/spiele"]')).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
   await expect(page.locator("#matches .live-score, #matches .tag.live, #matches .tag.result")).toHaveCount(0);
   await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".vs")).toHaveText("VS");
   await expect.poll(() => liveFeedRequests).toBe(0);
