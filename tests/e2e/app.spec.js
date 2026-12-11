@@ -47,9 +47,9 @@ test("opens a player profile and saves a personal favorite", async ({ page }) =>
   );
 
   const favoriteButton = page.locator("#toggleFavorite");
-  await expect(favoriteButton).toHaveText("☆ Zu meinen Favoriten hinzufügen");
+  await expect(favoriteButton).toHaveText("Zu meinen Favoriten hinzufügen");
   await favoriteButton.click();
-  await expect(favoriteButton).toHaveText("★ Aus meinen Favoriten entfernen");
+  await expect(favoriteButton).toHaveText("Aus meinen Favoriten entfernen");
 
   const savedFavorites = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
