@@ -14,7 +14,7 @@ test.afterEach(async ({ page }) => {
   expect(pageErrors.get(page)).toEqual([]);
 });
 
-test("keeps live results in maintenance mode and hides unverified scores from the schedule", async ({ page }) => {
+test("keeps live polling paused while preserving completed match results", async ({ page }) => {
   let liveFeedRequests = 0;
   page.on("request", request => {
     if (request.url().includes("live-results.json")) liveFeedRequests += 1;
@@ -26,9 +26,10 @@ test("keeps live results in maintenance mode and hides unverified scores from th
   await expect(page.locator("#view-live")).toContainText("Live-Ergebnisse pausiert");
   await expect(page.locator("#view-live")).toContainText("Wartungsmodus");
   await expect(page.locator('#view-live a[href="https://dartcloudapp.de/spiele"]')).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
-  await expect(page.locator("#matches .live-score, #matches .tag.live, #matches .tag.result")).toHaveCount(0);
-  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".vs")).toHaveText("VS");
-  await expect.poll(() => liveFeedRequests).toBe(0);
+  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".vs")).toHaveText("3 : 1");
+  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".tag.result")).toHaveText("BEENDET");
+  await expect(page.locator("#matches .card").filter({ hasText: "Tommy Morris" })).toContainText("Sieger: Joe Cullen");
+  await expect.poll(() => liveFeedRequests).toBe(1);
 });
 
 test("loads the full fixture list, app metadata and maintenance status", async ({ page }) => {
@@ -45,7 +46,7 @@ test("loads the full fixture list, app metadata and maintenance status", async (
   expect(manifest.name).toContain("Darts WM 2026/27");
 
   await expect(page.locator("#updateStatus")).toContainText(
-    /Live-Ergebnisse sind derzeit in Wartung/i
+    /abgeschlossene Ergebnisse geladen/i
   );
   expect(pageErrors).toEqual([]);
 });
