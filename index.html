@@ -304,7 +304,7 @@ h2{font-size:26px;line-height:1.2}
 </style></head>
 <body><div class="shell">
 <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-<header class="top"><div class="brand"><div class="mark" aria-hidden="true">180</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div><div><button id="install" title="App installieren" aria-label="App installieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">180</div><h1>DARTS WM <span style="color:var(--green)">2026/27</span></h1></div><div style="display:flex;gap:8px"><button id="refreshResults" title="Fertige Ergebnisse aktualisieren" aria-label="Fertige Ergebnisse aktualisieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg></button><button id="install" title="App installieren" aria-label="App installieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div></header>
 <section class="hero"><h2>Die ganze WM.<br>Deine Auswahl.</h2><p>Alle bisher angesetzten WM-Partien für alle Darts-Fans. Jeder kann seine eigenen Lieblingsspieler markieren – unabhängig von den Einstellungen anderer Besucher. Spätere Paarungen werden ergänzt, sobald sie feststehen.</p><div class="summary-line" aria-label="Dein Turnierstatus"><span><b id="countFav">18</b> Favoriten</span><span><b id="countMatches">17</b> Spiele mit Favoriten</span><span><b id="countDone">0</b> Gesehen</span></div><div class="next"><div><small id="nextLabel">DEIN NÄCHSTES FAVORITENSPIEL</small><strong id="nextMatch">Spiel wird geladen …</strong></div><time id="nextTime">--:--</time></div><p class="update-status" id="updateStatus" aria-live="polite" aria-atomic="true">Fertige Spielergebnisse bleiben sichtbar. Automatische Live-Aktualisierungen sind derzeit pausiert.</p></section>
 <nav class="tabs" aria-label="Bereiche"><button class="active" data-view="plan" aria-pressed="true">Spielplan</button><button data-view="live" aria-pressed="false">Live</button><button data-view="bracket" aria-pressed="false">Turnierverlauf</button><button data-view="highlights" aria-pressed="false">Highlights</button><button data-view="more" aria-pressed="false">Mehr</button></nav>
 <main id="main-content" tabindex="-1">
@@ -726,7 +726,9 @@ $('#resetFavorites').onclick=()=>{favoriteDraft=[...DEFAULT_FAVORITES];$('#favor
 function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
 function exportICS(){const ev=matches.filter(m=>(m.round===1&&(isFavorite(m)||isHighlight(m)))||(m.round===2&&isFavorite(m)));const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Darts WM//Persoenlicher Plan//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Darts-WM · Meine Spiele','X-WR-TIMEZONE:Europe/Berlin'];ev.forEach(m=>{const [y,mo,d]=m.date.split('-'),[hh,mm]=m.time.split(':');const start=y+mo+d+'T'+hh+mm+'00';const end=new Date(m.date+'T'+m.time+':00');end.setMinutes(end.getMinutes()+75);const endstr=end.getFullYear()+String(end.getMonth()+1).padStart(2,'0')+String(end.getDate()).padStart(2,'0')+'T'+String(end.getHours()).padStart(2,'0')+String(end.getMinutes()).padStart(2,'0')+'00';out.push('BEGIN:VEVENT','UID:'+m.id+'@darts-wm-2027','DTSTAMP:'+stamp,'DTSTART;TZID=Europe/Berlin:'+start,'DTEND;TZID=Europe/Berlin:'+endstr,'SUMMARY:'+esc('Darts-WM: '+m.a+' – '+m.b),'DESCRIPTION:'+esc((m.round===2?'Mögliche Paarung. ':'')+'Startzeit nach Darts1; Verzögerungen möglich. Quelle: '+SOURCE),'LOCATION:Alexandra Palace, London','BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Darts-WM-Spiel beginnt in 30 Minuten','END:VALARM','END:VEVENT')});out.push('END:VCALENDAR');const blob=new Blob([out.join('\r\n')],{type:'text/calendar;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Darts-WM-2027-persoenlicher-Spielplan.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);toast(ev.length+' Termine exportiert')}
 
-async function loadCompletedResults(){
+async function loadCompletedResults(manual=false){
+  const refreshButton=$("#refreshResults");
+  if(manual&&refreshButton){refreshButton.disabled=true;refreshButton.classList.add("loading");refreshButton.setAttribute("aria-busy","true");setUpdateStatus("Fertige Spielergebnisse werden aktualisiert …");}
   try{
     const response=await fetch('./live-results.json',{cache:'no-store'});
     if(!response.ok)throw new Error('HTTP '+response.status);
@@ -741,8 +743,11 @@ async function loadCompletedResults(){
     setUpdateStatus(completed+' abgeschlossene Ergebnisse geladen · Datenstand: '+checked+'. Automatische Live-Aktualisierung ist pausiert.');
   }catch(error){
     setUpdateStatus('Abgeschlossene Ergebnisse konnten derzeit nicht geladen werden. Der Spielplan bleibt verfügbar.');
+  }finally{
+    if(manual&&refreshButton){refreshButton.disabled=false;refreshButton.classList.remove('loading');refreshButton.removeAttribute('aria-busy');}
   }
 }
+$('#refreshResults').onclick=()=>loadCompletedResults(true);
 $('#calendar').onclick=exportICS;$('#results').onclick=()=>window.open(RESULTS,'_blank','noopener');
 $('#toggleFavorite').onclick=toggleProfileFavorite;
 document.querySelectorAll('[data-close-profile]').forEach(el=>el.addEventListener('click',closePlayerProfile));
