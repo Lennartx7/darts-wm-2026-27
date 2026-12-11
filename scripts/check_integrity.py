@@ -125,6 +125,20 @@ def main() -> None:
     if len(first) != 64 or len(second) != 32:
         fail(f"Expected 64 first-round and 32 second-round fixtures; found {len(first)} and {len(second)}.")
 
+    # Player profiles must remain grounded in the official fixture/result data.
+    for required in (
+        'id="playerModal"', 'id="playerTitle"', 'id="playerStats"',
+        'id="playerMatches"', 'function playerMarkup(value)',
+        'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
+        "button.dataset.player", "toggleProfileFavorite",
+        "Quelle zuletzt erfolgreich geprüft:", "let lastSuccessfulFetch=null",
+        "Android:</strong>"
+    ):
+        if required not in source:
+            fail(f"Missing player-profile or status-refresh feature: {required}")
+    if '<button data-view="bracket">Turnierverlauf</button>' not in source:
+        fail("The navigation must not label the current round overview as a full bracket.")
+
     if "fetch('./app-version.json',{cache:'no-store'})" not in source:
         fail("The app must poll a network-fresh app-version marker.")
     if "window.__dartsVersionCheck=window.setInterval(checkPublishedVersion,2*60*1000)" not in source:
