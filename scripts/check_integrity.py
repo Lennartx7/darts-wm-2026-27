@@ -133,7 +133,7 @@ def main() -> None:
         "button.dataset.player", "toggleProfileFavorite",
         "Quelle zuletzt erfolgreich geprüft:", "darts-wm-last-results-fetch-v1",
         "Offline · gespeicherte Ergebnisse geladen",
-        "let loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
+        "const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
         "Android:</strong>"
     ):
         if required not in source:
