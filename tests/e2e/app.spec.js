@@ -136,6 +136,36 @@ test("keeps the player profile keyboard accessible", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+
+test("shows live set scores and recent finished matches in the dedicated live view", async ({ page }) => {
+  await page.route("**/live-results.json", route =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        status: "ok",
+        checkedAt: "2026-12-11T18:00:00Z",
+        matches: [
+          { matchNumber: 1, player1: "Joe Cullen", player2: "Tommy Morris", score1: 2, score2: 1, status: "in_progress" },
+          { matchNumber: 2, player1: "Luke Littler", player2: "Christian Kist", score1: 3, score2: 1, status: "finished" }
+        ]
+      })
+    })
+  );
+  await page.reload();
+  await page.locator(".tabs [data-view='live']").click();
+
+  await expect(page.locator("#view-live")).toBeVisible();
+  await expect(page.locator("#liveSummary")).toContainText("1 laufende Partie");
+  await expect(page.locator("#liveNow")).toContainText("Joe Cullen");
+  await expect(page.locator("#liveNow")).toContainText("2 : 1");
+  await expect(page.locator("#liveNow")).toContainText("SPIELT");
+  await expect(page.locator("#liveFinished")).toContainText("Luke Littler");
+  await expect(page.locator("#liveFinished")).toContainText("3 : 1");
+  await expect(page.locator("#liveFinished")).toContainText("BEENDET");
+  await expect(page.locator("#liveFeedNote")).toContainText("Darts1");
+});
+
 test("switches between schedule, tournament overview and highlights", async ({ page }) => {
   await page.locator(".tabs [data-view='bracket']").click();
   await expect(page.locator("#view-bracket")).toBeVisible();
@@ -298,7 +328,7 @@ test("passes automated accessibility checks on the schedule and player profile",
 
 
 test("keeps top and bottom navigation states synchronized on every view", async ({ page }) => {
-  for (const view of ["bracket", "highlights", "more", "plan"]) {
+  for (const view of ["live", "bracket", "highlights", "more", "plan"]) {
     await page.locator(`.tabs [data-view="${view}"]`).click();
     await expect(page.locator(`#view-${view}`)).toBeVisible();
     await expect(page.locator(`[data-view="${view}"]`)).toHaveCount(2);
@@ -306,7 +336,7 @@ test("keeps top and bottom navigation states synchronized on every view", async 
     await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
   }
 
-  for (const view of ["highlights", "more", "bracket", "plan"]) {
+  for (const view of ["highlights", "live", "more", "bracket", "plan"]) {
     await page.locator(`.bottom [data-view="${view}"]`).click();
     await expect(page.locator(`#view-${view}`)).toBeVisible();
     await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
