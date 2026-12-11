@@ -134,6 +134,10 @@ def main() -> None:
         "Quelle zuletzt erfolgreich geprüft:", "darts-wm-last-results-fetch-v1",
         "Offline · gespeicherte Ergebnisse geladen",
         "const loadedFromCache=response.headers.get('X-Darts-Data-Source')==='cache'",
+        "darts-wm-published-app-version-v1",
+        "aria-pressed",
+        ".search:focus-visible,.filter:focus-visible",
+        "document.querySelector('.shell').inert=true",
         "Android:</strong>"
     ):
         if required not in source:
