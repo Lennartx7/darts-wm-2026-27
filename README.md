@@ -34,7 +34,7 @@ Quellen: [Darts1 Startzeiten](https://www.darts1.de/dart-wm/dart-wm-startzeiten.
 
 Der Workflow „Refresh results“ ruft Darts1 ab, committet einen geänderten Feed auf `main` und veröffentlicht die Seite neu. Er ist für alle fünf Minuten eingeplant und stoppt nach dem 5. Januar 2027 von selbst.
 
-Der Zeitplan von GitHub Actions ist allerdings unzuverlässig. In diesem Repository ist er seit dem 11. Dezember kein einziges Mal angelaufen, was GitHub bei wenig genutzten Repositories bekanntermaßen vorkommt. Damit die Ergebnisse trotzdem zuverlässig kommen, löst ein externer Dienst den Workflow alle fünf Minuten aus. Eingerichtet wird das einmalig so:
+Der Zeitplan von GitHub Actions ist allerdings unzuverlässig. In diesem Repository lief er vom 11. bis 12. Dezember statt alle fünf Minuten nur ein einziges Mal, was bei GitHub bekanntermaßen vorkommt. Damit die Ergebnisse trotzdem zuverlässig kommen, löst ein externer Dienst den Workflow alle fünf Minuten aus. Eingerichtet wird das einmalig so:
 
 1. Auf GitHub unter Settings, Developer settings, Fine-grained tokens einen Token anlegen. Er bekommt Zugriff nur auf dieses Repository, die Berechtigung „Actions: Read and write“ und ein Ablaufdatum nach dem Turnier.
 2. Bei [cron-job.org](https://cron-job.org) (kostenlos) einen Cronjob anlegen, der alle fünf Minuten diese Adresse aufruft:
