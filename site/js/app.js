@@ -289,7 +289,7 @@ function renderDataStatus() {
   else if (feedInfo.state === 'error' && !results) text = 'Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.';
   else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von Darts1, geprüft ${when}.`;
   else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand, zuletzt bei Darts1 geprüft ${when}.`;
-  else if (!checked || Date.now() - checked > STALE_AFTER) text = `Ergebnisse von Darts1, zuletzt geprüft ${when}. Der automatische Abruf hängt gerade, neue Ergebnisse können fehlen.`;
+  else if (!checkedText || Date.now() - checked > STALE_AFTER) text = `Ergebnisse von Darts1, zuletzt geprüft ${when}. Der automatische Abruf hängt gerade, neue Ergebnisse können fehlen.`;
   else text = `Ergebnisse von Darts1, zuletzt geprüft ${when}.`;
   // Same text again would make some screen readers repeat the live region.
   if (el.textContent !== text) el.textContent = text;
