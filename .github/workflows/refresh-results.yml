@@ -1,0 +1,61 @@
+name: Refresh Darts WM results
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: darts-wm-results-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Fetch completed match results
+        run: |
+          python scripts/refresh_results.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("live-results.json").read_text(encoding="utf-8"))
+          finished = [m for m in data["matches"] if m.get("status") == "finished"]
+          print(f"Source checked at: {data.get('checkedAt')}")
+          print(f"Completed first-round matches: {len(finished)} / {len(data['matches'])}")
+          PY
+      - name: Commit changed results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live-results.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh completed Darts WM results"
+            git push
+          else
+            echo "No result changes to publish."
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - name: Deploy updated results
+        id: deployment
+        uses: actions/deploy-pages@v4
