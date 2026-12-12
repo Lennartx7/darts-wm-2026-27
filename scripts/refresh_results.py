@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch the Darts1 WM bracket and write site/data/results.json.
+"""Fetch the WM bracket from Darts1 and write site/data/results.json.
 
-Only the standard library is used. The script never writes a partial or
+If Darts1 cannot be read safely, the draw on the English Wikipedia article
+(official MediaWiki API) is used instead. Only the standard library is used. The script never writes a partial or
 inconsistent feed: on any error it exits non-zero and leaves the previous
 file untouched.
 """
@@ -19,6 +20,10 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_URL = "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php"
+WIKI_URL = "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship"
+WIKI_API = ("https://en.wikipedia.org/w/api.php?action=parse&page=2027_PDC_World_Darts_Championship"
+            "&prop=wikitext&redirects=1&format=json&formatversion=2")
+USER_AGENT = "DartsWMResults/2.0 (+https://github.com/Lennartx7/darts-wm-2026-27)"
 SCHEDULE = ROOT / "site" / "data" / "schedule.json"
 OUTPUT = ROOT / "site" / "data" / "results.json"
 SLOTS_PER_ROUND = (128, 64, 32, 16, 8, 4, 2)
@@ -117,6 +122,86 @@ def extract_bracket(document: str) -> list[list[tuple[int, str]]]:
     return rounds
 
 
+def template_params(block: str) -> dict[str, str]:
+    """Named parameters of the template that opens `block`, split at its own top-level pipes."""
+    params, part, depth, i = [], [], 0, 0
+    while i < len(block):
+        pair = block[i:i + 2]
+        if pair in ("{{", "[["):
+            depth += 1
+            part.append(pair)
+            i += 2
+            continue
+        if pair in ("}}", "]]"):
+            depth -= 1
+            if depth == 0:
+                break
+            part.append(pair)
+            i += 2
+            continue
+        if block[i] == "|" and depth == 1:
+            params.append("".join(part))
+            part = []
+        else:
+            part.append(block[i])
+        i += 1
+    params.append("".join(part))
+    named = {}
+    for param in params[1:]:
+        key, sep, value = param.partition("=")
+        if sep:
+            named[key.strip()] = value.strip()
+    return named
+
+
+def wiki_name(value: str) -> str:
+    """Player name from a cell like {{PDCFlag|Luke Littler|avg=}}, {{PDCFlag|txt=X|flag=POL}}
+    or {{flagicon|IRL}} [[Brendan Dolan]]."""
+    value = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", value)  # [[Target|Text]] -> Text
+    flag = re.search(r"\{\{\s*PDCFlag\s*\|(.*)\}\}", value, re.S)
+    if flag:
+        parts = flag.group(1).split("|")
+        named = dict(p.split("=", 1) for p in parts if "=" in p)
+        positional = [p for p in parts if "=" not in p]
+        value = named.get("txt") or (positional[0] if positional else "")
+    else:
+        value = re.sub(r"\{\{[^{}]*\}\}", "", value)
+    return clean_text(value.replace("\'\'\'", ""))
+
+
+def bracket_slots(cells: dict[str, str], round_number: int, count: int) -> list[tuple[int, str]]:
+    def cell(kind: str, index: int) -> str | None:
+        return cells.get(f"RD{round_number}-{kind}{index:02d}", cells.get(f"RD{round_number}-{kind}{index}"))
+
+    slots = []
+    for index in range(1, count + 1):
+        team = cell("team", index)
+        if team is None:
+            raise ValueError(f"Wikipedia bracket lacks RD{round_number}-team{index}.")
+        score = re.sub(r"[^0-9]", "", cell("score", index) or "")
+        slots.append((int(score) if score else 0, wiki_name(team)))
+    return slots
+
+
+def extract_wikipedia_bracket(wikitext: str) -> list[list[tuple[int, str]]]:
+    """Seven rounds from the article's draw: eight 16TeamBracket sections (rounds 1 to 4)
+    in draw order, then the 8TeamBracket finals (quarter-finals to final)."""
+    starts = [m.start() for m in re.finditer(r"\{\{\s*(?:#invoke:bracket\s*\|\s*)?(?:16|8)TeamBracket", wikitext)]
+    blocks = [wikitext[a:b] for a, b in zip(starts, starts[1:] + [len(wikitext)])]
+    sections = [b for b in blocks if "16TeamBracket" in b[:40]]
+    finals = [b for b in blocks if "8TeamBracket" in b[:40] and "16TeamBracket" not in b[:40]]
+    if len(sections) != 8 or len(finals) != 1:
+        raise ValueError(f"Wikipedia draw: expected 8 16TeamBracket sections and 1 finals bracket, found {len(sections)} and {len(finals)}.")
+    sections = [template_params(b) for b in sections]
+    final = template_params(finals[0])
+    rounds = [sum((bracket_slots(c, r, n) for c in sections), []) for r, n in ((1, 16), (2, 8), (3, 4), (4, 2))]
+    rounds += [bracket_slots(final, r, n) for r, n in ((1, 8), (2, 4), (3, 2))]
+    for index, (slots, expected) in enumerate(zip(rounds, SLOTS_PER_ROUND), start=1):
+        if len(slots) != expected:
+            raise ValueError(f"Round {index}: expected {expected} bracket slots, found {len(slots)}.")
+    return rounds
+
+
 def load_schedule(path: Path = SCHEDULE) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -140,7 +225,7 @@ def build_rounds(bracket: list[list[tuple[int, str]]], schedule: dict) -> list[l
     for index, (a, b) in enumerate(first_round_names(schedule)):
         for alias, full in ((bracket[0][2 * index][1], a), (bracket[0][2 * index + 1][1], b)):
             if not alias_matches(alias, full):
-                raise ValueError(f"Slot {index}: Darts1 lists '{alias}' where the schedule has '{full}'.")
+                raise ValueError(f"Slot {index}: the source lists '{alias}' where the schedule has '{full}'.")
             names[alias] = full
 
     rounds: list[list[dict]] = []
@@ -191,19 +276,37 @@ def build_rounds(bracket: list[list[tuple[int, str]]], schedule: dict) -> list[l
     return rounds
 
 
-def fetch_document() -> str:
-    request = Request(
-        SOURCE_URL,
-        headers={
-            "User-Agent": "Mozilla/5.0 (compatible; DartsWMResults/2.0; +https://github.com/Lennartx7/darts-wm-2026-27)",
-            "Accept": "text/html,application/xhtml+xml",
-            "Accept-Language": "de-DE,de;q=0.9",
-        },
-    )
+def fetch(url: str, accept: str) -> str:
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept, "Accept-Language": "de-DE,de;q=0.9"})
     with urlopen(request, timeout=25) as response:
         if response.status != 200:
-            raise RuntimeError(f"Darts1 returned HTTP {response.status}")
+            raise RuntimeError(f"{url} returned HTTP {response.status}")
         return response.read().decode("utf-8", errors="replace")
+
+
+def fetch_document() -> str:
+    return fetch(SOURCE_URL, "text/html,application/xhtml+xml")
+
+
+def fetch_wikitext() -> str:
+    return json.loads(fetch(WIKI_API, "application/json"))["parse"]["wikitext"]
+
+
+SOURCES = (
+    (SOURCE_URL, lambda: extract_bracket(fetch_document())),
+    (WIKI_URL, lambda: extract_wikipedia_bracket(fetch_wikitext())),
+)
+
+
+def collect(schedule: dict, sources=SOURCES) -> tuple[str, list[list[dict]]]:
+    """First source whose bracket passes every check wins; Darts1 comes first."""
+    errors = []
+    for source, read in sources:
+        try:
+            return source, build_rounds(read(), schedule)
+        except Exception as exc:  # Try the next source; report all reasons if none works.
+            errors.append(f"{source}: {exc}")
+    raise ValueError(" | ".join(errors))
 
 
 HEARTBEAT = timedelta(hours=1)
@@ -227,7 +330,7 @@ def format_feed(payload: dict) -> str:
     return "\n".join(lines)
 
 
-def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = None) -> str:
+def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = None, source: str = SOURCE_URL) -> str:
     """Write the feed and return "changed", "heartbeat" or "unchanged".
 
     An unchanged feed is rewritten at most once per hour, so checkedAt stays
@@ -241,11 +344,12 @@ def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = No
     stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
     changed = previous.get("rounds") != rounds
     last_check = parse_stamp(previous.get("checkedAt"))
-    if not changed and last_check and now - last_check < HEARTBEAT:
+    # A source switch is written at once, so the app names the source it really shows.
+    if not changed and previous.get("source") == source and last_check and now - last_check < HEARTBEAT:
         return "unchanged"
     payload = {
         "status": "ok",
-        "source": SOURCE_URL,
+        "source": source,
         "checkedAt": stamp,
         "updatedAt": stamp if changed else previous.get("updatedAt", stamp),
         "rounds": rounds,
@@ -258,17 +362,22 @@ def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = No
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUTPUT)
-    parser.add_argument("--html", type=Path, help="Parse a saved Darts1 page instead of fetching it.")
+    parser.add_argument("--html", type=Path, help="Parse a saved Darts1 page instead of fetching.")
+    parser.add_argument("--wikitext", type=Path, help="Parse saved Wikipedia wikitext instead of fetching.")
     args = parser.parse_args()
+    sources = SOURCES
+    if args.html:
+        sources = ((SOURCE_URL, lambda: extract_bracket(args.html.read_text(encoding="utf-8"))),)
+    elif args.wikitext:
+        sources = ((WIKI_URL, lambda: extract_wikipedia_bracket(args.wikitext.read_text(encoding="utf-8"))),)
     try:
-        document = args.html.read_text(encoding="utf-8") if args.html else fetch_document()
-        rounds = build_rounds(extract_bracket(document), load_schedule())
+        source, rounds = collect(load_schedule(), sources)
     except Exception as exc:  # The previous feed stays untouched.
-        print(f"::error::Could not refresh Darts1 results: {exc}", file=sys.stderr)
+        print(f"::error::Could not refresh results: {exc}", file=sys.stderr)
         return 1
-    outcome = write_feed(args.output, rounds)
+    outcome = write_feed(args.output, rounds, source=source)
     finished = sum(m["status"] == "finished" for r in rounds for m in r)
-    print(f"Darts1 parsed: {finished} of 127 matches finished, feed {outcome}.")
+    print(f"Parsed {source}: {finished} of 127 matches finished, feed {outcome}.")
     return 0
 
 

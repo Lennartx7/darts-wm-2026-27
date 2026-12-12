@@ -17,4 +17,4 @@ Read `AGENTS.md` first; its rules apply to every change.
 - `npm run serve` serves `site/` on port 4173.
 - `npm test` runs everything; `npm run test:e2e -- --project=mobile-chromium` for one browser.
 - Unit and browser tests read the frozen feed `tests/fixtures/results-2026-12-12.json`, never the live `site/data/results.json`, which the refresh chain rewrites.
-- `python3 scripts/refresh_results.py --html <saved page> --output /tmp/feed.json` parses a saved Darts1 page.
+- `python3 scripts/refresh_results.py --html <saved page> --output /tmp/feed.json` parses a saved Darts1 page; `--wikitext <file>` does the same for saved Wikipedia wikitext.

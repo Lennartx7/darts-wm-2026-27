@@ -28,11 +28,11 @@ Auf dem iPhone oder iPad wird die Adresse in Safari geöffnet und über Teilen u
 
 Alle Zeiten sind deutsche Zeit. Anwurfzeiten können sich verschieben, wenn ein Spiel davor länger dauert. Die App ist kein Liveticker: Ein Spiel gilt als „Live“, sobald Darts1 einen Zwischenstand zeigt.
 
-Quellen: [Darts1 Startzeiten](https://www.darts1.de/dart-wm/dart-wm-startzeiten.php), [Darts1 Ergebnisse](https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php), [PDC](https://www.pdc.tv/).
+Quellen: [Darts1 Startzeiten](https://www.darts1.de/dart-wm/dart-wm-startzeiten.php), [Darts1 Ergebnisse](https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php), als Ersatz der Turnierbaum im [englischen Wikipedia-Artikel](https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship), [PDC](https://www.pdc.tv/).
 
 ## Ergebnisse automatisch holen
 
-Der Workflow „Refresh results“ ruft Darts1 alle fünf Minuten ab. Hat sich der Feed geändert, committet er ihn auf `main` und startet den Deploy. Da der Zeitplan von GitHub Actions in diesem Repository kaum anläuft (vom 11. bis 12. Dezember statt alle fünf Minuten nur ein einziges Mal), läuft ein einzelner Durchgang knapp sechs Stunden und startet danach selbst seinen Nachfolger. Der stündliche Zeitplan dient nur dazu, die Kette wieder aufzunehmen, falls sie einmal abreißt. Nach dem 5. Januar 2027 hört sie von selbst auf.
+Der Workflow „Refresh results“ ruft Darts1 alle fünf Minuten ab. Lässt sich Darts1 nicht lesen oder besteht die Seite die Prüfung gegen den Spielplan nicht, liest das Skript den Turnierbaum aus dem englischen Wikipedia-Artikel über die offizielle MediaWiki-API und prüft ihn genauso. Der Feed nennt in `source`, woher er stammt, und die App zeigt das an. Hat sich der Feed geändert, committet er ihn auf `main` und startet den Deploy. Da der Zeitplan von GitHub Actions in diesem Repository kaum anläuft (vom 11. bis 12. Dezember statt alle fünf Minuten nur ein einziges Mal), läuft ein einzelner Durchgang knapp sechs Stunden und startet danach selbst seinen Nachfolger. Der stündliche Zeitplan dient nur dazu, die Kette wieder aufzunehmen, falls sie einmal abreißt. Nach dem 5. Januar 2027 hört sie von selbst auf.
 
 Da das Repository öffentlich ist, kosten diese Läufe keine Actions-Minuten. Ein externer Dienst oder ein eigener Token ist nicht nötig. Von Hand neu starten lässt sich die Kette unter Actions, „Refresh results“, „Run workflow“.
 
@@ -48,7 +48,7 @@ site/                 veröffentlichte App (GitHub Pages)
   sw.js               Service Worker für den Offline-Betrieb
   data/               schedule.json, results.json
 scripts/
-  refresh_results.py  Darts1 lesen, prüfen, Feed schreiben
+  refresh_results.py  Darts1 (sonst Wikipedia) lesen, prüfen, Feed schreiben
   check_integrity.py  Spielplan, Feed und Seite prüfen
 tests/                Unit-, Python- und Browser-Tests
 .github/workflows/    Test, Deploy und Ergebnisabruf
