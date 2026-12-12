@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+// Frozen feed: the live site/data/results.json changes with every refresh and would break the expected counts.
+const FEED = readFileSync(path.join(__dirname, "../fixtures/results-2026-12-12.json"), "utf8");
 
 // Saturday evening of the second tournament day: Clemens (a default favorite) plays at 23:15.
 const NOW = new Date("2026-12-12T21:40:00+01:00");
@@ -14,6 +19,8 @@ test.beforeEach(async ({ page }) => {
     if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) list.push(message.text());
   });
   await page.clock.setFixedTime(NOW);
+  // Tests that need another feed register their own route, which takes precedence.
+  await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: FEED }));
 });
 
 test.afterEach(async ({ page }) => {
