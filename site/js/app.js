@@ -101,7 +101,7 @@ function sideMarkup(match, side) {
   const label = name
     ? `${playerButton(name)}${state === ' is-winner' ? '<span class="vh">, Sieger</span>' : ''}`
     : `<span class="side-open">${esc(sideLabel(match, side))}</span>`;
-  return `<div class="side${state}"><span class="side-name">${label}</span>${showSets ? `<span class="side-sets"><span class="vh">${sets} ${sets === 1 ? 'Satz' : 'Sätze'}</span><span aria-hidden="true">${sets}</span></span>` : '<span class="side-sets is-empty"></span>'}</div>`;
+  return `<div class="side${state}"><span class="side-name">${label}</span>${showSets ? `<span class="side-sets"><span class="vh">${esc(sets)} ${sets === 1 ? 'Satz' : 'Sätze'}</span><span aria-hidden="true">${esc(sets)}</span></span>` : '<span class="side-sets is-empty"></span>'}</div>`;
 }
 
 function statusBadge(match) {
