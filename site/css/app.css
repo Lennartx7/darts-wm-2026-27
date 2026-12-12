@@ -85,10 +85,6 @@ p, li { text-wrap: pretty; }
 }
 .wordmark-year { color: var(--muted); font-weight: 600; }
 .wordmark-board { width: 30px; height: 30px; flex: none; }
-.wordmark-board .ring-outer { fill: var(--strip); }
-.wordmark-board .ring-mid { fill: var(--sisal); }
-.wordmark-board .ring-inner { fill: var(--green); }
-.wordmark-board .bull { fill: var(--red); }
 
 .tabs { display: none; gap: 4px; }
 .tabs a {
