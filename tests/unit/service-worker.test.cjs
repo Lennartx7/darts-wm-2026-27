@@ -53,3 +53,27 @@ test("activation deletes only stale caches owned by the Darts WM app", async () 
   assert.ok(cacheNames.includes("analyse-tool-cache"));
   assert.ok(cacheNames.includes("another-pwa-cache"));
 });
+
+test("stylesheets come from the network first, so new HTML never meets old CSS", async () => {
+  const source = fs.readFileSync(path.join(__dirname, "../../site/sw.js"), "utf8");
+  const listeners = {};
+  const store = new Map([["/css/app.css", new Response("old")]]);
+  const cache = {
+    match: async key => store.get(key)?.clone(),
+    put: async (key, response) => { store.set(key, response); }
+  };
+  vm.runInNewContext(source, {
+    self: { addEventListener(type, listener) { listeners[type] = listener; }, location: { origin: "https://example.test" } },
+    caches: { open: async () => cache },
+    Promise, URL, Request, Response, Headers,
+    fetch: async () => new Response("new")
+  }, { filename: "sw.js" });
+
+  let response;
+  listeners.fetch({
+    request: { method: "GET", url: "https://example.test/css/app.css", mode: "no-cors" },
+    respondWith(promise) { response = promise; }
+  });
+  assert.equal(await (await response).text(), "new");
+  assert.equal(await (await cache.match("/css/app.css")).text(), "new");
+});

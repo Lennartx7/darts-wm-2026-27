@@ -72,6 +72,12 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // The page comes from the network, so its CSS and JS must too; a cached copy would pair new HTML with old styles.
+  if (/\.(css|js)$/.test(url.pathname)) {
+    event.respondWith(networkFirst(request, url.pathname));
+    return;
+  }
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(request, { ignoreSearch: true });
