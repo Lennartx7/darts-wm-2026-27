@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-12T21:19:02Z",
- "updatedAt": "2026-12-12T21:19:02Z",
+ "checkedAt": "2026-12-12T22:14:16Z",
+ "updatedAt": "2026-12-12T22:14:16Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -13,7 +13,7 @@
    {"a": "Ian White", "b": "Kam Weng Cheng", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Kevin Doets", "b": "Dawid Herberg", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Connor Scutt", "b": "Carl Wilson", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "James Wade", "b": "Beau Greaves", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "James Wade", "b": "Beau Greaves", "sa": 0, "sb": 3, "status": "finished", "winner": "Beau Greaves"},
    {"a": "Gabriel Clemens", "b": "Mal Cuming", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cameron Menzies", "b": "Jack Drayton", "sa": 0, "sb": 3, "status": "finished", "winner": "Jack Drayton"},
    {"a": "Jeffrey de Graaf", "b": "David Fidler", "sa": 3, "sb": 0, "status": "finished", "winner": "Jeffrey de Graaf"},
@@ -75,7 +75,7 @@
    {"a": "Joe Cullen", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Beau Greaves", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
