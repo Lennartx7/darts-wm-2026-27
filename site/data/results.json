@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-12T15:06:14Z",
- "updatedAt": "2026-12-12T15:06:14Z",
+ "checkedAt": "2026-12-12T15:16:20Z",
+ "updatedAt": "2026-12-12T15:16:20Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -18,7 +18,7 @@
    {"a": "Cameron Menzies", "b": "Jack Drayton", "sa": 0, "sb": 3, "status": "finished", "winner": "Jack Drayton"},
    {"a": "Jeffrey de Graaf", "b": "David Fidler", "sa": 3, "sb": 0, "status": "finished", "winner": "Jeffrey de Graaf"},
    {"a": "Nathan Aspinall", "b": "Jimmy van Schie", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Callan Rydz", "b": "Kaya Baysal", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Callan Rydz", "b": "Kaya Baysal", "sa": 3, "sb": 0, "status": "finished", "winner": "Callan Rydz"},
    {"a": "Rob Cross", "b": "Derek Coulson", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ricardo Pietreczko", "b": "Daniel Klose", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Owen Bates", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -77,7 +77,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
