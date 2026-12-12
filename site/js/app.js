@@ -298,14 +298,16 @@ function renderDataStatus() {
 const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-reset-filters]';
 
 // Lists are rebuilt with innerHTML; put keyboard focus back on the same control in the new markup.
+// The same match can sit in the spotlight and in the list, so the n-th control with the same data wins.
 function keepFocus(update) {
   const active = document.activeElement;
   const scope = $(`#view-${ui.view}`);
-  const index = scope.contains(active) && active.matches(FOCUSABLE_IN_LIST) ? [...scope.querySelectorAll(FOCUSABLE_IN_LIST)].indexOf(active) : -1;
+  if (!scope.contains(active) || !active.matches(FOCUSABLE_IN_LIST)) return update();
+  const { seen, player } = active.dataset;
+  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : '[data-reset-filters]';
+  const index = [...scope.querySelectorAll(selector)].indexOf(active);
   update();
-  if (index < 0 || active.isConnected) return;
-  const target = scope.querySelectorAll(FOCUSABLE_IN_LIST)[index];
-  if (target && target.dataset.seen === active.dataset.seen && target.dataset.player === active.dataset.player) target.focus({ preventScroll: true });
+  if (!active.isConnected) scope.querySelectorAll(selector)[index]?.focus({ preventScroll: true });
 }
 
 function render() {
