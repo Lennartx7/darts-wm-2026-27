@@ -1,5 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+// Frozen feed: the live site/data/results.json changes with every refresh and would break the expected counts.
+const FEED = readFileSync(path.join(__dirname, "../fixtures/results-2026-12-12.json"), "utf8");
 
 // Saturday evening of the second tournament day: Clemens (a default favorite) plays at 23:15.
 const NOW = new Date("2026-12-12T21:40:00+01:00");
@@ -14,6 +19,8 @@ test.beforeEach(async ({ page }) => {
     if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) list.push(message.text());
   });
   await page.clock.setFixedTime(NOW);
+  // Tests that need another feed register their own route, which takes precedence.
+  await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: FEED }));
 });
 
 test.afterEach(async ({ page }) => {
@@ -153,6 +160,8 @@ test("marks a played match as seen and keeps it after reload", async ({ page }) 
 });
 
 test("calendar export creates an iCalendar file", async ({ page }) => {
+  // Scott Williams played at 13:45; the frozen feed still lists that match as open.
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Gabriel Clemens", "Scott Williams"])));
   await page.goto("/#meine");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Kalenderdatei laden" }).click();
@@ -162,6 +171,10 @@ test("calendar export creates an iCalendar file", async ({ page }) => {
   expect(text).toContain("BEGIN:VCALENDAR");
   expect(text).toContain("SUMMARY:Darts-WM: Gabriel Clemens gegen Mal Cuming");
   expect(text).toContain("DTSTART:20261212T221500Z");
+  // Matches that already started are no reminder any more, even while the feed still lists them as open.
+  const starts = [...text.matchAll(/^DTSTART:(\d{8}T\d{6}Z)/gm)].map(m => m[1]);
+  expect(starts.length).toBeGreaterThan(0);
+  expect(starts.filter(stamp => stamp < "20261212T204000Z")).toEqual([]);
 });
 
 test("keeps working when the results feed fails", async ({ page }) => {
@@ -170,6 +183,46 @@ test("keeps working when the results feed fails", async ({ page }) => {
   await expect(page.locator("#planList .match")).toHaveCount(127);
   await page.goto("/#heute");
   await expect(page.locator("#dataStatus")).toHaveText("Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.");
+});
+
+test("says when the results check is overdue", async ({ page }) => {
+  await page.goto("/#heute");
+  await expect(page.locator("#dataStatus")).toContainText("Der automatische Abruf hängt");
+
+  const fresh = JSON.stringify({ ...JSON.parse(FEED), checkedAt: "2026-12-12T20:30:00Z" });
+  await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: fresh }));
+  await page.reload();
+  await expect(page.locator("#dataStatus")).toHaveText("Ergebnisse von Darts1, zuletzt geprüft heute um 21:30 Uhr.");
+});
+
+test("a failed refresh keeps the last results and says so", async ({ page }) => {
+  await page.goto("/#heute");
+  await expect(page.locator("#dataStatus")).toContainText("zuletzt geprüft");
+  await page.route("**/data/results.json", route => route.fulfill({ status: 500, body: "kaputt" }));
+  await page.getByRole("button", { name: "Ergebnisse neu laden" }).click();
+  await expect(page.locator("#dataStatus")).toContainText("Neuer Abruf gerade nicht möglich");
+});
+
+test("keeps keyboard focus when the results refresh in the background", async ({ page }) => {
+  await page.clock.install({ time: NOW });
+  await page.goto("/#spielplan");
+  const toggle = match(page, "Joe Cullen").first().locator("[data-seen]");
+  await toggle.focus();
+  const refreshed = page.waitForRequest("**/data/results.json");
+  await page.clock.runFor(125_000);
+  await refreshed;
+  await expect(toggle).toBeFocused();
+});
+
+test("full hours read without zero minutes", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-12T21:15:00+01:00"));
+  await page.goto("/#heute");
+  await expect(page.locator(".spotlight-when")).toHaveText("In 2 Std.");
+});
+
+test("ships a content security policy", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute("content", /default-src 'self'/);
 });
 
 test("ignores malformed local data", async ({ page }) => {

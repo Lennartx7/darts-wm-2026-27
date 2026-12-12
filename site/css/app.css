@@ -231,7 +231,7 @@ main:focus { outline: none; }
 .match-board { grid-area: board; display: grid; align-content: center; max-width: 27rem; }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; align-items: stretch; min-height: 34px; }
 .side-name { display: flex; align-items: center; gap: 5px; padding-right: 8px; min-width: 0; font-weight: 600; line-height: 1.25; }
-.side-open { color: var(--muted); font-weight: 400; font-style: italic; }
+.side-open { color: var(--muted); font-weight: 400; }
 .side-sets {
   display: grid; place-items: center;
   background: var(--strip); color: #fff;
@@ -403,7 +403,8 @@ main:focus { outline: none; }
   .bottombar { display: none; }
   .tabs { display: flex; }
   .toast { bottom: 24px; }
-  .topbar { padding-top: 18px; }
+  /* Same column as main, so the wordmark lines up with the headings below. */
+  .topbar { max-width: 760px; padding: 18px 28px 12px; }
 }
 
 @media (max-width: 380px) {

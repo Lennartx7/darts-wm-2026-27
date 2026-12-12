@@ -6,7 +6,8 @@ import {
 } from '../../site/js/tournament.js';
 
 const schedule = JSON.parse(readFileSync(new URL('../../site/data/schedule.json', import.meta.url)));
-const results = JSON.parse(readFileSync(new URL('../../site/data/results.json', import.meta.url)));
+// Frozen feed: the live site/data/results.json changes with every refresh and would break the expectations below.
+const results = JSON.parse(readFileSync(new URL('../fixtures/results-2026-12-12.json', import.meta.url)));
 
 function feedWith(changes) {
   const copy = structuredClone(results);
