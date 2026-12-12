@@ -75,4 +75,4 @@ Arbeitsregeln für Änderungen stehen in `AGENTS.md`, Produkt- und Designleitlin
 
 ## Urheberrecht
 
-© 2026 Lennart (Lennartx7). Alle Rechte vorbehalten. Code, Texte und Gestaltung dürfen ohne schriftliche Erlaubnis nicht kopiert, weitergegeben oder verkauft werden. Details stehen in `LICENSE`.
+© 2026 Lennartx7. Alle Rechte vorbehalten. Code, Texte und Gestaltung dürfen ohne schriftliche Erlaubnis nicht kopiert, weitergegeben oder verkauft werden. Details stehen in `LICENSE`.
