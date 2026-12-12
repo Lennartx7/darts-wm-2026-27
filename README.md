@@ -72,3 +72,7 @@ Bei jedem Pull Request und jedem Push auf `main` laufen die Unit-Tests für Turn
 Beim Veröffentlichen bekommt der Service Worker eine Build-Kennung aus dem Inhalt der App-Dateien. Ändert sich Code oder Spielplan, lädt jedes Gerät die neuen Dateien beim nächsten Öffnen. Ein reines Ergebnis-Update lässt den Cache stehen, weil die App den Feed ohnehin zuerst aus dem Netz holt.
 
 Arbeitsregeln für Änderungen stehen in `AGENTS.md`, Produkt- und Designleitlinien in `PRODUCT.md` und `DESIGN.md`.
+
+## Urheberrecht
+
+© 2026 Lennartx7. Alle Rechte vorbehalten. Code, Texte und Gestaltung dürfen ohne schriftliche Erlaubnis nicht kopiert, weitergegeben oder verkauft werden. Details stehen in `LICENSE`.

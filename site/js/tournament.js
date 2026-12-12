@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
 // Pure tournament model: schedule + results feed -> bracket with derived state.
 // No DOM access here, so node --test can cover it.
 

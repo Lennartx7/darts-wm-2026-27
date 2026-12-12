@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
 import {
   berlinDay, createTournament, currentRound, favoriteRelevance, foldText, isConfirmed,
   matchSearchText, playerPath, possiblePlayers, scoreFor, session, sideLabel,
