@@ -1,6 +1,8 @@
 {
   "name": "darts-wm-2026-27",
   "private": true,
+  "author": "Lennartx7",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "Development-only checks for the Darts WM PWA. The app itself has no dependencies.",
   "scripts": {
     "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",

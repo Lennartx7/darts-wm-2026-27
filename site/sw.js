@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
 // The deploy workflow replaces BUILD with a hash of the app files, so every code change installs fresh files.
 const BUILD = "dev";
 const PREFIX = "darts-wm-app-";
