@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Fail-safe integrity checks for fixtures, results, and bracket aliases."""
+"""Integrity checks for the schedule, the results feed and the published files."""
 from __future__ import annotations
 
 import json
 import re
 import sys
-import unicodedata
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-INDEX = Path("index.html")
-FEED = Path("live-results.json")
-SOURCE_NAME_OVERRIDES = {"L.Wen": "Lihao Wen"}
-ROUND_SLOT_OVERRIDES = {"Connor": "William O'Connor", "Wen": "Lihao Wen"}
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+SCHEDULE = SITE / "data" / "schedule.json"
+RESULTS = SITE / "data" / "results.json"
+SIZES = {1: 64, 2: 32, 3: 16, 4: 8, 5: 4, 6: 2, 7: 1}
+BEST_OF = {1: 5, 2: 5, 3: 7, 4: 7, 5: 9, 6: 11, 7: 13}
 
 
 def fail(message: str) -> None:
@@ -21,239 +22,138 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 
-def fold(value: str) -> str:
-    value = unicodedata.normalize("NFKD", str(value or ""))
-    value = "".join(ch for ch in value if not unicodedata.combining(ch))
-    return re.sub(r"[^a-z0-9]", "", value.lower())
+def start(match: dict) -> datetime:
+    try:
+        return datetime.strptime(f"{match['date']} {match['time']}", "%Y-%m-%d %H:%M")
+    except (KeyError, ValueError):
+        fail(f"Invalid date or time in {match.get('id')}.")
+        raise
 
 
-def pair_key(a: str, b: str) -> tuple[str, str]:
-    return tuple(sorted((fold(a), fold(b))))
+def check_schedule(schedule: dict) -> dict[tuple[int, int], dict]:
+    rounds = {r["round"]: r for r in schedule["rounds"]}
+    if {n: r["bestOf"] for n, r in rounds.items()} != BEST_OF:
+        fail("Round formats differ from the 2026/27 rules (Best of 5/5/7/7/9/11/13).")
+
+    matches = schedule["matches"]
+    ids = [m["id"] for m in matches]
+    if len(ids) != len(set(ids)):
+        fail("Match IDs are not unique.")
+    grid = {(m["round"], m["slot"]): m for m in matches}
+    if len(grid) != len(matches):
+        fail("Two matches share the same round and slot.")
+    for number, size in SIZES.items():
+        slots = sorted(slot for (r, slot) in grid if r == number)
+        if slots != list(range(size)):
+            fail(f"Round {number} must have slots 0 to {size - 1}.")
+
+    first = [grid[(1, slot)] for slot in range(64)]
+    players = [name for m in first for name in (m.get("a"), m.get("b"))]
+    if any(not isinstance(p, str) or not p.strip() for p in players):
+        fail("Every first-round match needs two player names.")
+    if len(set(players)) != 128:
+        duplicates = [name for name, count in Counter(players).items() if count > 1]
+        fail(f"Expected 128 different players, duplicates: {duplicates}")
+    if any("a" in m or "b" in m for m in matches if m["round"] > 1):
+        fail("Later rounds must not hard-code players; they come from the results feed.")
+
+    for (number, slot), match in grid.items():
+        if number == 1:
+            continue
+        for feeder_slot in (slot * 2, slot * 2 + 1):
+            feeder = grid[(number - 1, feeder_slot)]
+            if start(feeder) >= start(match):
+                fail(f"{match['id']} starts before its feeding match {feeder['id']} is played.")
+
+    unknown = sorted(set(schedule["defaultFavorites"]) - set(players))
+    if unknown:
+        fail(f"Default favorites missing from the schedule: {unknown}")
+    for match in matches:
+        note = match.get("note", "")
+        if "–" in note or "—" in note:
+            fail(f"{match['id']}: use commas or full stops instead of dashes in notes.")
+    return grid
 
 
-def parse_fixtures(source: str) -> list[dict[str, str]]:
-    match = re.search(r"const RAW=\`([\s\S]*?)\`;", source)
-    if not match:
-        fail("Could not find the fixture table in index.html.")
-    rows: list[dict[str, str]] = []
-    for line in match.group(1).strip().splitlines():
-        fields = line.split("|")
-        if len(fields) < 7:
-            fail(f"Malformed fixture row: {line}")
-        rows.append({
-            "id": fields[0],
-            "date": fields[1],
-            "time": fields[2],
-            "a": fields[3],
-            "b": fields[4],
-            "round": fields[5],
-            "extra": fields[6],
-        })
-    return rows
+def check_results(feed: dict, grid: dict[tuple[int, int], dict]) -> None:
+    if feed.get("status") != "ok" or not isinstance(feed.get("rounds"), list):
+        fail("results.json must have status 'ok' and a rounds list.")
+    for key in ("checkedAt", "updatedAt"):
+        try:
+            datetime.fromisoformat(str(feed.get(key)).replace("Z", "+00:00"))
+        except ValueError:
+            fail(f"results.json has an invalid {key}.")
+    rounds = feed["rounds"]
+    if [len(r) for r in rounds] != list(SIZES.values()):
+        fail(f"results.json must hold {list(SIZES.values())} matches per round.")
+
+    for index, matches in enumerate(rounds):
+        number = index + 1
+        wins = (BEST_OF[number] + 1) // 2
+        for slot, m in enumerate(matches):
+            where = f"round {number}, slot {slot}"
+            if number == 1:
+                expected = grid[(1, slot)]
+                if (m["a"], m["b"]) != (expected["a"], expected["b"]):
+                    fail(f"{where}: feed lists {m['a']} / {m['b']}, schedule has {expected['a']} / {expected['b']}.")
+            else:
+                for side, name in ((0, m["a"]), (1, m["b"])):
+                    feeder = rounds[index - 1][slot * 2 + side]
+                    if name is not None and name not in (feeder["a"], feeder["b"]):
+                        fail(f"{where}: {name} did not play the feeding match.")
+                    if feeder["status"] == "finished" and name not in (None, feeder["winner"]):
+                        fail(f"{where}: {name} advanced although {feeder['winner']} won.")
+            sa, sb = m["sa"], m["sb"]
+            if not all(isinstance(v, int) and 0 <= v <= wins for v in (sa, sb)) or (sa == wins and sb == wins):
+                fail(f"{where}: impossible score {sa}:{sb}.")
+            status = "finished" if max(sa, sb) == wins else "live" if sa or sb else "open"
+            if m["status"] != status:
+                fail(f"{where}: status {m['status']} does not fit {sa}:{sb}.")
+            winner = (m["a"] if sa > sb else m["b"]) if status == "finished" else None
+            if m["winner"] != winner:
+                fail(f"{where}: winner {m['winner']} does not fit {sa}:{sb}.")
 
 
-def resolve_source_player(alias: str, players: list[str]) -> str | None:
-    if alias in SOURCE_NAME_OVERRIDES:
-        return SOURCE_NAME_OVERRIDES[alias]
-    parts = [part for part in str(alias).split(".") if part]
-    if not parts:
-        return None
-    surname = fold(parts[-1])
-    first_prefix = fold(parts[0]) if len(parts) > 1 else ""
-    candidates = []
-    for full_name in players:
-        tokens = full_name.split()
-        if (
-            fold(tokens[-1]) == surname
-            and (not first_prefix or fold(tokens[0]).startswith(first_prefix))
-        ):
-            candidates.append(full_name)
-    return candidates[0] if len(candidates) == 1 else None
+def check_site() -> None:
+    manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
+    for key in ("name", "short_name", "start_url", "display", "icons"):
+        if not manifest.get(key):
+            fail(f"manifest.webmanifest lacks {key}.")
+    for icon in manifest["icons"]:
+        if not (SITE / icon["src"]).is_file():
+            fail(f"Manifest icon missing: {icon['src']}")
 
+    worker = (SITE / "sw.js").read_text(encoding="utf-8")
+    core = re.search(r"const CORE = \[([\s\S]*?)\];", worker)
+    if not core:
+        fail("sw.js has no CORE asset list.")
+    for path in re.findall(r'"\./([^"]*)"', core.group(1)):
+        if path and not (SITE / path).is_file():
+            fail(f"sw.js precaches a missing file: {path}")
+    if 'const BUILD = "dev";' not in worker:
+        fail("sw.js must keep the BUILD placeholder; the deploy workflow fills it in.")
 
-def resolve_round_slot(alias: str, players: list[str]) -> str | None:
-    alias = str(alias or "").strip()
-    if alias in ROUND_SLOT_OVERRIDES:
-        return ROUND_SLOT_OVERRIDES[alias]
-    target = fold(alias)
-    single_word = not re.search(r"\s", alias)
-    candidates = []
-    for full_name in players:
-        tokens = full_name.split()
-        if (
-            (fold(tokens[-1]) == target if single_word else fold(full_name).endswith(target))
-        ):
-            candidates.append(full_name)
-    if single_word and not candidates:
-        candidates = [
-            full_name for full_name in players
-            if fold(full_name.split()[0]).startswith(target)
-        ]
-    return candidates[0] if len(candidates) == 1 else None
+    html = (SITE / "index.html").read_text(encoding="utf-8")
+    ids = re.findall(r'\bid="([^"]+)"', html)
+    if len(ids) != len(set(ids)):
+        fail("index.html has duplicate element IDs.")
+    script = "".join(p.read_text(encoding="utf-8") for p in (SITE / "js").glob("*.js"))
+    missing = sorted(set(re.findall(r"\$\('#([A-Za-z][\w-]*)'\)", script)) - set(ids))
+    if missing:
+        fail(f"JavaScript refers to missing element IDs: {missing}")
+    for asset in re.findall(r'(?:href|src)="((?!https?:|#)[^"]+)"', html):
+        if not (SITE / asset).is_file():
+            fail(f"index.html links a missing file: {asset}")
 
 
 def main() -> None:
-    source = INDEX.read_text(encoding="utf-8")
-    rows = parse_fixtures(source)
-    if len({row["id"] for row in rows}) != len(rows):
-        fail("Fixture IDs are not unique.")
-
-    html_ids = re.findall(r'\bid="([^"]+)"', source)
-    if len(html_ids) != len(set(html_ids)):
-        fail("Duplicate HTML element IDs detected.")
-    referenced_ids = set(re.findall(r"""\$\(['"]#([A-Za-z][A-Za-z0-9_-]*)['"]\)""", source))
-    missing_ids = sorted(referenced_ids - set(html_ids))
-    if missing_ids:
-        fail(f"JavaScript refers to missing HTML element IDs: {missing_ids}")
-
-    if re.search(r"\${3,}\s*\(", source):
-        fail("Malformed multi-selector helper call detected.")
-    if re.search(r"(?<!\$)\$\([^();\n]{0,180}\)\.forEach", source):
-        fail("A single-element querySelector result is incorrectly used with .forEach().")
-    required_collection_handlers = (
-        "$$('[data-view]').forEach(b=>b.addEventListener",
-        "$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>{",
-    )
-    for required in required_collection_handlers:
-        if required not in source:
-            fail(f"Missing collection-based navigation or filter handler: {required}")
-    source_overrides = re.search(r"const SOURCE_NAME_OVERRIDES=\{([^}]*)\};", source)
-    if not source_overrides or not re.search(r"""['"]L\.Wen['"]\s*:\s*['"]Lihao Wen['"]""", source_overrides.group(1)):
-        fail("The live-results alias L.Wen must map to Lihao Wen in the app.")
-    slot_overrides = re.search(r"const ROUND_SLOT_NAME_OVERRIDES=\{([^}]*)\};", source)
-    if (
-        not slot_overrides
-        or not re.search(r"""['"]Connor['"]\s*:\s*["']William O'Connor["']""", slot_overrides.group(1))
-        or not re.search(r"""['"]Wen['"]\s*:\s*['"]Lihao Wen['"]""", slot_overrides.group(1))
-    ):
-        fail("The Connor/Wen bracket aliases must resolve to William O'Connor and Lihao Wen.")
-    if "if(ROUND_SLOT_NAME_OVERRIDES[cleaned])return ROUND_SLOT_NAME_OVERRIDES[cleaned];" not in source:
-        fail("The app does not apply its round-slot name overrides.")
-    first = [row for row in rows if row["round"] == "1"]
-    second = [row for row in rows if row["round"] == "2"]
-    if len(first) != 64 or len(second) != 32:
-        fail(f"Expected 64 first-round and 32 second-round fixtures; found {len(first)} and {len(second)}.")
-
-    # Player profiles must remain grounded in the official fixture/result data.
-    for required in (
-        'id="playerModal"', 'id="playerTitle"', 'id="playerStats"',
-        'id="playerMatches"', 'function playerMarkup(value)',
-        'function playerMatchesFor(name)', 'function playerMatchInfo(m,name)',
-        "button.dataset.player", "toggleProfileFavorite",
-        "darts-wm-published-app-version-v1",
-        "aria-pressed",
-        ".search:focus-visible,.filter:focus-visible",
-        "document.querySelector('.shell').inert=true",
-        "Fertige Spielergebnisse bleiben sichtbar",
-        "Live-Ergebnisse pausiert",
-        "Android:</strong>"
-    ):
-        if required not in source:
-            fail(f"Missing player-profile or status-refresh feature: {required}")
-    if '<button data-view="bracket" aria-pressed="false">Turnierverlauf</button>' not in source:
-        fail("The navigation must not label the current round overview as a full bracket.")
-
-    if "fetch('./app-version.json',{cache:'no-store'})" not in source:
-        fail("The app must poll a network-fresh app-version marker.")
-    if "window.__dartsVersionCheck=window.setInterval(checkPublishedVersion,2*60*1000)" not in source:
-        fail("The app version must be checked every two minutes.")
-    sw_source = Path("sw.js").read_text(encoding="utf-8")
-    if 'url.pathname.endsWith("/app-version.json")' not in sw_source:
-        fail("The service worker must fetch the app-version marker network-first.")
-    if 'headers.set("X-Darts-Data-Source", "network")' not in sw_source:
-        fail("Online result responses must be labelled as network data.")
-    if 'headers.set("X-Darts-Data-Source", "cache")' not in sw_source:
-        fail("Offline result responses must be labelled as cached data.")
-
-    # Keep the displayed set formats aligned with the official 2026/27 tournament rules.
-    required_formats = (
-        "BEST OF 5 SETS · 3 ZUM SIEG",
-        "Best of 5 Sets · 3 zum Sieg",
-        "Best of 7 Sets · 4 zum Sieg",
-        "Best of 9 Sets · 5 zum Sieg",
-        "Best of 11 Sets · 6 zum Sieg",
-        "Best of 13 Sets · 7 zum Sieg",
-    )
-    for label in required_formats:
-        if label not in source:
-            fail(f"Missing tournament format label: {label}")
-
-    occurrences = Counter(name for row in first for name in (row["a"], row["b"]))
-    players = sorted(occurrences)
-    if len(players) != 128 or any(count != 1 for count in occurrences.values()):
-        fail("The first-round fixtures must contain exactly 128 unique players, each appearing once.")
-
-    for row in rows:
-        try:
-            datetime.strptime(row["date"], "%Y-%m-%d")
-            datetime.strptime(row["time"], "%H:%M")
-        except ValueError:
-            fail(f"Invalid date or time in fixture {row['id']}.")
-
-    favorite_block = re.search(r"const DEFAULT_FAVORITES=\[([\s\S]*?)\];", source)
-    if not favorite_block:
-        fail("Could not find DEFAULT_FAVORITES.")
-    favorites = re.findall(r"'([^']+)'", favorite_block.group(1))
-    unknown_favorites = sorted(set(favorites) - set(players))
-    if unknown_favorites:
-        fail(f"Favorite names are absent from the schedule: {unknown_favorites}")
-
-    # Every second-round slot must resolve to one of the actual first-round pairings,
-    # and every first-round pairing must feed exactly one second-round slot.
-    bracket_pairs: list[tuple[str, str]] = []
-    for row in second:
-        for side in (row["a"], row["b"]):
-            aliases = [part.strip() for part in side.split("/")]
-            if len(aliases) != 2:
-                fail(f"Malformed second-round slot '{side}' in {row['id']}.")
-            resolved = [resolve_round_slot(alias, players) for alias in aliases]
-            if any(name is None for name in resolved):
-                fail(f"Unresolved second-round slot '{side}' in {row['id']}.")
-            bracket_pairs.append(pair_key(resolved[0], resolved[1]))  # type: ignore[arg-type]
-    expected_pairs = [pair_key(row["a"], row["b"]) for row in first]
-    if Counter(bracket_pairs) != Counter(expected_pairs):
-        fail("Second-round bracket slots do not map one-to-one to all 64 first-round fixtures.")
-
-    try:
-        feed = json.loads(FEED.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        fail(f"Could not read live-results.json: {exc}")
-    feed_rows = feed.get("matches")
-    if feed.get("status") != "ok" or not isinstance(feed_rows, list) or len(feed_rows) != 64:
-        fail("live-results.json must contain exactly 64 valid first-round results.")
-    if feed.get("checkedAt"):
-        try:
-            datetime.fromisoformat(str(feed["checkedAt"]).replace("Z", "+00:00"))
-        except ValueError:
-            fail("The Darts1 source-check timestamp in live-results.json is invalid.")
-
-    result_pairs: list[tuple[str, str]] = []
-    for row in feed_rows:
-        a = resolve_source_player(str(row.get("player1", "")), players)
-        b = resolve_source_player(str(row.get("player2", "")), players)
-        if not a or not b:
-            fail(f"Could not map result source players: {row.get('player1')} / {row.get('player2')}.")
-        result_pairs.append(pair_key(a, b))
-        score1, score2 = row.get("score1"), row.get("score2")
-        if (
-            not isinstance(score1, int) or not isinstance(score2, int)
-            or min(score1, score2) < 0 or max(score1, score2) > 3
-            or (score1 >= 3 and score2 >= 3)
-        ):
-            fail(f"Invalid Best-of-5 set score for {row.get('player1')} / {row.get('player2')}.")
-        expected_status = (
-            "finished" if max(score1, score2) >= 3
-            else "in_progress" if score1 > 0 or score2 > 0
-            else "not_started"
-        )
-        if row.get("status") != expected_status:
-            fail(f"Inconsistent result status for {row.get('player1')} / {row.get('player2')}.")
-
-    if Counter(result_pairs) != Counter(expected_pairs):
-        fail("The live results do not map one-to-one to the 64 scheduled first-round fixtures.")
-
-    print("Integrity OK: 64 first-round fixtures, 128 unique players, 32 second-round matches, "
-          "all bracket slots mapped, and all 64 live results matched exactly.")
+    schedule = json.loads(SCHEDULE.read_text(encoding="utf-8"))
+    grid = check_schedule(schedule)
+    feed = json.loads(RESULTS.read_text(encoding="utf-8"))
+    check_results(feed, grid)
+    check_site()
+    finished = sum(m["status"] == "finished" for r in feed["rounds"] for m in r)
+    print(f"Integrity OK: 127 matches in 7 rounds, 128 players, feed consistent ({finished} finished), site files present.")
 
 
 if __name__ == "__main__":

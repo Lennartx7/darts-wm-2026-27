@@ -3,3 +3,4 @@ package-lock.json
 playwright-report/
 test-results/
 impeccable-findings.json
+__pycache__/
