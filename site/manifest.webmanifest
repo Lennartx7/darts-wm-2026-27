@@ -1,25 +1,16 @@
 {
-  "name": "Darts WM 2026/27 – Dein Spielplan",
-  "short_name": "Darts WM",
-  "description": "Dein persönlicher Spielplan zur PDC Darts-WM 2026/27.",
+  "name": "Darts-WM 2026/27",
+  "short_name": "Darts-WM",
+  "description": "Spielplan, Ergebnisse und Turnierbaum der PDC Darts-WM 2026/27 mit deinen Lieblingsspielern.",
+  "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0b100d",
-  "theme_color": "#101611",
+  "background_color": "#f2f4f1",
+  "theme_color": "#f2f4f1",
   "icons": [
-    {
-      "src": "icons/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }

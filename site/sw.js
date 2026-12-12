@@ -15,6 +15,7 @@ const CORE = [
   "./fonts/barlow-condensed-700.woff2",
   "./icons/icon.svg",
   "./icons/apple-touch-icon.png",
+  "./icons/icon-512.png",
   "./manifest.webmanifest",
 ];
 

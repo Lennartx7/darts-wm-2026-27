@@ -48,6 +48,7 @@ function esc(value) {
 
 const dayName = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
 const shortDay = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'Europe/Berlin' });
+const numericDay = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Berlin' });
 const longDate = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
 const clock = date => date.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
 
@@ -97,14 +98,14 @@ function sideMarkup(match, side) {
   const showSets = match.status !== 'open';
   let state = '';
   if (match.status === 'finished') state = match.winner === name ? ' is-winner' : ' is-loser';
-  const label = name ? playerButton(name) : `<span class="side-open">${esc(sideLabel(match, side))}</span>`;
+  const label = name
+    ? `${playerButton(name)}${state === ' is-winner' ? '<span class="vh">, Sieger</span>' : ''}`
+    : `<span class="side-open">${esc(sideLabel(match, side))}</span>`;
   return `<div class="side${state}"><span class="side-name">${label}</span>${showSets ? `<span class="side-sets"><span class="vh">${sets} ${sets === 1 ? 'Satz' : 'Sätze'}</span><span aria-hidden="true">${sets}</span></span>` : '<span class="side-sets is-empty"></span>'}</div>`;
 }
 
 function statusBadge(match) {
   if (match.status === 'live') return '<span class="badge badge-live">Live</span>';
-  if (match.status === 'finished') return '<span class="badge badge-done">Beendet</span>';
-  if (!isConfirmed(match) && match.round > 1) return '<span class="badge badge-open">Gegner offen</span>';
   return '';
 }
 
@@ -116,7 +117,7 @@ function matchRow(match, { context = 'round' } = {}) {
   const classes = ['match', `is-${match.status}`];
   if (relevance) classes.push(`fav-${relevance}`);
   if (match.highlight) classes.push('is-highlight');
-  const sub = context === 'date' ? shortDay(match.date) : context === 'round' ? match.roundName : '';
+  const sub = context === 'date' ? numericDay(match.date) : context === 'round' ? match.roundName : '';
   const note = match.highlight && match.note ? `<p class="match-note"><span class="note-tag">Highlight</span> ${esc(match.note)}</p>` : '';
   const possible = relevance === 'possible' ? '<p class="match-hint">Ein Favorit kann hier noch hinkommen.</p>' : '';
   return `<article class="${classes.join(' ')}" data-id="${esc(match.id)}">
@@ -191,8 +192,8 @@ function renderToday(now = new Date()) {
     ? `<section class="spotlight" aria-labelledby="spotlight-title">
         <h3 id="spotlight-title">Dein nächstes Spiel</h3>
         <p class="spotlight-when">${esc(relativeStart(next, now))}</p>
-        ${matchRow(next, { context: 'date' })}
-        ${upcoming.length > 1 ? `<ul class="spotlight-more" aria-label="Danach">${upcoming.slice(1).map(m => `<li><time datetime="${esc(`${m.date}T${m.time}+01:00`)}">${esc(`${shortDay(m.date)} ${m.time}`)}</time><span>${esc(sideLabel(m, 0))} gegen ${esc(sideLabel(m, 1))}</span></li>`).join('')}</ul>` : ''}
+        ${matchRow(next, { context: berlinDay(next.start) === berlinDay(now) ? 'round' : 'date' })}
+        ${upcoming.length > 1 ? `<h4 class="spotlight-sub">Danach</h4><ul class="spotlight-more">${upcoming.slice(1).map(m => `<li><time datetime="${esc(`${m.date}T${m.time}+01:00`)}">${esc(`${shortDay(m.date)} ${m.time}`)}</time><span>${esc(sideLabel(m, 0))} gegen ${esc(sideLabel(m, 1))}</span></li>`).join('')}</ul>` : ''}
       </section>`
     : `<section class="spotlight is-empty"><h3>Dein nächstes Spiel</h3><p>${favorites.length ? 'Für deine Favoriten steht gerade kein Spiel an.' : 'Wähle unter „Meine“ deine Lieblingsspieler, dann siehst du hier ihr nächstes Spiel.'}</p></section>`;
 
@@ -255,6 +256,8 @@ function renderMine() {
   $('#favoriteChips').innerHTML = favorites.length
     ? [...favorites].sort((x, y) => x.localeCompare(y, 'de')).map(name => `<li><button type="button" class="chip" data-player="${esc(name)}">${esc(name)}</button></li>`).join('')
     : '<li class="chips-empty">Noch keine Favoriten. Wähle unten Spieler aus.</li>';
+  // Chips hidden while editing, so live saves never shift the buttons under the pointer.
+  $('#favoriteChips').hidden = ui.editor;
   const toggle = $('#editFavorites');
   toggle.setAttribute('aria-expanded', String(ui.editor));
   toggle.textContent = ui.editor ? 'Auswahl schließen' : 'Spieler auswählen';
@@ -347,9 +350,19 @@ function renderPlayer(name) {
   $('#playerPath').innerHTML = path.matches.map(m => pathEntry(m, name)).join('');
 }
 
+let returnFocus = null;
+
+// Lists re-render while the sheet is open, so the opener may be gone: fall back to the same player in the current view.
+function restoreFocus(name) {
+  const target = returnFocus?.isConnected ? returnFocus : $(`#view-${ui.view} [data-player="${CSS.escape(name)}"]`);
+  target?.focus();
+  returnFocus = null;
+}
+
 function openPlayer(name) {
   if (!tournament.players.includes(name)) return;
   const dialog = $('#player');
+  if (!dialog.open) returnFocus = document.activeElement;
   dialog.dataset.name = name;
   renderPlayer(name);
   if (!dialog.open) dialog.showModal();
@@ -485,10 +498,7 @@ function bindEvents() {
     const name = event.target.value;
     const next = event.target.checked ? [...new Set([...favorites, name])] : favorites.filter(n => n !== name);
     if (!saveFavorites(next)) event.target.checked = !event.target.checked;
-    $('#favoriteCount').textContent = `${favorites.length} Spieler ausgewählt`;
-  });
-  $('#favoriteEditor').addEventListener('focusout', event => {
-    if (!event.currentTarget.contains(event.relatedTarget)) renderMine();
+    $('#favoriteCount').textContent = favorites.length === 1 ? '1 Spieler ausgewählt' : `${favorites.length} Spieler ausgewählt`;
   });
   $('#resetFavorites').addEventListener('click', () => {
     const previous = [...favorites];
@@ -508,7 +518,11 @@ function bindEvents() {
     render();
     toast(wasFavorite ? `${name} ist kein Favorit mehr` : `${name} ist jetzt Favorit`);
   });
-  dialog.addEventListener('close', () => { delete dialog.dataset.name; });
+  dialog.addEventListener('close', () => {
+    const name = dialog.dataset.name;
+    delete dialog.dataset.name;
+    restoreFocus(name);
+  });
 
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
