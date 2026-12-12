@@ -10,7 +10,7 @@ const KEYS = {
 };
 const VIEWS = ['heute', 'spielplan', 'turnier', 'meine'];
 const RESULTS_INTERVAL = 2 * 60e3;
-// The refresh chain checks Darts1 every five minutes and rewrites the feed at least hourly.
+// The refresh chain checks Darts1 (Wikipedia as fallback) every five minutes and rewrites the feed at least hourly.
 const STALE_AFTER = 90 * 60e3;
 
 const store = {
@@ -284,13 +284,15 @@ function renderDataStatus() {
     ? `${berlinDay(checked) === berlinDay(new Date()) ? 'heute' : shortDay(berlinDay(checked))} um ${clock(checked)} Uhr`
     : null;
   const when = checkedText || 'zu unbekannter Zeit';
+  const wiki = /wikipedia\.org/.test(results?.source || '');
+  const source = wiki ? 'Wikipedia, da Darts1 gerade nicht lesbar ist,' : 'Darts1,';
   let text;
   if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
   else if (feedInfo.state === 'error' && !results) text = 'Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.';
-  else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von Darts1, geprüft ${when}.`;
-  else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand, zuletzt bei Darts1 geprüft ${when}.`;
-  else if (!checkedText || Date.now() - checked > STALE_AFTER) text = `Ergebnisse von Darts1, zuletzt geprüft ${when}. Der automatische Abruf hängt gerade, neue Ergebnisse können fehlen.`;
-  else text = `Ergebnisse von Darts1, zuletzt geprüft ${when}.`;
+  else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von ${source} geprüft ${when}.`;
+  else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand von ${source} zuletzt geprüft ${when}.`;
+  else if (!checkedText || Date.now() - checked > STALE_AFTER) text = `Ergebnisse von ${source} zuletzt geprüft ${when}. Der automatische Abruf hängt gerade, neue Ergebnisse können fehlen.`;
+  else text = `Ergebnisse von ${source} zuletzt geprüft ${when}.`;
   // Same text again would make some screen readers repeat the live region.
   if (el.textContent !== text) el.textContent = text;
 }

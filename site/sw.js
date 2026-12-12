@@ -13,9 +13,10 @@ const CORE = [
   "./data/results.json",
   "./fonts/barlow-condensed-600.woff2",
   "./fonts/barlow-condensed-700.woff2",
-  "./icons/icon.svg",
-  "./icons/apple-touch-icon.png",
-  "./icons/icon-512.png",
+  "./icons/board-2027.svg",
+  "./icons/board-2027-180.png",
+  "./icons/board-2027-192.png",
+  "./icons/board-2027-512.png",
   "./manifest.webmanifest",
 ];
 

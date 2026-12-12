@@ -122,6 +122,10 @@ def check_site() -> None:
     for icon in manifest["icons"]:
         if not (SITE / icon["src"]).is_file():
             fail(f"Manifest icon missing: {icon['src']}")
+    # Android needs 192 and 512 PNGs and a maskable icon, or it pads the icon onto a white disc.
+    pngs = {i["sizes"] for i in manifest["icons"] if i.get("type") == "image/png"}
+    if not {"192x192", "512x512"} <= pngs or not any("maskable" in i.get("purpose", "") for i in manifest["icons"]):
+        fail("manifest.webmanifest needs 192x192 and 512x512 PNG icons and a maskable icon.")
 
     worker = (SITE / "sw.js").read_text(encoding="utf-8")
     core = re.search(r"const CORE = \[([\s\S]*?)\];", worker)
@@ -142,7 +146,7 @@ def check_site() -> None:
     if missing:
         fail(f"JavaScript refers to missing element IDs: {missing}")
     for asset in re.findall(r'(?:href|src)="((?!https?:|#)[^"]+)"', html):
-        if not (SITE / asset).is_file():
+        if not (SITE / asset.split("#")[0]).is_file():
             fail(f"index.html links a missing file: {asset}")
 
 

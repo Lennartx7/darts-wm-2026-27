@@ -8,8 +8,8 @@
   <meta name="description" content="Spielplan, Ergebnisse und Turnierbaum der PDC Darts-WM 2026/27 mit deinen Lieblingsspielern.">
   <meta name="theme-color" content="#f2f4f1">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/board-2027.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/board-2027-180.png">
   <link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/app.css">
 </head>
@@ -18,7 +18,7 @@
 
   <header class="topbar">
     <h1 class="brand"><a class="wordmark" href="#heute">
-      <svg class="wordmark-board" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" class="ring-outer"/><circle cx="16" cy="16" r="10.5" class="ring-mid"/><circle cx="16" cy="16" r="5" class="ring-inner"/><circle cx="16" cy="16" r="2" class="bull"/></svg>
+      <svg class="wordmark-board" viewBox="44 44 424 424" aria-hidden="true"><use href="icons/board-2027.svg#board"/></svg>
       <span>Darts-WM <span class="wordmark-year">2026/27</span></span>
     </a></h1>
     <nav class="tabs" aria-label="Bereiche">
@@ -133,7 +133,7 @@
 
       <section class="panel" aria-labelledby="sourceTitle">
         <h3 id="sourceTitle">Woher die Daten kommen</h3>
-        <p>Spielplan und Anwurfzeiten stammen von <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" rel="noopener" target="_blank">Darts1</a>, zuletzt abgeglichen am <span id="scheduleChecked"></span>. Die Ergebnisse liest ein Skript in kurzen Abständen aus der <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" rel="noopener" target="_blank">Ergebnistabelle von Darts1</a>. Zwischenstände laufender Spiele erscheinen deshalb mit einigen Minuten Verzögerung.</p>
+        <p>Spielplan und Anwurfzeiten stammen von <a href="https://www.darts1.de/dart-wm/dart-wm-startzeiten.php" rel="noopener" target="_blank">Darts1</a>, zuletzt abgeglichen am <span id="scheduleChecked"></span>. Die Ergebnisse liest ein Skript in kurzen Abständen aus der <a href="https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php" rel="noopener" target="_blank">Ergebnistabelle von Darts1</a>. Zwischenstände laufender Spiele erscheinen deshalb mit einigen Minuten Verzögerung. Ist Darts1 nicht lesbar, übernimmt der Turnierbaum aus dem <a href="https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship" rel="noopener" target="_blank">englischen Wikipedia-Artikel</a>, und die Statuszeile sagt das.</p>
         <p>Offizielle Informationen gibt es bei der <a href="https://www.pdc.tv/" rel="noopener" target="_blank">PDC</a>.</p>
       </section>
     </section>

@@ -195,6 +195,13 @@ test("says when the results check is overdue", async ({ page }) => {
   await expect(page.locator("#dataStatus")).toHaveText("Ergebnisse von Darts1, zuletzt geprüft heute um 21:30 Uhr.");
 });
 
+test("names Wikipedia when the fallback source delivered the results", async ({ page }) => {
+  const wiki = JSON.stringify({ ...JSON.parse(FEED), source: "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship", checkedAt: "2026-12-12T20:30:00Z" });
+  await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: wiki }));
+  await page.goto("/#heute");
+  await expect(page.locator("#dataStatus")).toHaveText("Ergebnisse von Wikipedia, da Darts1 gerade nicht lesbar ist, zuletzt geprüft heute um 21:30 Uhr.");
+});
+
 test("a failed refresh keeps the last results and says so", async ({ page }) => {
   await page.goto("/#heute");
   await expect(page.locator("#dataStatus")).toContainText("zuletzt geprüft");

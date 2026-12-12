@@ -34,7 +34,7 @@ A fast, trustworthy, installable companion for the PDC World Darts Championship 
 - No backend, account system, paid API, or mandatory third-party runtime.
 - PWA / service worker with network-aware refresh and offline fallback.
 - Personal preferences stored locally in the browser.
-- Results are scraped from the full Darts1 bracket for all seven rounds and validated against the schedule tree before they are published. Players of later rounds are derived from results, never hardcoded.
+- Results are scraped from the full Darts1 bracket for all seven rounds and validated against the schedule tree before they are published. If Darts1 fails, the draw of the English Wikipedia article (MediaWiki API) is used with the same checks, and the feed and app name the source. Players of later rounds are derived from results, never hardcoded.
 - All displayed event times use Europe/Berlin local time.
 - External schedule and result sources can change; show source context and handle unavailable data without losing the last known-good state.
 
