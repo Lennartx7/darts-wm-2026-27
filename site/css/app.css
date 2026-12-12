@@ -302,6 +302,7 @@ main:focus { outline: none; }
 .panel .button { margin-top: 14px; }
 .note { color: var(--muted); font-size: .875rem; }
 .panel .note { margin-top: 10px; }
+.credit { margin-top: 40px; text-align: center; color: var(--muted); font-size: .75rem; }
 
 .format-table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
 .format-table th, .format-table td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; }
