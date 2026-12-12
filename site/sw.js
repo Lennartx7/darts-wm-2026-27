@@ -1,4 +1,4 @@
-// The deploy workflow replaces BUILD with the commit hash, so every release installs fresh files.
+// The deploy workflow replaces BUILD with a hash of the app files, so every code change installs fresh files.
 const BUILD = "dev";
 const PREFIX = "darts-wm-app-";
 const CACHE = PREFIX + BUILD;

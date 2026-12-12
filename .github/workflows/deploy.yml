@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+# Called by "Test and deploy" and "Refresh results". Always publishes the latest main.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check data and site integrity
+        run: python scripts/check_integrity.py
+      - name: Stamp service worker build
+        # Hash of all app files except the results feed: a results-only deploy keeps the cache,
+        # every code or schedule change installs fresh files.
+        run: |
+          BUILD=$(find site -type f ! -path site/data/results.json -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
+          sed -i "s/^const BUILD = \"dev\";/const BUILD = \"$BUILD\";/" site/sw.js
+          grep -q "const BUILD = \"$BUILD\";" site/sw.js
+          echo "Service worker build: $BUILD"
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,61 +1,71 @@
-name: Refresh Darts WM results
+name: Refresh results
 
+# GitHub's scheduler often skips or delays runs. For a reliable five-minute rhythm,
+# an external service calls workflow_dispatch (see README, "Ergebnisse automatisch holen").
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: darts-wm-results-refresh
+  group: refresh-results
   cancel-in-progress: false
 
 jobs:
-  refresh-and-publish:
+  refresh:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
-      id-token: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Fetch completed match results
+      - name: Stop after the tournament
+        id: window
         run: |
-          python scripts/refresh_results.py
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          data = json.loads(Path("live-results.json").read_text(encoding="utf-8"))
-          finished = [m for m in data["matches"] if m.get("status") == "finished"]
-          print(f"Source checked at: {data.get('checkedAt')}")
-          print(f"Completed first-round matches: {len(finished)} / {len(data['matches'])}")
-          PY
-      - name: Commit changed results
+          if [ "$(TZ=Europe/Berlin date +%F)" \> "2027-01-05" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Tournament over, nothing to fetch."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Fetch Darts1 results
+        if: ${{ steps.window.outputs.active == 'true' }}
+        # Exits with an error and leaves the feed untouched when the page cannot be read safely.
+        run: python scripts/refresh_results.py
+      - name: Check integrity
+        if: ${{ steps.window.outputs.active == 'true' }}
+        run: python scripts/check_integrity.py
+      - name: Commit feed
+        id: commit
         run: |
+          if git diff --quiet -- site/data/results.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live-results.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh completed Darts WM results"
-            git push
-          else
-            echo "No result changes to publish."
-          fi
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy updated results
-        id: deployment
-        uses: actions/deploy-pages@v4
+          git add site/data/results.json
+          git commit -m "Refresh Darts WM results"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh
+    if: ${{ needs.refresh.outputs.changed == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
