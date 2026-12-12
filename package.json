@@ -1,7 +1,7 @@
 {
   "name": "darts-wm-2026-27",
   "private": true,
-  "author": "Lennartx7",
+  "author": "Lennart (Lennartx7)",
   "license": "SEE LICENSE IN LICENSE",
   "description": "Development-only checks for the Darts WM PWA. The app itself has no dependencies.",
   "scripts": {

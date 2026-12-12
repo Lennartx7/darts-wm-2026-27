@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
+# Copyright (c) 2026 Lennart (Lennartx7). Alle Rechte vorbehalten. Siehe LICENSE.
 """Fetch the WM bracket from Darts1 and write site/data/results.json.
 
 If Darts1 cannot be read safely, the draw on the English Wikipedia article

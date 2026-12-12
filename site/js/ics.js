@@ -1,4 +1,4 @@
-// Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
+// Copyright (c) 2026 Lennart (Lennartx7). Alle Rechte vorbehalten. Siehe LICENSE.
 // iCalendar export (RFC 5545) with UTC times, so no VTIMEZONE block is needed.
 
 const MATCH_MINUTES = { 5: 75, 7: 100, 9: 120, 11: 150, 13: 180 };

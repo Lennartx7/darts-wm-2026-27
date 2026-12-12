@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
+# Copyright (c) 2026 Lennart (Lennartx7). Alle Rechte vorbehalten. Siehe LICENSE.
 """Integrity checks for the schedule, the results feed and the published files."""
 from __future__ import annotations
 
