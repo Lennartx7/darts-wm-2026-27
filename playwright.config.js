@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const isCI = Boolean(process.env.CI);
+// Optional local override for a preinstalled Chromium, e.g. PW_CHROMIUM=/opt/pw-browsers/chromium.
+const chromiumLaunch = process.env.PW_CHROMIUM ? { launchOptions: { executablePath: process.env.PW_CHROMIUM } } : {};
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -18,16 +20,18 @@ export default defineConfig({
     baseURL: "http://127.0.0.1:4173",
     serviceWorkers: "block",
     trace: "retain-on-failure",
+    timezoneId: "Europe/Berlin",
+    locale: "de-DE",
     screenshot: "only-on-failure"
   },
   projects: [
     {
       name: "desktop-chromium",
-      use: { ...devices["Desktop Chrome"] }
+      use: { ...devices["Desktop Chrome"], ...chromiumLaunch }
     },
     {
       name: "mobile-chromium",
-      use: { ...devices["Pixel 7"], browserName: "chromium" }
+      use: { ...devices["Pixel 7"], browserName: "chromium", ...chromiumLaunch }
     },
     {
       name: "mobile-webkit",
@@ -35,7 +39,7 @@ export default defineConfig({
     }
   ],
   webServer: {
-    command: "python3 -m http.server 4173 --bind 127.0.0.1",
+    command: "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !isCI,
     timeout: 30_000,

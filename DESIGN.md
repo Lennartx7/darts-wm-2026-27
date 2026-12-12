@@ -1,73 +1,52 @@
-# Design System — Darts WM 2026/27
+# Design System: Darts WM 2026/27
 
 ## Art direction
 
-A distinctive, premium-feeling darts broadcast companion: dark arena atmosphere, deep green surfaces, lime scoring accents, and restrained gold for special fixtures. It should feel focused, energetic, and legible—not like a generic SaaS dashboard or a dense spreadsheet.
+A light, modern darts companion. The palette comes from the board itself: paper white, board green, double-ring red and a sisal tone, with a dark scoreboard strip for set scores. It should read like a sports app on a phone, not like a SaaS dashboard or a spreadsheet.
 
-Keep the existing dark-green identity. Improve it through consistency, hierarchy, and interaction quality rather than gratuitous gradients, glass effects, animation, or nested cards.
+Light is the default and the only theme. A dark theme needs an explicit request from the product owner.
 
 ## Design tokens
 
-The current CSS custom properties are the source of truth. Preserve and gradually consolidate duplicate declarations rather than introducing competing palettes.
+`site/css/app.css` `:root` is the source of truth.
 
-| Token | Current value | Use |
+| Token | Value | Use |
 | --- | --- | --- |
-| `--bg` | `#0a100c` | Page background |
-| `--panel` | `#141e17` | Main panels |
-| `--panel2` | `#1d2b21` | Raised surfaces |
-| `--line` | `#304034` | Borders and separators |
-| `--txt` | `#f4f7f2` | Primary text |
-| `--muted` | `#adbaae` | Secondary text |
-| `--green` | `#c5f58b` | Primary accent, selection, key score |
-| `--gold` | `#ffd37e` | Highlights / special emphasis |
-| `--blue` | `#9bd0fa` | Provisional or informational states |
+| `--paper` | `#f2f4f1` | Page background |
+| `--surface` | `#ffffff` | Panels and match rows |
+| `--ink` | `#121614` | Primary text, primary buttons |
+| `--muted` | `#565f5a` | Secondary text (AA on paper and surface) |
+| `--line` | `#dce1dd` | Borders and separators |
+| `--green` / `--green-soft` | `#0b6e45` / `#e2f0e7` | Favorites, selection, winners |
+| `--red` / `--red-soft` | `#c3132b` / `#fbe8eb` | Live state only |
+| `--strip` / `--strip-dim` | `#171c1a` / `#8f9893` | Scoreboard set strip, spotlight panel |
+| `--sisal` | `#ede5cf` | Highlight fixtures |
 
-## Layout and hierarchy
+Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and scores via `--display`; the system font stack for body text via `--body`. Scores and times use tabular numerals.
 
-- Mobile-first, fluid layout; the main content should remain comfortable at 320–430 px.
-- Keep the page shell readable on desktop; current maximum width is approximately 1040 px.
-- Use one clear page-level hero, simple navigation, then match lists grouped by date.
-- A match card has a predictable reading order: date/time and state → players and score → set format → secondary actions/details.
-- Favorited and highlighted matches need a restrained visual distinction; do not rely on color alone.
-- Use space and typography to establish hierarchy. Avoid adding another container around every existing container.
-- Overlays and profile sheets should feel native on mobile and remain keyboard accessible on desktop.
+## Layout
 
-## Typography and data
-
-- Use the platform system font stack to preserve speed and offline behavior.
-- Keep player names and scores visually dominant within a match.
-- Use tabular numerals for scores, times, and numeric statistics where possible.
-- Use German wording, German date/time formatting, and concise, explicit labels.
-- Do not truncate player names in a way that makes opponents ambiguous.
+- Mobile first. Bottom bar navigation below 720 px, top tabs above. Content max width about 1040 px.
+- Four views with hash routing: `#heute`, `#spielplan`, `#turnier`, `#meine`.
+- A match row reads: time and round, players (favorites marked with a star), set strip. Open matches hide the strip.
+- Only "Live" gets a badge. Finished matches show the score and the winner in bold; no "Beendet" labels.
+- No side stripes, nested cards, gradients or glass effects. Space and type carry hierarchy.
 
 ## Interaction
 
-- Minimum mobile touch target: 44 × 44 CSS px where practical.
-- Mobile input text: at least 16 px to avoid iOS Safari auto-zoom.
-- Visible `:focus-visible` styles for keyboard users.
-- Every icon-only action must have an accessible name.
-- Use semantic buttons for actions and links for navigation.
-- Announce important asynchronous status messages with `aria-live="polite"`.
-- Dialogs must label themselves, support Escape, contain keyboard focus, and return focus when closed.
-- Honor `prefers-reduced-motion`; motion should explain an interaction, not decorate every surface.
-- Respect device safe areas and keep the bottom navigation clear of the home indicator.
+- Touch targets at least 44 x 44 px; inputs at least 16 px text.
+- Visible `:focus-visible` everywhere; every icon-only control has an accessible name.
+- The player profile is a native `<dialog>` with `showModal()`, Escape closes it and focus returns to the trigger.
+- Status messages use `aria-live="polite"`; the toast offers an undo where an action replaces data.
+- `prefers-reduced-motion` turns off transitions.
+- Safe-area insets keep the bottom bar clear of the home indicator.
 
 ## State language
 
-- Green: primary action, selected state, or confirmed positive state.
-- Gold: live / special / attention state.
-- Blue: provisional, unconfirmed, or informational state.
-- Text must always explain the state; color is supplementary.
-- Clearly distinguish confirmed results, manually entered local notes, and provisional future pairings.
+- Text always names the state; color only supports it.
+- Confirmed players and results come from the feed. Possible opponents read "X oder Y" or "Sieger vom <date>, <time> Uhr".
+- Times are scheduled start times in Europe/Berlin and may slip.
 
 ## Quality bar
 
-Before shipping a visual change, review:
-1. iPhone-sized viewport and touch interaction.
-2. Android Chrome viewport and install behavior.
-3. Desktop width and keyboard-only operation.
-4. Empty, loading, offline, and source-error states.
-5. Long player names, provisional pairings, and live/finished score states.
-6. Reduced-motion and visible focus behavior.
-
-Do not change the visual identity wholesale without a concrete usability reason and a before/after review.
+Before shipping a visual change, check 320, 390 and 1280 px widths, keyboard-only use, empty and offline states, long names, live and finished scores, reduced motion, and run the Impeccable detector on `site/index.html`, `site/css/app.css` and `site/js/app.js`.

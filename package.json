@@ -1,11 +1,13 @@
 {
-  "name": "darts-wm-2026-27-quality",
+  "name": "darts-wm-2026-27",
   "private": true,
-  "description": "Development-only browser and accessibility checks for the Darts WM PWA.",
+  "description": "Development-only checks for the Darts WM PWA. The app itself has no dependencies.",
   "scripts": {
-    "test:e2e": "playwright test",
-    "test:e2e:report": "playwright show-report",
-    "test:unit": "node --test tests/unit/*.test.cjs"
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory site",
+    "test": "npm run test:unit && npm run test:python && npm run test:e2e",
+    "test:unit": "node --test \"tests/unit/*.test.*\"",
+    "test:python": "python3 -m unittest discover -s tests/python && python3 scripts/check_integrity.py",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

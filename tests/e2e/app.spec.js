@@ -1,378 +1,216 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const pageErrors = new WeakMap();
+// Saturday evening of the second tournament day: Clemens (a default favorite) plays at 23:15.
+const NOW = new Date("2026-12-12T21:40:00+01:00");
+const errors = new WeakMap();
 
 test.beforeEach(async ({ page }) => {
-  const errors = [];
-  pageErrors.set(page, errors);
-  page.on("pageerror", error => errors.push(error.message));
-  await page.goto("/");
+  const list = [];
+  errors.set(page, list);
+  page.on("pageerror", error => list.push(error.message));
+  page.on("console", message => {
+    // A failed fetch is logged by the browser itself; the tests that provoke one check the UI instead.
+    if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) list.push(message.text());
+  });
+  await page.clock.setFixedTime(NOW);
 });
 
 test.afterEach(async ({ page }) => {
-  expect(pageErrors.get(page)).toEqual([]);
+  expect(errors.get(page)).toEqual([]);
 });
 
-test("keeps live polling paused while preserving completed match results", async ({ page }) => {
-  let liveFeedRequests = 0;
-  page.on("request", request => {
-    if (request.url().includes("live-results.json")) liveFeedRequests += 1;
-  });
-  await page.reload();
-  await page.locator(".tabs [data-view='live']").click();
+const match = (page, name) => page.locator("#planList .match").filter({ hasText: name });
 
-  await expect(page.locator("#view-live")).toBeVisible();
-  await expect(page.locator("#view-live")).toContainText("Live-Ergebnisse pausiert");
-  await expect(page.locator("#view-live")).toContainText("Wartungsmodus");
-  await expect(page.locator('#view-live a[href="https://dartcloudapp.de/spiele"]')).toHaveText("DartCloud Live-Ergebnisse öffnen ↗");
-  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".vs")).toHaveText("3 : 1");
-  await expect(page.locator("#matches .card").filter({ hasText: "Joe Cullen" }).locator(".tag.result")).toHaveText("BEENDET");
-  await expect(page.locator("#matches .card").filter({ hasText: "Tommy Morris" })).toContainText("Sieger: Joe Cullen");
-  await expect.poll(() => liveFeedRequests).toBe(1);
-  const refresh = page.getByRole("button", { name: "Fertige Ergebnisse aktualisieren" });
-  await expect(refresh).toBeVisible();
-  await refresh.click();
-  await expect.poll(() => liveFeedRequests).toBe(2);
-  await expect(page.locator("#updateStatus")).toContainText(/abgeschlossene Ergebnisse geladen/i);
+test("opens on today with the next favorite match and the results status", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Darts-WM 2026\/27/);
+  await expect(page.locator("#todayTitle")).toHaveText("Samstag, 12. Dezember");
+  await expect(page.locator("#todayLead")).toHaveText("Spieltag 2 von 20");
+  await expect(page.locator(".spotlight")).toContainText("Gabriel Clemens");
+  await expect(page.locator(".spotlight-when")).toHaveText("In 1 Std. 35 Min.");
+  await expect(page.locator("#todayList .match")).toHaveCount(8);
+  await expect(page.locator("#dataStatus")).toContainText("Ergebnisse von Darts1, zuletzt geprüft");
 });
 
-test("loads the full fixture list, app metadata and maintenance status", async ({ page }) => {
-  const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
-
-  await expect(page).toHaveTitle(/Darts WM 2026\/27/);
-  await expect(page.locator("#matches .card")).toHaveCount(64);
-
-  const manifestResponse = await page.request.get("/manifest.webmanifest");
-  expect(manifestResponse.ok()).toBeTruthy();
-  const manifest = await manifestResponse.json();
-  expect(manifest.display).toBe("standalone");
-  expect(manifest.name).toContain("Darts WM 2026/27");
-
-  await expect(page.locator("#updateStatus")).toContainText(
-    /abgeschlossene Ergebnisse geladen/i
-  );
-  expect(pageErrors).toEqual([]);
+test("shows all 127 matches with finished results", async ({ page }) => {
+  await page.goto("/#spielplan");
+  await expect(page.locator("#planList .match")).toHaveCount(127);
+  await expect(page.locator("#planCount")).toHaveText("127 Spiele");
+  const opener = match(page, "Joe Cullen").first();
+  await expect(opener.locator(".side-sets").first()).toContainText("3");
+  await expect(opener.locator(".side.is-winner")).toContainText("Joe Cullen");
+  await expect(opener.locator(".side.is-loser")).toContainText("Tommy Morris");
 });
 
-test("detects an app deployment after being opened offline", async ({ page }) => {
-  await page.evaluate(() =>
-    localStorage.setItem("darts-wm-published-app-version-v1", "previous-build")
-  );
-  let versionRequests = 0;
-  page.on("request", request => {
-    if (new URL(request.url()).pathname.endsWith("/app-version.json")) versionRequests += 1;
-  });
-  await page.route("**/app-version.json", route =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ version: "current-build" })
-    })
-  );
+test("searches, filters by round and resets an empty result", async ({ page }) => {
+  await page.goto("/#spielplan");
+  await page.getByLabel("Spieler suchen").fill("sedlacek");
+  await expect(page.locator("#planList .match")).toHaveCount(7); // first round plus every later round he can still reach
+  await page.locator("#roundFilter").selectOption("1");
+  await expect(page.locator("#planList .match")).toHaveCount(1);
+  await expect(page.locator("#planList")).toContainText("Karel Sedláček");
 
-  let pageLoads = 0;
-  page.on("load", () => { pageLoads += 1; });
-
-  await page.reload();
-  await expect.poll(() => versionRequests, { timeout: 10_000 }).toBeGreaterThanOrEqual(1);
-  // One reload is initiated by the test; the app performs a second reload after
-  // detecting the changed version. Wait for its load event before reading storage.
-  await expect.poll(() => pageLoads, { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
-  await expect(page.locator("#matches .card")).toHaveCount(64);
-  await expect.poll(async () => {
-    try {
-      return await page.evaluate(() =>
-        localStorage.getItem("darts-wm-published-app-version-v1")
-      );
-    } catch (error) {
-      // Navigation can briefly destroy an execution context; retry on the new page.
-      return null;
-    }
-  }, { timeout: 10_000 }).toBe("current-build");
+  await page.getByLabel("Spieler suchen").fill("niemand");
+  await expect(page.locator(".empty")).toContainText("Keine Spiele passen");
+  await page.getByRole("button", { name: "Filter zurücksetzen" }).click();
+  await expect(page.locator("#planList .match")).toHaveCount(127);
+  await expect(page.locator("#roundFilter")).toHaveValue("all");
 });
 
-test("searches players and filters the schedule by date", async ({ page }) => {
-  const search = page.locator("#search");
-  await search.fill("Luke Littler");
-  await expect(page.locator("#matches .card")).toHaveCount(1);
-  await expect(page.locator("#matches")).toContainText("Luke Littler");
-
-  await search.fill("");
-  await page.locator("#day").selectOption("2026-12-11");
-  await expect(page.locator("#matches .card")).toHaveCount(4);
+test("filter chips keep exactly one pressed state", async ({ page }) => {
+  await page.goto("/#spielplan");
+  for (const [name, count] of [["Highlights", 19], ["Noch offen", 123], ["Alle", 127]]) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator("#filters [aria-pressed='true']")).toHaveText(name);
+    await expect(page.locator("#planList .match")).toHaveCount(count);
+  }
+  await page.getByRole("button", { name: "Meine Spieler", exact: true }).click();
+  const favoriteRows = await page.locator("#planList .match").count();
+  expect(favoriteRows).toBeGreaterThan(18);
 });
 
-test("opens a player profile and saves a personal favorite", async ({ page }) => {
-  await page.locator('#matches [data-player="Joe Cullen"]').click();
+test("player sheet works with the keyboard and saves a favorite", async ({ page }) => {
+  await page.goto("/#spielplan");
+  const trigger = page.locator('#planList [data-player="Tommy Morris"]').first();
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const sheet = page.getByRole("dialog", { name: "Tommy Morris" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toContainText("Ausgeschieden in der 1. Runde");
+  await expect(sheet).toContainText("Verloren 1:3 gegen Joe Cullen");
+  await expect(page.locator("#playerClose")).toBeFocused();
 
-  const dialog = page.locator("#playerModal");
-  await expect(dialog).toBeVisible();
-  await expect(page.locator("#playerTitle")).toHaveText("Joe Cullen");
-  await expect(page.locator("#playerMatches .profile-match")).toHaveCount(2);
-  await expect(page.locator("#playerSummary")).toContainText(
-    "noch nicht als Favorit markiert"
-  );
-
-  const favoriteButton = page.locator("#toggleFavorite");
-  await expect(favoriteButton).toHaveText("Zu meinen Favoriten hinzufügen");
-  await favoriteButton.click();
-  await expect(favoriteButton).toHaveText("Aus meinen Favoriten entfernen");
-
-  const savedFavorites = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
-  );
-  expect(savedFavorites).toContain("Joe Cullen");
+  await sheet.getByRole("button", { name: "Als Favorit merken" }).click();
+  await expect(sheet.getByRole("button", { name: "Aus Favoriten entfernen" })).toHaveAttribute("aria-pressed", "true");
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1")));
+  expect(stored).toContain("Tommy Morris");
 
   await page.keyboard.press("Escape");
-  await expect(page.locator("#playerModal")).toBeHidden();
-  await expect(page.locator('#matches [data-player="Joe Cullen"]')).toBeFocused();
-});
-
-test("keeps the player profile keyboard accessible", async ({ page }) => {
-  const trigger = page.locator('#matches [data-player="Joe Cullen"]');
-  await trigger.click();
-
-  const dialog = page.locator("#playerModal");
-  const closeButton = page.locator("#closePlayerProfile");
-  const favoriteButton = page.locator("#toggleFavorite");
-
-  await expect(dialog).toBeVisible();
-  await expect(closeButton).toBeFocused();
-  await expect(page.locator(".shell")).toHaveJSProperty("inert", true);
-  await expect(page.locator(".bottom")).toHaveJSProperty("inert", true);
-
-  await page.keyboard.press("Tab");
-  await expect(favoriteButton).toBeFocused();
-
-  await page.keyboard.press("Tab");
-  await expect(closeButton).toBeFocused();
-
-  await page.keyboard.press("Shift+Tab");
-  await expect(favoriteButton).toBeFocused();
-
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-  await expect(page.locator(".shell")).toHaveJSProperty("inert", false);
-  await expect(page.locator(".bottom")).toHaveJSProperty("inert", false);
+  await expect(sheet).toBeHidden();
   await expect(trigger).toBeFocused();
 });
 
-
-
-
-test("switches between schedule, tournament overview and highlights", async ({ page }) => {
-  await page.locator(".tabs [data-view='bracket']").click();
-  await expect(page.locator("#view-bracket")).toBeVisible();
-  await expect(page.locator("#view-bracket")).toContainText("Runde 2");
-
-  await page.locator(".tabs [data-view='highlights']").click();
-  await expect(page.locator("#view-highlights")).toBeVisible();
-  await expect(page.locator("#view-highlights .card").first()).toBeVisible();
-
-  await page.locator(".tabs [data-view='plan']").click();
-  await expect(page.locator("#view-plan")).toBeVisible();
-  await expect(page.locator("#matches .card")).toHaveCount(64);
+test("player sheet shows the way through the bracket", async ({ page }) => {
+  await page.goto("/#spielplan");
+  await page.locator('#planList [data-player="Luke Littler"]').first().click();
+  const sheet = page.getByRole("dialog", { name: "Luke Littler" });
+  await expect(sheet).toContainText("Noch im Turnier");
+  await expect(sheet).toContainText("Gewonnen 3:0 gegen Christian Kist");
+  await expect(sheet).toContainText("Gegen Kuivenhoven oder Sevada");
 });
 
-
-test("switches every schedule filter and keeps the selected state in sync", async ({ page }) => {
-  const cards = page.locator("#matches .card");
-  const allCount = await cards.count();
-  expect(allCount).toBe(64);
-
-  const filters = [
-    ["important", "Wichtig für mich"],
-    ["favorites", "Meine Favoriten"],
-    ["highlights", "Highlights"],
-    ["open", "Noch offen"],
-    ["all", "Alle Spiele"]
-  ];
-
-  for (const [value, label] of filters) {
-    const button = page.locator(`#filters [data-filter="${value}"]`);
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(button).toHaveClass(/active/);
-    await expect(page.locator("#filters button[aria-pressed='true']")).toHaveCount(1);
-    if (["important", "favorites", "highlights"].includes(value)) {
-      await expect(cards).not.toHaveCount(allCount);
-    }
-    if (value === "all") {
-      await expect(cards).toHaveCount(allCount);
-    }
-  }
+test("bracket view shows advanced winners and open opponents", async ({ page }) => {
+  await page.goto("/#turnier");
+  await expect(page.locator("#roundSwitch [aria-pressed='true']")).toContainText("1. Runde");
+  await page.locator("#roundSwitch [data-round='2']").click();
+  await expect(page.locator("#bracketTitle")).toHaveText("2. Runde");
+  const first = page.locator("#bracketList .match").first();
+  await expect(first).toContainText("Luke Littler");
+  await expect(first).toContainText("Kuivenhoven oder Sevada");
+  await expect(page.locator("#bracketList .pair-next").first()).toContainText("in der 3. Runde");
+  await page.locator("#roundSwitch [data-round='7']").click();
+  await expect(page.locator("#bracketList .match")).toHaveCount(1);
 });
 
-test("opens and saves the personal favorite editor", async ({ page }) => {
-  await page.locator(".bottom [data-view='more']").click();
-  await expect(page.locator("#view-more")).toBeVisible();
+test("favorite editor saves at once and the reset can be undone", async ({ page }) => {
+  await page.goto("/#meine");
+  await expect(page.locator("#favoriteChips .chip")).toHaveCount(18);
+  await page.getByRole("button", { name: "Spieler auswählen" }).click();
+  await page.getByLabel("Spieler in der Liste suchen").fill("ashton");
+  await page.getByLabel("Lisa Ashton").check();
+  const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1")));
+  expect(await stored()).toContain("Lisa Ashton");
 
-  const edit = page.locator("#editFavorites");
-  await edit.click();
-  await expect(page.locator("#favoriteEditor")).toBeVisible();
-  await expect(edit).toHaveAttribute("aria-expanded", "true");
-
-  await page.locator("#favoriteSearch").fill("Luke Littler");
-  const luke = page.locator("#favoriteOptions label").filter({ hasText: "Luke Littler" });
-  await expect(luke).toHaveCount(1);
-  await luke.locator("input").uncheck();
-
-  await page.locator("#favoriteSearch").fill("Joe Cullen");
-  const joe = page.locator("#favoriteOptions label").filter({ hasText: "Joe Cullen" });
-  await expect(joe).toHaveCount(1);
-  await joe.locator("input").check();
-
-  // Searching must not discard unsaved changes to players outside the current result set.
-  await page.locator("#favoriteSearch").fill("Luke Littler");
-  await expect(page.locator("#favoriteOptions input[value='Luke Littler']")).not.toBeChecked();
-
-  await page.locator("#favoriteSearch").fill("Joe Cullen");
-  await page.locator("#saveFavorites").click();
-
-  await expect(page.locator("#favoriteEditor")).toBeHidden();
-  await expect(page.locator("#favlist")).toContainText("Joe Cullen");
-  const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
-  );
-  expect(saved).toContain("Joe Cullen");
-  expect(saved).not.toContain("Luke Littler");
+  await page.getByRole("button", { name: "Startauswahl laden" }).click();
+  expect(await stored()).not.toContain("Lisa Ashton");
+  await page.getByRole("button", { name: "Rückgängig" }).click();
+  expect(await stored()).toContain("Lisa Ashton");
+  await page.getByRole("button", { name: "Auswahl schließen" }).click();
+  await expect(page.locator("#favoriteChips .chip:visible")).toHaveCount(19);
 });
 
-
-
-
-
-test("keeps match scores on one horizontal line on narrow screens", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  const score = await page.evaluate(() => {
-    const row = document.createElement("div");
-    row.className = "versus";
-    row.style.width = "100%";
-    row.innerHTML = '<div class="player">Player A</div><div class="vs live-score">3:1</div><div class="player right">Player B</div>';
-    document.querySelector("#matches").prepend(row);
-    const middle = row.querySelector(".live-score");
-    const style = getComputedStyle(middle);
-    return {
-      text: middle.textContent,
-      whiteSpace: style.whiteSpace,
-      wrap: style.flexWrap,
-      width: middle.getBoundingClientRect().width,
-      height: middle.getBoundingClientRect().height,
-      lineHeight: Number.parseFloat(style.lineHeight) || 0,
-      scrollWidth: middle.scrollWidth,
-      clientWidth: middle.clientWidth
-    };
-  });
-  expect(score.text).toBe("3:1");
-  expect(score.whiteSpace).toBe("nowrap");
-  expect(score.wrap).toBe("nowrap");
-  expect(score.width).toBeGreaterThanOrEqual(50);
-  expect(score.height).toBeLessThan(42);
-  expect(score.scrollWidth).toBeLessThanOrEqual(score.clientWidth);
-});
-
-test("has no horizontal overflow on a narrow phone viewport", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    content: document.documentElement.scrollWidth
-  }));
-  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
-
-  const searchFontSize = await page.locator("#search").evaluate(element =>
-    Number.parseFloat(getComputedStyle(element).fontSize)
-  );
-  expect(searchFontSize).toBeGreaterThanOrEqual(16);
-});
-
-test("passes automated accessibility checks on the schedule and player profile", async ({ page }) => {
-  const homeAudit = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(homeAudit.violations).toEqual([]);
-
-  await page.locator('#matches [data-player="Joe Cullen"]').click();
-  const profileAudit = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(profileAudit.violations).toEqual([]);
-});
-
-
-test("keeps top and bottom navigation states synchronized on every view", async ({ page }) => {
-  for (const view of ["live", "bracket", "highlights", "more", "plan"]) {
-    await page.locator(`.tabs [data-view="${view}"]`).click();
+test("navigation follows the address and marks the current view", async ({ page }) => {
+  await page.goto("/");
+  for (const view of ["spielplan", "turnier", "meine", "heute"]) {
+    await page.locator(`.bottombar [data-nav='${view}'], .tabs [data-nav='${view}']`).locator("visible=true").click();
+    await expect(page).toHaveURL(new RegExp(`#${view}$`));
     await expect(page.locator(`#view-${view}`)).toBeVisible();
-    await expect(page.locator(`[data-view="${view}"]`)).toHaveCount(2);
-    await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
-    await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
+    await expect(page.locator(`[data-nav='${view}'][aria-current='page']`)).toHaveCount(2);
   }
+  await page.goBack();
+  await expect(page.locator("#view-meine")).toBeVisible();
+});
 
-  for (const view of ["highlights", "live", "more", "bracket", "plan"]) {
-    await page.locator(`.bottom [data-view="${view}"]`).click();
+test("marks a played match as seen and keeps it after reload", async ({ page }) => {
+  await page.goto("/#spielplan");
+  const toggle = match(page, "Joe Cullen").first().locator("[data-seen]");
+  await toggle.click();
+  await expect(match(page, "Joe Cullen").first().locator("[data-seen]")).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(match(page, "Joe Cullen").first().locator("[data-seen]")).toHaveAttribute("aria-pressed", "true");
+  await expect(match(page, "Luke Woodhouse").first().locator("[data-seen]")).toHaveCount(0);
+});
+
+test("calendar export creates an iCalendar file", async ({ page }) => {
+  await page.goto("/#meine");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Kalenderdatei laden" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("darts-wm-2026-27.ics");
+  const text = await (await file.createReadStream()).toArray().then(chunks => Buffer.concat(chunks).toString("utf8"));
+  expect(text).toContain("BEGIN:VCALENDAR");
+  expect(text).toContain("SUMMARY:Darts-WM: Gabriel Clemens gegen Mal Cuming");
+  expect(text).toContain("DTSTART:20261212T221500Z");
+});
+
+test("keeps working when the results feed fails", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill({ status: 500, body: "kaputt" }));
+  await page.goto("/#spielplan");
+  await expect(page.locator("#planList .match")).toHaveCount(127);
+  await page.goto("/#heute");
+  await expect(page.locator("#dataStatus")).toHaveText("Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.");
+});
+
+test("ignores malformed local data", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("darts-wm-2027-state-v2", "[kaputt");
+    localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Unbekannt", 42, "Luke Littler"]));
+  });
+  await page.goto("/#meine");
+  await expect(page.locator("#favoriteChips .chip")).toHaveText(["Luke Littler"]);
+});
+
+test("reports a failed favorite save honestly", async ({ page }) => {
+  await page.goto("/#meine");
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error("voll"); }; });
+  await page.getByRole("button", { name: "Spieler auswählen" }).click();
+  await page.getByLabel("Spieler in der Liste suchen").fill("ashton");
+  await page.getByLabel("Lisa Ashton").click();
+  await expect(page.locator("#toast")).toContainText("nicht gespeichert");
+  await expect(page.getByLabel("Lisa Ashton")).not.toBeChecked();
+});
+
+test("has no horizontal overflow at 320 px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const view of ["heute", "spielplan", "turnier", "meine"]) {
+    await page.goto(`/#${view}`);
     await expect(page.locator(`#view-${view}`)).toBeVisible();
-    await expect(page.locator(`[data-view="${view}"][aria-pressed="true"]`)).toHaveCount(2);
-    await expect(page.locator('[data-view][aria-pressed="true"]')).toHaveCount(2);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, view).toBeLessThanOrEqual(0);
   }
-
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await page.locator(".bottom [data-view='bracket']").click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
-
-
-test("keeps the favorite editor open and reports a storage failure honestly", async ({ page }) => {
-  await page.addInitScript(() => {
-    const originalSetItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = function(key, value) {
-      if (key === "darts-wm-2027-favorites-v1") {
-        throw new DOMException("Storage blocked", "QuotaExceededError");
-      }
-      return originalSetItem.call(this, key, value);
-    };
-  });
-  await page.reload();
-
-  await page.locator(".bottom [data-view='more']").click();
-  await page.locator("#editFavorites").click();
-  await page.locator("#favoriteSearch").fill("Joe Cullen");
-  await page.locator("#favoriteOptions input[value='Joe Cullen']").check();
-  await page.locator("#saveFavorites").click();
-
-  await expect(page.locator("#favoriteEditor")).toBeVisible();
-  await expect(page.locator("#toast")).toContainText("Favoriten konnten nicht gespeichert werden");
-  const stored = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("darts-wm-2027-favorites-v1") || "[]")
-  );
-  expect(stored).not.toContain("Joe Cullen");
-});
-
-test("passes accessibility checks in every navigation view and the favorite editor", async ({ page }) => {
-  const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
-  for (const view of ["bracket", "highlights", "more"]) {
-    await page.locator(`.tabs [data-view="${view}"]`).click();
-    const audit = await new AxeBuilder({ page }).withTags(tags).analyze();
-    expect(audit.violations).toEqual([]);
+test("passes axe checks in every view and in the player sheet", async ({ page }) => {
+  for (const view of ["heute", "spielplan", "turnier", "meine"]) {
+    await page.goto(`/#${view}`);
+    await expect(page.locator(`#view-${view}`)).toBeVisible();
+    if (view === "meine") await page.getByRole("button", { name: "Spieler auswählen" }).click();
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map(v => `${view}: ${v.id}`)).toEqual([]);
   }
-
-  await page.locator("#editFavorites").click();
-  const editorAudit = await new AxeBuilder({ page }).withTags(tags).analyze();
-  expect(editorAudit.violations).toEqual([]);
-});
-
-
-test("recovers safely when locally stored match state is malformed", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem("darts-wm-2027-state-v2", "null");
-  });
-  const errors = [];
-  page.on("pageerror", error => errors.push(error.message));
-  await page.reload();
-  await expect(page.locator("#matches .card")).toHaveCount(64);
-  expect(errors).toEqual([]);
+  await page.goto("/#spielplan");
+  await page.locator('#planList [data-player="Luke Littler"]').first().click();
+  const result = await new AxeBuilder({ page }).include("#player").analyze();
+  expect(result.violations.map(v => v.id)).toEqual([]);
 });

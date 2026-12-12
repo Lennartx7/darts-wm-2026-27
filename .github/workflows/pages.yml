@@ -1,4 +1,4 @@
-name: Deploy Darts WM app to GitHub Pages
+name: Test and deploy
 
 on:
   push:
@@ -6,23 +6,17 @@ on:
   pull_request:
     branches: ["main"]
   workflow_dispatch:
-  schedule:
-    # Poll the published results table every five minutes.
-    - cron: "*/5 * * * *"
 
 permissions:
   contents: read
 
 concurrency:
-  group: "${{ github.workflow }}-${{ github.ref }}"
+  group: test-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  quality:
-    if: ${{ github.event_name != 'schedule' }}
+  test:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -30,115 +24,40 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: "22"
+          cache: npm
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Install development-only test tools
-        run: npm install --no-audit --no-fund --no-package-lock
-      - name: Run service worker unit tests
+      - name: Install test tools
+        run: npm ci --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: for f in site/js/*.js site/sw.js; do node --check "$f"; done
+      - name: Unit tests
         run: npm run test:unit
-      - name: Run result scraper unit tests
-        run: python -m unittest discover -s tests/python -v
-      - name: Install Chromium for Playwright
+      - name: Scraper tests and integrity check
+        run: npm run test:python
+      - name: Install browsers
         run: npx playwright install --with-deps chromium webkit
-      - name: Run browser and accessibility tests
-        run: npm run test:e2e
-      - name: Run Impeccable source design scan
-        id: impeccable
-        shell: bash
-        run: |
-          set +e
-          npx --yes impeccable@4.13.6 detect --json index.html > impeccable-findings.json
-          status=$?
-          set -e
-          echo "Impeccable detector exit code: $status"
-          cat impeccable-findings.json
-          if [ "$status" -eq 1 ]; then
-            echo "::error::Impeccable could not scan index.html."
-            exit 1
-          elif [ "$status" -eq 2 ]; then
-            echo "::error::Impeccable found design issues. See the attached report and fix all findings before deployment."
-            exit 2
-          elif [ "$status" -ne 0 ]; then
-            echo "::error::Unexpected Impeccable detector exit code: $status"
-            exit "$status"
-          fi
-      - name: Upload browser and design audit reports
-        if: ${{ always() }}
+      - name: Browser and accessibility tests
+        run: npx playwright test --trace retain-on-failure
+      - name: Impeccable design scan
+        run: npx --yes impeccable@4.13.6 detect --json site/index.html site/css/app.css site/js/app.js
+      - name: Upload test reports
+        if: ${{ failure() }}
         uses: actions/upload-artifact@v5
         with:
-          name: darts-wm-quality-reports
+          name: test-reports
           path: |
             playwright-report/
             test-results/
-            impeccable-findings.json
-          if-no-files-found: warn
-          retention-days: 30
+          retention-days: 14
 
   deploy:
-    needs: quality
-    if: ${{ always() && github.event_name != 'pull_request' && (needs.quality.result == 'success' || needs.quality.result == 'skipped') }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     permissions:
-      contents: write
+      contents: read
       pages: write
       id-token: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Refresh completed match results
-        run: |
-          python scripts/refresh_results.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live-results.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh completed Darts WM results"
-            git push
-          else
-            echo "No result changes to publish."
-          fi
-      - name: Validate app JavaScript
-        run: |
-          python - <<'PY'
-          import re
-          from pathlib import Path
-          source = Path("index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", source, flags=re.IGNORECASE)
-          if not scripts:
-              raise SystemExit("No inline application script found.")
-          Path("/tmp/darts-wm-app.js").write_text("\n".join(scripts), encoding="utf-8")
-          PY
-          node --check /tmp/darts-wm-app.js
-          node --check sw.js
-          python - <<'PY'
-          from pathlib import Path
-          for filename in ("scripts/check_integrity.py", "scripts/refresh_results.py"):
-              compile(Path(filename).read_text(encoding="utf-8"), filename, "exec")
-              print(f"Syntax OK: {filename}")
-          PY
-      - name: Validate fixture and result integrity
-        run: python scripts/check_integrity.py
-      - name: Generate app version marker
-        run: |
-          VERSION=$(cat index.html sw.js | sha256sum | cut -d' ' -f1)
-          printf '{"version":"%s"}\n' "$VERSION" > app-version.json
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    uses: ./.github/workflows/deploy.yml

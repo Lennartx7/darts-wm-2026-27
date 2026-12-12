@@ -1,61 +1,67 @@
-name: Refresh Darts WM results
+name: Refresh results
 
+# GitHub's cron fires rarely in this repository, so one run polls Darts1 every five minutes
+# for almost six hours and then starts its own successor. The cron entry only restarts the
+# chain if it ever breaks. Public repository: Actions minutes are free.
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
+# One run polls, at most one waits. A waiting run starts when the current one ends.
 concurrency:
-  group: darts-wm-results-refresh
+  group: refresh-results
   cancel-in-progress: false
 
 jobs:
-  refresh-and-publish:
+  poll:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     permissions:
       contents: write
-      pages: write
-      id-token: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAST_DAY: "2027-01-05"
     steps:
-      - name: Checkout
+      - name: Checkout main
         uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Fetch completed match results
-        run: |
-          python scripts/refresh_results.py
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          data = json.loads(Path("live-results.json").read_text(encoding="utf-8"))
-          finished = [m for m in data["matches"] if m.get("status") == "finished"]
-          print(f"Source checked at: {data.get('checkedAt')}")
-          print(f"Completed first-round matches: {len(finished)} / {len(data['matches'])}")
-          PY
-      - name: Commit changed results
+      - name: Poll Darts1 every five minutes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live-results.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh completed Darts WM results"
-            git push
+          over() { [ "$(TZ=Europe/Berlin date +%F)" \> "$LAST_DAY" ]; }
+          end=$((SECONDS + 340 * 60))
+          while [ "$SECONDS" -lt "$end" ] && ! over; do
+            git pull -q --rebase origin main || git rebase --abort || true
+            # The scraper exits non-zero and leaves the feed untouched when Darts1 cannot be read safely.
+            if python scripts/refresh_results.py && python scripts/check_integrity.py; then
+              if ! git diff --quiet -- site/data/results.json; then
+                git add site/data/results.json
+                git commit -q -m "Refresh Darts WM results"
+                if git push -q origin HEAD:main; then
+                  gh workflow run deploy.yml --ref main
+                else
+                  git reset -q --hard origin/main
+                fi
+              fi
+            else
+              git checkout -- site/data/results.json
+            fi
+            sleep 300
+          done
+          if over; then
+            echo "Tournament over, chain stops."
           else
-            echo "No result changes to publish."
+            gh workflow run refresh-results.yml --ref main
+            echo "Next run started."
           fi
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload site artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-      - name: Deploy updated results
-        id: deployment
-        uses: actions/deploy-pages@v4
