@@ -1,26 +1,31 @@
 name: Refresh results
 
-# GitHub's scheduler often skips or delays runs. For a reliable five-minute rhythm,
-# an external service calls workflow_dispatch (see README, "Ergebnisse automatisch holen").
+# GitHub's cron fires rarely in this repository, so one run polls Darts1 every five minutes
+# for almost six hours and then starts its own successor. The cron entry only restarts the
+# chain if it ever breaks. Public repository: Actions minutes are free.
 on:
   schedule:
-    - cron: "2-59/5 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# One run polls, at most one waits. A waiting run starts when the current one ends.
 concurrency:
   group: refresh-results
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  poll:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     permissions:
       contents: write
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAST_DAY: "2027-01-05"
     steps:
       - name: Checkout main
         uses: actions/checkout@v6
@@ -30,42 +35,33 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Stop after the tournament
-        id: window
+      - name: Poll Darts1 every five minutes
         run: |
-          if [ "$(TZ=Europe/Berlin date +%F)" \> "2027-01-05" ] && [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "Tournament over, nothing to fetch."
-            echo "active=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "active=true" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Fetch Darts1 results
-        if: ${{ steps.window.outputs.active == 'true' }}
-        # Exits with an error and leaves the feed untouched when the page cannot be read safely.
-        run: python scripts/refresh_results.py
-      - name: Check integrity
-        if: ${{ steps.window.outputs.active == 'true' }}
-        run: python scripts/check_integrity.py
-      - name: Commit feed
-        id: commit
-        run: |
-          if git diff --quiet -- site/data/results.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/results.json
-          git commit -m "Refresh Darts WM results"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-  deploy:
-    needs: refresh
-    if: ${{ needs.refresh.outputs.changed == 'true' }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/deploy.yml
+          over() { [ "$(TZ=Europe/Berlin date +%F)" \> "$LAST_DAY" ]; }
+          end=$((SECONDS + 340 * 60))
+          while [ "$SECONDS" -lt "$end" ] && ! over; do
+            git pull -q --rebase origin main || git rebase --abort || true
+            # The scraper exits non-zero and leaves the feed untouched when Darts1 cannot be read safely.
+            if python scripts/refresh_results.py && python scripts/check_integrity.py; then
+              if ! git diff --quiet -- site/data/results.json; then
+                git add site/data/results.json
+                git commit -q -m "Refresh Darts WM results"
+                if git push -q origin HEAD:main; then
+                  gh workflow run deploy.yml --ref main
+                else
+                  git reset -q --hard origin/main
+                fi
+              fi
+            else
+              git checkout -- site/data/results.json
+            fi
+            sleep 300
+          done
+          if over; then
+            echo "Tournament over, chain stops."
+          else
+            gh workflow run refresh-results.yml --ref main
+            echo "Next run started."
+          fi

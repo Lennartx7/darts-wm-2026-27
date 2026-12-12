@@ -1,8 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Called by "Test and deploy" and "Refresh results". Always publishes the latest main.
+# Called by "Test and deploy" and started by "Refresh results". Always publishes the latest main.
 on:
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

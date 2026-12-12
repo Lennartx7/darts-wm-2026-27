@@ -32,18 +32,9 @@ Quellen: [Darts1 Startzeiten](https://www.darts1.de/dart-wm/dart-wm-startzeiten.
 
 ## Ergebnisse automatisch holen
 
-Der Workflow „Refresh results“ ruft Darts1 ab, committet einen geänderten Feed auf `main` und veröffentlicht die Seite neu. Er ist für alle fünf Minuten eingeplant und stoppt nach dem 5. Januar 2027 von selbst.
+Der Workflow „Refresh results“ ruft Darts1 alle fünf Minuten ab. Hat sich der Feed geändert, committet er ihn auf `main` und startet den Deploy. Da der Zeitplan von GitHub Actions in diesem Repository kaum anläuft (vom 11. bis 12. Dezember statt alle fünf Minuten nur ein einziges Mal), läuft ein einzelner Durchgang knapp sechs Stunden und startet danach selbst seinen Nachfolger. Der stündliche Zeitplan dient nur dazu, die Kette wieder aufzunehmen, falls sie einmal abreißt. Nach dem 5. Januar 2027 hört sie von selbst auf.
 
-Der Zeitplan von GitHub Actions ist allerdings unzuverlässig. In diesem Repository lief er vom 11. bis 12. Dezember statt alle fünf Minuten nur ein einziges Mal, was bei GitHub bekanntermaßen vorkommt. Damit die Ergebnisse trotzdem zuverlässig kommen, löst ein externer Dienst den Workflow alle fünf Minuten aus. Eingerichtet wird das einmalig so:
-
-1. Auf GitHub unter Settings, Developer settings, Fine-grained tokens einen Token anlegen. Er bekommt Zugriff nur auf dieses Repository, die Berechtigung „Actions: Read and write“ und ein Ablaufdatum nach dem Turnier.
-2. Bei [cron-job.org](https://cron-job.org) (kostenlos) einen Cronjob anlegen, der alle fünf Minuten diese Adresse aufruft:
-   `https://api.github.com/repos/Lennartx7/darts-wm-2026-27/actions/workflows/refresh-results.yml/dispatches`
-3. Unter „Erweitert“ die Methode POST wählen und als Body `{"ref":"main"}` eintragen.
-4. Als Header `Authorization: Bearer <Token>`, `Accept: application/vnd.github+json` und `X-GitHub-Api-Version: 2022-11-28` setzen.
-5. Den Job einmal testen. GitHub antwortet mit Status 204, und unter Actions erscheint ein Lauf von „Refresh results“.
-
-Der Token kann nur Workflows starten und keinen Code ändern. Läuft er ab oder wird er gelöscht, fällt die App auf den GitHub-Zeitplan zurück.
+Da das Repository öffentlich ist, kosten diese Läufe keine Actions-Minuten. Ein externer Dienst oder ein eigener Token ist nicht nötig. Von Hand neu starten lässt sich die Kette unter Actions, „Refresh results“, „Run workflow“.
 
 ## Aufbau
 

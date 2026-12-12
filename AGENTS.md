@@ -14,7 +14,7 @@ Read `PRODUCT.md` and `DESIGN.md` before making product or UI changes. This is a
 ## Layout
 
 - `site/` is the published app; `scripts/` holds the Darts1 scraper and the integrity check; `.github/workflows/` holds test, deploy and results refresh.
-- The results refresh is triggered externally via `workflow_dispatch` because GitHub's scheduler did not fire in this repository (see README).
+- The results refresh is a self-restarting chain of long-running runs (`refresh-results.yml`) because GitHub's scheduler barely fires in this repository (see README).
 
 ## Design workflow
 
