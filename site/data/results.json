@@ -1,12 +1,12 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-12T20:23:33Z",
- "updatedAt": "2026-12-12T16:21:48Z",
+ "checkedAt": "2026-12-12T20:28:37Z",
+ "updatedAt": "2026-12-12T20:28:37Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
-   {"a": "Maik Kuivenhoven", "b": "Adam Sevada", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Maik Kuivenhoven", "b": "Adam Sevada", "sa": 2, "sb": 3, "status": "finished", "winner": "Adam Sevada"},
    {"a": "Joe Cullen", "b": "Tommy Morris", "sa": 3, "sb": 1, "status": "finished", "winner": "Joe Cullen"},
    {"a": "Scott Williams", "b": "Jeffrey de Zwaan", "sa": 3, "sb": 0, "status": "finished", "winner": "Scott Williams"},
    {"a": "Chris Dobey", "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -71,7 +71,7 @@
    {"a": "Dave Chisnall", "b": "Lisa Ashton", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
-   {"a": "Luke Littler", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Littler", "b": "Adam Sevada", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Cullen", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
