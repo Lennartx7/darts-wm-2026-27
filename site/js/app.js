@@ -10,6 +10,8 @@ const KEYS = {
 };
 const VIEWS = ['heute', 'spielplan', 'turnier', 'meine'];
 const RESULTS_INTERVAL = 2 * 60e3;
+// The refresh chain checks Darts1 every five minutes and rewrites the feed at least hourly.
+const STALE_AFTER = 90 * 60e3;
 
 const store = {
   read(key, fallback) {
@@ -158,7 +160,7 @@ function relativeStart(match, now) {
   if (match.status === 'live') return 'Läuft gerade';
   if (minutes <= 0) return 'Sollte jetzt beginnen';
   if (minutes < 60) return `In ${minutes} Min.`;
-  if (berlinDay(match.start) === berlinDay(now)) return `In ${Math.floor(minutes / 60)} Std. ${minutes % 60} Min.`;
+  if (berlinDay(match.start) === berlinDay(now)) return `In ${Math.floor(minutes / 60)} Std.${minutes % 60 ? ` ${minutes % 60} Min.` : ''}`;
   const tomorrow = berlinDay(new Date(now.getTime() + 864e5));
   return match.date === tomorrow ? 'Morgen' : dayName(match.date);
 }
@@ -281,20 +283,39 @@ function renderDataStatus() {
   const checkedText = checked && !Number.isNaN(checked.getTime())
     ? `${berlinDay(checked) === berlinDay(new Date()) ? 'heute' : shortDay(berlinDay(checked))} um ${clock(checked)} Uhr`
     : null;
+  const when = checkedText || 'zu unbekannter Zeit';
   let text;
   if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
   else if (feedInfo.state === 'error' && !results) text = 'Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.';
-  else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand, zuletzt bei Darts1 geprüft ${checkedText || 'zu unbekannter Zeit'}.`;
-  else text = `Ergebnisse von Darts1, zuletzt geprüft ${checkedText || 'zu unbekannter Zeit'}.`;
-  el.textContent = text;
+  else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von Darts1, geprüft ${when}.`;
+  else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand, zuletzt bei Darts1 geprüft ${when}.`;
+  else if (!checked || Date.now() - checked > STALE_AFTER) text = `Ergebnisse von Darts1, zuletzt geprüft ${when}. Der automatische Abruf hängt gerade, neue Ergebnisse können fehlen.`;
+  else text = `Ergebnisse von Darts1, zuletzt geprüft ${when}.`;
+  // Same text again would make some screen readers repeat the live region.
+  if (el.textContent !== text) el.textContent = text;
+}
+
+const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-reset-filters]';
+
+// Lists are rebuilt with innerHTML; put keyboard focus back on the same control in the new markup.
+function keepFocus(update) {
+  const active = document.activeElement;
+  const scope = $(`#view-${ui.view}`);
+  const index = scope.contains(active) && active.matches(FOCUSABLE_IN_LIST) ? [...scope.querySelectorAll(FOCUSABLE_IN_LIST)].indexOf(active) : -1;
+  update();
+  if (index < 0 || active.isConnected) return;
+  const target = scope.querySelectorAll(FOCUSABLE_IN_LIST)[index];
+  if (target && target.dataset.seen === active.dataset.seen && target.dataset.player === active.dataset.player) target.focus({ preventScroll: true });
 }
 
 function render() {
   if (!tournament) return;
-  if (ui.view === 'heute') renderToday();
-  if (ui.view === 'spielplan') renderPlan();
-  if (ui.view === 'turnier') renderBracket();
-  if (ui.view === 'meine') renderMine();
+  keepFocus(() => {
+    if (ui.view === 'heute') renderToday();
+    if (ui.view === 'spielplan') renderPlan();
+    if (ui.view === 'turnier') renderBracket();
+    if (ui.view === 'meine') renderMine();
+  });
   renderDataStatus();
   const open = $('#player');
   if (open.open && open.dataset.name) renderPlayer(open.dataset.name);
@@ -386,7 +407,10 @@ function hideToast() {
 
 /* ---------- data ---------- */
 
+let resultsRequest = 0;
+
 async function loadResults({ manual = false } = {}) {
+  const request = ++resultsRequest;
   const button = $('#refreshResults');
   if (manual) {
     button.disabled = true;
@@ -397,10 +421,13 @@ async function loadResults({ manual = false } = {}) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (data?.status !== 'ok' || !Array.isArray(data.rounds)) throw new Error('Unerwartetes Format');
+    // An older request that answers late must not overwrite a newer feed.
+    if (request !== resultsRequest) return;
     results = data;
     feedInfo = { state: response.headers.get('X-Darts-Data-Source') === 'cache' ? 'cache' : 'network', fetchedAt: new Date() };
     tournament = createTournament(schedule, results);
   } catch {
+    if (request !== resultsRequest) return;
     feedInfo = { state: 'error', fetchedAt: feedInfo.fetchedAt };
   } finally {
     if (manual) {
@@ -419,8 +446,9 @@ async function loadSchedule() {
 }
 
 function exportCalendar() {
+  const now = new Date();
   const entries = tournament.matches
-    .filter(m => m.status === 'open' && (favoriteRelevance(m, favorites) || m.highlight))
+    .filter(m => m.status === 'open' && m.start > now && (favoriteRelevance(m, favorites) || m.highlight))
     .map(m => {
       const relevance = favoriteRelevance(m, favorites);
       const title = isConfirmed(m) ? `Darts-WM: ${m.a} gegen ${m.b}` : `Darts-WM ${m.roundName}: ${sideLabel(m, 0)} gegen ${sideLabel(m, 1)}`;
@@ -459,7 +487,6 @@ function bindEvents() {
     if (seen) {
       toggleSeen(seen.dataset.seen);
       render();
-      document.querySelector(`[data-seen="${CSS.escape(seen.dataset.seen)}"]`)?.focus();
       return;
     }
     if (event.target.closest('[data-reset-filters]')) {
@@ -542,7 +569,7 @@ function bindEvents() {
     if (!feedInfo.fetchedAt || Date.now() - feedInfo.fetchedAt > 60e3) loadResults();
   });
   setInterval(() => { if (document.visibilityState === 'visible') loadResults(); }, RESULTS_INTERVAL);
-  setInterval(() => { if (document.visibilityState === 'visible' && ui.view === 'heute') renderToday(); }, 60e3);
+  setInterval(() => { if (document.visibilityState === 'visible' && ui.view === 'heute') keepFocus(renderToday); }, 60e3);
 }
 
 function syncFilterChips() {
@@ -588,6 +615,7 @@ async function start() {
     schedule = await loadSchedule();
   } catch {
     $('#appError').hidden = false;
+    $('#appError button').addEventListener('click', () => location.reload());
     $('#view-heute').hidden = true;
     return;
   }

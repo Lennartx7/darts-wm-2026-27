@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Darts-WM 2026/27 · Spielplan und Ergebnisse</title>
   <meta name="description" content="Spielplan, Ergebnisse und Turnierbaum der PDC Darts-WM 2026/27 mit deinen Lieblingsspielern.">
   <meta name="theme-color" content="#f2f4f1">
@@ -32,7 +33,7 @@
     <section class="app-error" id="appError" hidden>
       <h2>Der Spielplan konnte nicht geladen werden</h2>
       <p>Prüfe die Internetverbindung und lade die Seite neu. Nach dem ersten erfolgreichen Laden funktioniert die App auch offline.</p>
-      <button type="button" class="button" onclick="location.reload()">Neu laden</button>
+      <button type="button" class="button">Neu laden</button>
     </section>
 
     <section class="view" id="view-heute" aria-labelledby="todayTitle">
