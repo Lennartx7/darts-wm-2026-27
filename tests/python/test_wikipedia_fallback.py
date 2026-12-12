@@ -44,6 +44,11 @@ class WikipediaParsingTests(unittest.TestCase):
         self.assertIn("Dawid Herberg", names)
         self.assertIn("Archie Self", names)
 
+    def test_cell_extras_do_not_leak_into_name_or_score(self):
+        self.assertEqual(refresh_results.wiki_name("{{PDCFlag|Luke Littler|avg=}}{{efn|note}}"), "Luke Littler")
+        cells = {"RD1-team01": "{{PDCFlag|Luke Littler|avg=}}", "RD1-score01": "3 (2)"}
+        self.assertEqual(refresh_results.bracket_slots(cells, 1, 1), [(3, "Luke Littler")])
+
     def test_rejects_a_missing_section(self):
         start = WIKITEXT.index("====Section 8====")
         with self.assertRaisesRegex(ValueError, "16TeamBracket"):

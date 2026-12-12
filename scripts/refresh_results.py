@@ -158,7 +158,7 @@ def wiki_name(value: str) -> str:
     """Player name from a cell like {{PDCFlag|Luke Littler|avg=}}, {{PDCFlag|txt=X|flag=POL}}
     or {{flagicon|IRL}} [[Brendan Dolan]]."""
     value = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", value)  # [[Target|Text]] -> Text
-    flag = re.search(r"\{\{\s*PDCFlag\s*\|(.*)\}\}", value, re.S)
+    flag = re.search(r"\{\{\s*PDCFlag\s*\|(.*?)\}\}", value, re.S)
     if flag:
         parts = flag.group(1).split("|")
         named = dict(p.split("=", 1) for p in parts if "=" in p)
@@ -178,8 +178,8 @@ def bracket_slots(cells: dict[str, str], round_number: int, count: int) -> list[
         team = cell("team", index)
         if team is None:
             raise ValueError(f"Wikipedia bracket lacks RD{round_number}-team{index}.")
-        score = re.sub(r"[^0-9]", "", cell("score", index) or "")
-        slots.append((int(score) if score else 0, wiki_name(team)))
+        score = re.match(r"\s*(?:'+)?(\d+)", cell("score", index) or "")
+        slots.append((int(score.group(1)) if score else 0, wiki_name(team)))
     return slots
 
 
