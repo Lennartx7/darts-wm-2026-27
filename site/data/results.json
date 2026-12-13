@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-13T21:06:49Z",
- "updatedAt": "2026-12-13T21:06:49Z",
+ "checkedAt": "2026-12-13T21:52:01Z",
+ "updatedAt": "2026-12-13T21:52:01Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -37,7 +37,7 @@
    {"a": "Karel Sedláček", "b": "David Munyua", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Sebastian Bialecki", "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 3, "sb": 0, "status": "finished", "winner": "Gian van Veen"},
    {"a": "Peter Wright", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "András Borbély", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Mensur Suljović", "b": "Stef Kosters", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -87,7 +87,7 @@
    {"a": "Andrew Gilding", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gian van Veen", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
