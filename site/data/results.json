@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-13T20:21:37Z",
- "updatedAt": "2026-12-13T20:21:37Z",
+ "checkedAt": "2026-12-13T21:06:49Z",
+ "updatedAt": "2026-12-13T21:06:49Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -50,7 +50,7 @@
    {"a": "Niels Zonneveld", "b": "Gary Mawson", "sa": 3, "sb": 0, "status": "finished", "winner": "Niels Zonneveld"},
    {"a": "Madars Razma", "b": "Paolo Nebrida", "sa": 1, "sb": 3, "status": "finished", "winner": "Paolo Nebrida"},
    {"a": "Stephen Bunting", "b": "Motomu Sakai", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Lukas Wenig", "b": "Vicky Pruim", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Lukas Wenig", "b": "Vicky Pruim", "sa": 3, "sb": 0, "status": "finished", "winner": "Lukas Wenig"},
    {"a": "Dirk van Duijvenbode", "b": "Rudie van Staden", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gerwyn Price", "b": "Raymond Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -93,7 +93,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
