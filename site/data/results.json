@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-13T13:38:58Z",
- "updatedAt": "2026-12-13T13:38:58Z",
+ "checkedAt": "2026-12-13T14:24:25Z",
+ "updatedAt": "2026-12-13T14:24:25Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -12,7 +12,7 @@
    {"a": "Chris Dobey", "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ian White", "b": "Kam Weng Cheng", "sa": 3, "sb": 0, "status": "finished", "winner": "Ian White"},
    {"a": "Kevin Doets", "b": "Dawid Herberg", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Connor Scutt", "b": "Carl Wilson", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Connor Scutt", "b": "Carl Wilson", "sa": 3, "sb": 1, "status": "finished", "winner": "Connor Scutt"},
    {"a": "James Wade", "b": "Beau Greaves", "sa": 0, "sb": 3, "status": "finished", "winner": "Beau Greaves"},
    {"a": "Gabriel Clemens", "b": "Mal Cuming", "sa": 3, "sb": 2, "status": "finished", "winner": "Gabriel Clemens"},
    {"a": "Cameron Menzies", "b": "Jack Drayton", "sa": 0, "sb": 3, "status": "finished", "winner": "Jack Drayton"},
@@ -74,7 +74,7 @@
    {"a": "Luke Littler", "b": "Adam Sevada", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Cullen", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Ian White", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Connor Scutt", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Gabriel Clemens", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
