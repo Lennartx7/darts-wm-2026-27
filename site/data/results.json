@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-14T19:37:49Z",
- "updatedAt": "2026-12-13T22:32:13Z",
+ "checkedAt": "2026-12-14T19:57:55Z",
+ "updatedAt": "2026-12-14T19:57:55Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -32,7 +32,7 @@
    {"a": "Jonny Clayton", "b": "Joe Hunt", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cristo Reyes", "b": "Archie Self", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Lok Yin Lee", "sa": 3, "sb": 0, "status": "finished", "winner": "Andrew Gilding"},
-   {"a": "Kim Huybrechts", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Kim Huybrechts", "b": "Haruki Muramatsu", "sa": 0, "sb": 3, "status": "finished", "winner": "Haruki Muramatsu"},
    {"a": "Martin Schindler", "b": "Mario Vandenbogaerde", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Karel Sedláček", "b": "David Munyua", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -84,7 +84,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Andrew Gilding", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
