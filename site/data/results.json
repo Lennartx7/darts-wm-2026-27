@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-15T14:29:33Z",
- "updatedAt": "2026-12-15T14:29:33Z",
+ "checkedAt": "2026-12-15T15:24:50Z",
+ "updatedAt": "2026-12-15T15:24:50Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -54,7 +54,7 @@
    {"a": "Dirk van Duijvenbode", "b": "Rudie van Staden", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gerwyn Price", "b": "Raymond Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Alan Soutar", "b": "Alexander Merkx", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Alan Soutar", "b": "Alexander Merkx", "sa": 3, "sb": 0, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Niko Springer", "b": "Tom Bissell", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Brendan Dolan", "b": "Ryuta Arihara", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ryan Searle", "b": "Tom Sykes", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -95,7 +95,7 @@
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
