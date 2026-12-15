@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-15T16:25:10Z",
- "updatedAt": "2026-12-15T15:24:50Z",
+ "checkedAt": "2026-12-15T16:30:15Z",
+ "updatedAt": "2026-12-15T16:30:15Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -57,7 +57,7 @@
    {"a": "Alan Soutar", "b": "Alexander Merkx", "sa": 3, "sb": 0, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Niko Springer", "b": "Tom Bissell", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Brendan Dolan", "b": "Ryuta Arihara", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Ryan Searle", "b": "Tom Sykes", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ryan Searle", "b": "Tom Sykes", "sa": 3, "sb": 2, "status": "finished", "winner": "Ryan Searle"},
    {"a": "Mickey Mansell", "b": "Cam Crabtree", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Woodhouse", "b": "Ben Robb", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Richard Veenstra", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -97,7 +97,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ryan Searle", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
