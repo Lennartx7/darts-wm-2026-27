@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-15T13:39:14Z",
- "updatedAt": "2026-12-15T13:39:14Z",
+ "checkedAt": "2026-12-15T14:29:33Z",
+ "updatedAt": "2026-12-15T14:29:33Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -39,7 +39,7 @@
    {"a": "Sebastian Bialecki", "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 3, "sb": 0, "status": "finished", "winner": "Gian van Veen"},
    {"a": "Peter Wright", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Daryl Gurney", "b": "András Borbély", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Daryl Gurney", "b": "András Borbély", "sa": 3, "sb": 0, "status": "finished", "winner": "Daryl Gurney"},
    {"a": "Mensur Suljović", "b": "Stef Kosters", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Danny Noppert", "b": "Brayden Hall", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Justin Hood", "b": "Daniel Larsson", "sa": 3, "sb": 1, "status": "finished", "winner": "Justin Hood"},
@@ -88,7 +88,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Daryl Gurney", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
