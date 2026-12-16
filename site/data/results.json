@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-16T20:03:09Z",
- "updatedAt": "2026-12-16T20:03:09Z",
+ "checkedAt": "2026-12-16T20:53:28Z",
+ "updatedAt": "2026-12-16T20:53:28Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -52,7 +52,7 @@
    {"a": "Stephen Bunting", "b": "Motomu Sakai", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Lukas Wenig", "b": "Vicky Pruim", "sa": 3, "sb": 0, "status": "finished", "winner": "Lukas Wenig"},
    {"a": "Dirk van Duijvenbode", "b": "Rudie van Staden", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 3, "sb": 1, "status": "finished", "winner": "Raymond van Barneveld"},
    {"a": "Gerwyn Price", "b": "Raymond Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Alan Soutar", "b": "Alexander Merkx", "sa": 3, "sb": 0, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Niko Springer", "b": "Tom Bissell", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -94,7 +94,7 @@
    {"a": "Ross Smith", "b": "Rob Owen", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ryan Searle", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
