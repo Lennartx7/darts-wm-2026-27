@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-16T13:45:59Z",
- "updatedAt": "2026-12-16T13:45:59Z",
+ "checkedAt": "2026-12-16T14:26:13Z",
+ "updatedAt": "2026-12-16T14:26:13Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -46,7 +46,7 @@
    {"a": "Gary Anderson", "b": "Jurjen van der Velde", "sa": 3, "sb": 0, "status": "finished", "winner": "Gary Anderson"},
    {"a": "Michael Smith", "b": "Brody Klinge", "sa": 3, "sb": 0, "status": "finished", "winner": "Michael Smith"},
    {"a": "Ross Smith", "b": "Rusty-Jake Rodriguez", "sa": 3, "sb": 1, "status": "finished", "winner": "Ross Smith"},
-   {"a": "Rob Owen", "b": "David Cameron", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Rob Owen", "b": "David Cameron", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Owen"},
    {"a": "Niels Zonneveld", "b": "Gary Mawson", "sa": 3, "sb": 0, "status": "finished", "winner": "Niels Zonneveld"},
    {"a": "Madars Razma", "b": "Paolo Nebrida", "sa": 1, "sb": 3, "status": "finished", "winner": "Paolo Nebrida"},
    {"a": "Stephen Bunting", "b": "Motomu Sakai", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -91,7 +91,7 @@
    {"a": "Daryl Gurney", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Ross Smith", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ross Smith", "b": "Rob Owen", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
