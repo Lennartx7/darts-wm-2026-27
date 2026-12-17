@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-17T22:01:42Z",
- "updatedAt": "2026-12-17T21:01:28Z",
+ "checkedAt": "2026-12-17T22:16:48Z",
+ "updatedAt": "2026-12-17T22:16:48Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -53,7 +53,7 @@
    {"a": "Lukas Wenig", "b": "Vicky Pruim", "sa": 3, "sb": 0, "status": "finished", "winner": "Lukas Wenig"},
    {"a": "Dirk van Duijvenbode", "b": "Rudie van Staden", "sa": 3, "sb": 1, "status": "finished", "winner": "Dirk van Duijvenbode"},
    {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 3, "sb": 1, "status": "finished", "winner": "Raymond van Barneveld"},
-   {"a": "Gerwyn Price", "b": "Raymond Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gerwyn Price", "b": "Raymond Smith", "sa": 2, "sb": 3, "status": "finished", "winner": "Raymond Smith"},
    {"a": "Alan Soutar", "b": "Alexander Merkx", "sa": 3, "sb": 0, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Niko Springer", "b": "Tom Bissell", "sa": 3, "sb": 2, "status": "finished", "winner": "Niko Springer"},
    {"a": "Brendan Dolan", "b": "Ryuta Arihara", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -95,7 +95,7 @@
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Stephen Bunting", "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Dirk van Duijvenbode", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Raymond Smith", "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niko Springer", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ryan Searle", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
