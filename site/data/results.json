@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-17T15:34:26Z",
- "updatedAt": "2026-12-17T15:34:26Z",
+ "checkedAt": "2026-12-17T16:34:46Z",
+ "updatedAt": "2026-12-17T16:34:46Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -49,7 +49,7 @@
    {"a": "Rob Owen", "b": "David Cameron", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Owen"},
    {"a": "Niels Zonneveld", "b": "Gary Mawson", "sa": 3, "sb": 0, "status": "finished", "winner": "Niels Zonneveld"},
    {"a": "Madars Razma", "b": "Paolo Nebrida", "sa": 1, "sb": 3, "status": "finished", "winner": "Paolo Nebrida"},
-   {"a": "Stephen Bunting", "b": "Motomu Sakai", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Stephen Bunting", "b": "Motomu Sakai", "sa": 3, "sb": 0, "status": "finished", "winner": "Stephen Bunting"},
    {"a": "Lukas Wenig", "b": "Vicky Pruim", "sa": 3, "sb": 0, "status": "finished", "winner": "Lukas Wenig"},
    {"a": "Dirk van Duijvenbode", "b": "Rudie van Staden", "sa": 3, "sb": 1, "status": "finished", "winner": "Dirk van Duijvenbode"},
    {"a": "Raymond van Barneveld", "b": "Gemma Hayter", "sa": 3, "sb": 1, "status": "finished", "winner": "Raymond van Barneveld"},
@@ -93,7 +93,7 @@
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Rob Owen", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Stephen Bunting", "b": "Lukas Wenig", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Dirk van Duijvenbode", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niko Springer", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
