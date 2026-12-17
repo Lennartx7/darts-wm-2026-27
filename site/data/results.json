@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-17T19:35:49Z",
- "updatedAt": "2026-12-17T16:34:46Z",
+ "checkedAt": "2026-12-17T20:16:03Z",
+ "updatedAt": "2026-12-17T20:16:03Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -22,7 +22,7 @@
    {"a": "Rob Cross", "b": "Derek Coulson", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Cross"},
    {"a": "Ricardo Pietreczko", "b": "Daniel Klose", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Owen Bates", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Humphries"},
-   {"a": "Bradley Brooks", "b": "Paul Krohne", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Bradley Brooks", "b": "Paul Krohne", "sa": 3, "sb": 2, "status": "finished", "winner": "Bradley Brooks"},
    {"a": "William O'Connor", "b": "Lihao Wen", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ritchie Edhouse", "b": "Darius Labanauskas", "sa": 3, "sb": 1, "status": "finished", "winner": "Ritchie Edhouse"},
    {"a": "Josh Rock", "b": "Adam Gawlas", "sa": 1, "sb": 3, "status": "finished", "winner": "Adam Gawlas"},
@@ -79,7 +79,7 @@
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Rob Cross", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Luke Humphries", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Charlie Manby", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
