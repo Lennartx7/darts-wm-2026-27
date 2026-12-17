@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-17T12:58:20Z",
- "updatedAt": "2026-12-16T22:54:15Z",
+ "checkedAt": "2026-12-17T13:38:35Z",
+ "updatedAt": "2026-12-17T13:38:35Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -40,7 +40,7 @@
    {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 3, "sb": 0, "status": "finished", "winner": "Gian van Veen"},
    {"a": "Peter Wright", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "András Borbély", "sa": 3, "sb": 0, "status": "finished", "winner": "Daryl Gurney"},
-   {"a": "Mensur Suljović", "b": "Stef Kosters", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Mensur Suljović", "b": "Stef Kosters", "sa": 3, "sb": 0, "status": "finished", "winner": "Mensur Suljović"},
    {"a": "Danny Noppert", "b": "Brayden Hall", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Justin Hood", "b": "Daniel Larsson", "sa": 3, "sb": 1, "status": "finished", "winner": "Justin Hood"},
    {"a": "Gary Anderson", "b": "Jurjen van der Velde", "sa": 3, "sb": 0, "status": "finished", "winner": "Gary Anderson"},
@@ -88,7 +88,7 @@
    {"a": null, "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Daryl Gurney", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Daryl Gurney", "b": "Mensur Suljović", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Rob Owen", "sa": 0, "sb": 0, "status": "open", "winner": null},
