@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-18T17:21:43Z",
- "updatedAt": "2026-12-18T16:21:32Z",
+ "checkedAt": "2026-12-18T17:26:46Z",
+ "updatedAt": "2026-12-18T17:26:46Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -33,7 +33,7 @@
    {"a": "Cristo Reyes", "b": "Archie Self", "sa": 1, "sb": 3, "status": "finished", "winner": "Archie Self"},
    {"a": "Andrew Gilding", "b": "Lok Yin Lee", "sa": 3, "sb": 0, "status": "finished", "winner": "Andrew Gilding"},
    {"a": "Kim Huybrechts", "b": "Haruki Muramatsu", "sa": 0, "sb": 3, "status": "finished", "winner": "Haruki Muramatsu"},
-   {"a": "Martin Schindler", "b": "Mario Vandenbogaerde", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Martin Schindler", "b": "Mario Vandenbogaerde", "sa": 3, "sb": 1, "status": "finished", "winner": "Martin Schindler"},
    {"a": "Karel Sedláček", "b": "David Munyua", "sa": 3, "sb": 0, "status": "finished", "winner": "Karel Sedláček"},
    {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Sebastian Bialecki", "b": "Christian Perez", "sa": 1, "sb": 3, "status": "finished", "winner": "Christian Perez"},
@@ -85,7 +85,7 @@
    {"a": "Jermaine Wattimena", "b": "Ricky Evans", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Hunt", "b": "Archie Self", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Martin Schindler", "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Mensur Suljović", "sa": 0, "sb": 0, "status": "open", "winner": null},
