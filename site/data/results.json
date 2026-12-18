@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-18T21:52:59Z",
- "updatedAt": "2026-12-18T21:52:59Z",
+ "checkedAt": "2026-12-18T22:53:13Z",
+ "updatedAt": "2026-12-18T22:53:13Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -23,7 +23,7 @@
    {"a": "Ricardo Pietreczko", "b": "Daniel Klose", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Owen Bates", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Humphries"},
    {"a": "Bradley Brooks", "b": "Paul Krohne", "sa": 3, "sb": 2, "status": "finished", "winner": "Bradley Brooks"},
-   {"a": "William O'Connor", "b": "Lihao Wen", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "William O'Connor", "b": "Lihao Wen", "sa": 3, "sb": 0, "status": "finished", "winner": "William O'Connor"},
    {"a": "Ritchie Edhouse", "b": "Darius Labanauskas", "sa": 3, "sb": 1, "status": "finished", "winner": "Ritchie Edhouse"},
    {"a": "Josh Rock", "b": "Adam Gawlas", "sa": 1, "sb": 3, "status": "finished", "winner": "Adam Gawlas"},
    {"a": "James Hurrell", "b": "Charlie Manby", "sa": 2, "sb": 3, "status": "finished", "winner": "Charlie Manby"},
@@ -80,7 +80,7 @@
    {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Rob Cross", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "William O'Connor", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Charlie Manby", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jermaine Wattimena", "b": "Ricky Evans", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Hunt", "b": "Archie Self", "sa": 0, "sb": 0, "status": "open", "winner": null},
