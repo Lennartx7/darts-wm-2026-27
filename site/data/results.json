@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-18T15:26:19Z",
- "updatedAt": "2026-12-18T14:26:07Z",
+ "checkedAt": "2026-12-18T15:31:22Z",
+ "updatedAt": "2026-12-18T15:31:22Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -63,7 +63,7 @@
    {"a": "Richard Veenstra", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Michael van Gerwen", "b": "José Marques", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Keane Barry", "b": "Fallon Sherrock", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Ryan Joyce", "b": "Leon Weber", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ryan Joyce", "b": "Leon Weber", "sa": 3, "sb": 2, "status": "finished", "winner": "Ryan Joyce"},
    {"a": "Mike De Decker", "b": "Nitin Kumar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Wessel Nijman", "b": "Jamai van den Herik", "sa": 3, "sb": 2, "status": "finished", "winner": "Wessel Nijman"},
    {"a": "Max Hopp", "b": "Greg Ritchie", "sa": 3, "sb": 2, "status": "finished", "winner": "Max Hopp"},
@@ -100,7 +100,7 @@
    {"a": "Ryan Searle", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ryan Joyce", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Wessel Nijman", "b": "Max Hopp", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Damon Heta", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
