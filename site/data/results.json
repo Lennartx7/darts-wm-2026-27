@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-18T15:31:22Z",
- "updatedAt": "2026-12-18T15:31:22Z",
+ "checkedAt": "2026-12-18T16:21:32Z",
+ "updatedAt": "2026-12-18T16:21:32Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -38,7 +38,7 @@
    {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Sebastian Bialecki", "b": "Christian Perez", "sa": 1, "sb": 3, "status": "finished", "winner": "Christian Perez"},
    {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 3, "sb": 0, "status": "finished", "winner": "Gian van Veen"},
-   {"a": "Peter Wright", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Peter Wright", "b": "Henry Coates", "sa": 1, "sb": 3, "status": "finished", "winner": "Henry Coates"},
    {"a": "Daryl Gurney", "b": "András Borbély", "sa": 3, "sb": 0, "status": "finished", "winner": "Daryl Gurney"},
    {"a": "Mensur Suljović", "b": "Stef Kosters", "sa": 3, "sb": 0, "status": "finished", "winner": "Mensur Suljović"},
    {"a": "Danny Noppert", "b": "Brayden Hall", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -87,7 +87,7 @@
    {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Gian van Veen", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gian van Veen", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Mensur Suljović", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
