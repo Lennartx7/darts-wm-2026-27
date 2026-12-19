@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-19T23:26:27Z",
- "updatedAt": "2026-12-19T22:26:09Z",
+ "checkedAt": "2026-12-19T23:31:31Z",
+ "updatedAt": "2026-12-19T23:31:31Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -59,7 +59,7 @@
    {"a": "Brendan Dolan", "b": "Ryuta Arihara", "sa": 2, "sb": 3, "status": "finished", "winner": "Ryuta Arihara"},
    {"a": "Ryan Searle", "b": "Tom Sykes", "sa": 3, "sb": 2, "status": "finished", "winner": "Ryan Searle"},
    {"a": "Mickey Mansell", "b": "Cam Crabtree", "sa": 0, "sb": 3, "status": "finished", "winner": "Cam Crabtree"},
-   {"a": "Luke Woodhouse", "b": "Ben Robb", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Woodhouse", "b": "Ben Robb", "sa": 3, "sb": 1, "status": "finished", "winner": "Luke Woodhouse"},
    {"a": "Richard Veenstra", "b": "Man Lok Leung", "sa": 0, "sb": 3, "status": "finished", "winner": "Man Lok Leung"},
    {"a": "Michael van Gerwen", "b": "José Marques", "sa": 3, "sb": 0, "status": "finished", "winner": "Michael van Gerwen"},
    {"a": "Keane Barry", "b": "Fallon Sherrock", "sa": 3, "sb": 1, "status": "finished", "winner": "Keane Barry"},
@@ -98,7 +98,7 @@
    {"a": "Raymond Smith", "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niko Springer", "b": "Ryuta Arihara", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ryan Searle", "b": "Cam Crabtree", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Woodhouse", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Michael van Gerwen", "b": "Keane Barry", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ryan Joyce", "b": "Nitin Kumar", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Wessel Nijman", "b": "Max Hopp", "sa": 0, "sb": 0, "status": "open", "winner": null},
