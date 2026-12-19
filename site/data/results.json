@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-19T21:25:51Z",
- "updatedAt": "2026-12-19T21:25:51Z",
+ "checkedAt": "2026-12-19T22:26:09Z",
+ "updatedAt": "2026-12-19T22:26:09Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -17,7 +17,7 @@
    {"a": "Gabriel Clemens", "b": "Mal Cuming", "sa": 3, "sb": 2, "status": "finished", "winner": "Gabriel Clemens"},
    {"a": "Cameron Menzies", "b": "Jack Drayton", "sa": 0, "sb": 3, "status": "finished", "winner": "Jack Drayton"},
    {"a": "Jeffrey de Graaf", "b": "David Fidler", "sa": 3, "sb": 0, "status": "finished", "winner": "Jeffrey de Graaf"},
-   {"a": "Nathan Aspinall", "b": "Jimmy van Schie", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Nathan Aspinall", "b": "Jimmy van Schie", "sa": 3, "sb": 1, "status": "finished", "winner": "Nathan Aspinall"},
    {"a": "Callan Rydz", "b": "Kaya Baysal", "sa": 3, "sb": 0, "status": "finished", "winner": "Callan Rydz"},
    {"a": "Rob Cross", "b": "Derek Coulson", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Cross"},
    {"a": "Ricardo Pietreczko", "b": "Daniel Klose", "sa": 3, "sb": 0, "status": "finished", "winner": "Ricardo Pietreczko"},
@@ -77,7 +77,7 @@
    {"a": "Kevin Doets", "b": "Connor Scutt", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Gabriel Clemens", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Nathan Aspinall", "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Rob Cross", "b": "Ricardo Pietreczko", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "William O'Connor", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
