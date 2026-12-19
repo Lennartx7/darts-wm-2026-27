@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-19T14:13:22Z",
- "updatedAt": "2026-12-19T14:13:22Z",
+ "checkedAt": "2026-12-19T15:13:40Z",
+ "updatedAt": "2026-12-19T15:13:40Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -35,7 +35,7 @@
    {"a": "Kim Huybrechts", "b": "Haruki Muramatsu", "sa": 0, "sb": 3, "status": "finished", "winner": "Haruki Muramatsu"},
    {"a": "Martin Schindler", "b": "Mario Vandenbogaerde", "sa": 3, "sb": 1, "status": "finished", "winner": "Martin Schindler"},
    {"a": "Karel Sedláček", "b": "David Munyua", "sa": 3, "sb": 0, "status": "finished", "winner": "Karel Sedláček"},
-   {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Krzysztof Ratajski", "b": "Jim Long", "sa": 3, "sb": 0, "status": "finished", "winner": "Krzysztof Ratajski"},
    {"a": "Sebastian Bialecki", "b": "Christian Perez", "sa": 1, "sb": 3, "status": "finished", "winner": "Christian Perez"},
    {"a": "Gian van Veen", "b": "Fred Krueger", "sa": 3, "sb": 0, "status": "finished", "winner": "Gian van Veen"},
    {"a": "Peter Wright", "b": "Henry Coates", "sa": 1, "sb": 3, "status": "finished", "winner": "Henry Coates"},
@@ -86,7 +86,7 @@
    {"a": "Joe Hunt", "b": "Archie Self", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Martin Schindler", "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Krzysztof Ratajski", "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Mensur Suljović", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
