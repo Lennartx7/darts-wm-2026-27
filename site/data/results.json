@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-20T13:36:30Z",
- "updatedAt": "2026-12-19T23:31:31Z",
+ "checkedAt": "2026-12-20T13:51:36Z",
+ "updatedAt": "2026-12-20T13:51:36Z",
  "rounds": [
   [
    {"a": "Luke Littler", "b": "Christian Kist", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
@@ -73,7 +73,7 @@
   [
    {"a": "Luke Littler", "b": "Adam Sevada", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Cullen", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Cor Dekker", "b": "Ian White", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Cor Dekker", "b": "Ian White", "sa": 3, "sb": 1, "status": "finished", "winner": "Cor Dekker"},
    {"a": "Kevin Doets", "b": "Connor Scutt", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Gabriel Clemens", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -106,7 +106,7 @@
   ],
   [
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Cor Dekker", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
