@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-20T14:51:53Z",
- "updatedAt": "2026-12-20T14:51:53Z",
+ "checkedAt": "2026-12-20T15:52:08Z",
+ "updatedAt": "2026-12-20T15:52:08Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -174,7 +174,7 @@
    {"a": "Cor Dekker", "b": "Ian White", "sa": 3, "sb": 1, "status": "finished", "winner": "Cor Dekker"},
    {"a": "Kevin Doets", "b": "Connor Scutt", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Gabriel Clemens", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 3, "sb": 2, "status": "finished", "winner": "Jack Drayton"},
    {"a": "Nathan Aspinall", "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Rob Cross", "b": "Ricardo Pietreczko", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -205,7 +205,7 @@
   [
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cor Dekker", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Jack Drayton", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
