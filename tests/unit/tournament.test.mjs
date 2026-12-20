@@ -83,3 +83,14 @@ test('current round follows the calendar', () => {
   assert.equal(currentRound(t, new Date('2026-12-12T20:00:00Z')), 1);
   assert.equal(currentRound(t, new Date('2026-12-28T12:00:00Z')), 3);
 });
+
+test('start times from the order of play override the planned slot times', () => {
+  const feed = JSON.parse(readFileSync(new URL('../fixtures/results-2026-12-20.json', import.meta.url)));
+  const t = createTournament(schedule, feed);
+  const littler = t.grid[1][0];
+  assert.deepEqual([littler.a, littler.date, littler.time], ['Luke Littler', '2026-12-20', '22:15']);
+  const opener = t.matches.find(m => m.date === '2026-12-20');
+  assert.deepEqual([opener.a, opener.b, opener.time], ['Cor Dekker', 'Ian White', '13:45']);
+  const broken = { ...feed, times: [{ round: 2, slot: 0, date: 'morgen', time: '22:15' }] };
+  assert.equal(createTournament(schedule, broken).grid[1][0].time, '22:15'); // invalid entry ignored, schedule value stays
+});

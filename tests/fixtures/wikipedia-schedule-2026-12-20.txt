@@ -1,0 +1,826 @@
+==Schedule==
+The tournament is scheduled to be played over 36 sessions across 20 days, from 11 December 2026 to the final on 3 January 2027.<ref name="Schedule27">{{cite web |title=World Championship FAQs |url=https://www.pdc.tv/wcfaq |website=[[Professional Darts Corporation]] |access-date=22 November 2026}}</ref> All times are given in [[Greenwich Mean Time|GMT]]. The figures beside players' names indicate their [[three-dart average]] in the match, and match winners are shown in bold.
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Friday, 11 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''01''' || rowspan="4" | 1 || {{PDCFlag|Joe Cullen|avg=96.96|b=1}} || {{dart score|3|1}} || {{PDCFlag|Tommy Morris|avg=91.54}} || {{dart score|3|2}} || {{dart score|3|0}} || {{dart score|1|3}} || {{dart score|3|0}} || {{n/a}}
+|-
+| '''02''' || {{PDCFlag|Max Hopp|avg=97.73|b=1}} || {{dart score|3|2}} || {{PDCFlag|Greg Ritchie|avg=93.94}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|3|0}}
+|-
+| '''03''' || {{PDCFlag|Luke Littler|avg=102.10|b=1}} || {{dart score|3|0}} || {{PDCFlag|Christian Kist|avg=91.75}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|3|2}}  || colspan=2{{n/a}}
+|-
+| '''04''' || {{PDCFlag|Jeffrey de Graaf|avg=94.98|b=1}} || {{dart score|3|0}} || {{PDCFlag|David Fidler|avg=86.31}} || {{dart score|3|1}} || {{dart score|3|1}} || {{dart score|3|2}}  || colspan=2{{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Saturday, 12 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''05''' || rowspan="4" | 1 || {{PDCFlag|Scott Williams|avg=93.59|b=1}} || {{dart score|3|0}} || {{PDCFlag|Jeffrey de Zwaan|avg=85.27}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|-
+| '''06''' || {{PDCFlag|Cameron Menzies|avg=88.57}} || {{dart score|0|3}} || {{PDCFlag|Jack Drayton|avg=89.84|b=1}} || {{dart score|2|3}} || {{dart score|2|3}} || {{dart score|0|3}} ||  colspan=2{{n/a}}
+|-
+| '''07''' || {{PDCFlag|Callan Rydz|avg= 93.24|b=1}}|| {{dart score|3|0}} || {{PDCFlag|Kaya Baysal|avg=92.91}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|2}} || colspan=2{{n/a}}
+|-
+| '''08''' || {{PDCFlag|Wessel Nijman|avg=95.55|b=1}} || {{dart score|3|2}} || {{PDCFlag|Jamai van den Herik|avg=93.05}}|| {{dart score|3|2}}  || {{dart score|3|0}}  || {{dart score|1|3}} || {{dart score|1|3}} || {{dart score|3|0}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''09''' || rowspan="4" | 1 || {{PDCFlag|Maik Kuivenhoven|avg=83.49}} || {{dart score|2|3}} || {{PDCFlag|Adam Sevada|avg=87.51|b=1}} || {{dart score|1|3}} || {{dart score|3|2}} || {{dart score|3|2}} || {{dart score|2|3}} || {{dart score|1|3}}
+|-
+| '''10''' || {{PDCFlag|Niels Zonneveld|avg=97.73|b=1}}|| {{dart score|3|0}} || {{PDCFlag|Gary Mawson|avg=86.42}} || {{dart score|3|1}} || {{dart score|3|1}} || {{dart score|3|1}} || colspan=2{{n/a}}
+|-
+| '''11''' || {{PDCFlag|James Wade|avg=83.34}} || {{dart score|0|3}} || {{PDCFlag|Beau Greaves|avg=94.81|b=1}} || {{dart score|1|3}} || {{dart score|0|3}} || {{dart score|2|3}} || colspan=2{{n/a}}
+|-
+| '''12''' || {{PDCFlag|Gabriel Clemens|avg=89.86|b=1}} || {{dart score|3|2}} || {{PDCFlag|Mal Cuming|avg=92.18}} || {{dart score|3|0}} || {{dart score|0|3}} || {{dart score|0|3}} || {{dart score|3|1}} || {{dart score|5|3}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Sunday, 13 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''13''' || rowspan="4" | 1 || {{PDCFlag|Ian White|avg=96.39|b=1}} || {{dart score|3|0}} || {{PDCFlag|Kam Weng Cheng|avg=85.97}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|3|2}} || colspan=2{{n/a}}
+|-
+| '''14''' || {{PDCFlag|Connor Scutt|avg=100.10|b=1}} || {{dart score|3|1}} || {{PDCFlag|Carl Wilson|avg=80.76}} || {{dart score|0|3}} || {{dart score|3|0}} || {{dart score|3|0}} || {{dart score|3|1}} || {{n/a}}
+|-
+| '''15''' || {{PDCFlag|Andrew Gilding|avg=96.58|b=1}} || {{dart score|3|0}} || {{PDCFlag|Lok Yin Lee|avg=84.91}} || {{dart score|3|1}} || {{dart score|3|2}} ||  {{dart score|3|1}} || colspan=2{{n/a}}
+|-
+| '''16''' || {{PDCFlag|Chris Dobey|avg=96.58}} || {{dart score|2|3}} || {{PDCFlag|Cor Dekker|avg=91.98|b=1}} || {{dart score|3|0}} || {{dart score|2|3}} || {{dart score|3|1}} || {{dart score|0|3}} || {{dart score|2|4}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''17''' || rowspan="4" | 1 || {{PDCFlag|Madars Razma|avg=85.23}} || {{dart score|1|3}} || {{PDCFlag|Paolo Nebrida|avg=87.22|b=1}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|2|3}} || {{dart score|1|3}} || {{n/a}}
+|-
+| '''18''' || {{PDCFlag|Lukas Wenig|avg=82.42|b=1}} || {{dart score|3|0}} || {{PDCFlag|Vicky Pruim|avg=75.31}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|-
+| '''19''' || {{PDCFlag|Gian van Veen|avg=100.95|b=1}} || {{dart score|3|0}} || {{PDCFlag|Fred Krueger|avg=78.02}} || {{dart score|3|0}} || {{dart score|3|0}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|-
+| '''20''' || {{PDCFlag|Gary Anderson|avg=93.94|b=1}} || {{dart score|3|0}} || {{PDCFlag|Jurjen van der Velde|avg= 77.89}} || {{dart score|3|0}} || {{dart score|3|0}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Monday, 14 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''21''' || rowspan="4" | 1 || {{PDCFlag|Kim Huybrechts||avg=86.93}} || {{dart score|0|3}} || {{PDCFlag|Haruki Muramatsu|avg=92.46|b=1}} || {{dart score|2|3}} || {{dart score|0|3}} || {{dart score|1|3}} || colspan=2{{n/a}}
+|-
+| '''22''' || {{PDCFlag|Rob Cross|avg=97.11|b=1}} || {{dart score|3|0}} || {{PDCFlag|Derek Coulson|avg=89.81}} || {{dart score|3|2}} || {{dart score|3|2}} || {{dart score|3|1}} || colspan=2{{n/a}}
+|-
+| '''23''' || {{PDCFlag|Ross Smith|avg=99.47|b=1}} || {{dart score|3|1}} || {{PDCFlag|Rusty-Jake Rodriguez|avg= 90.57}} || {{dart score|3|1}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|3|1}} || {{n/a}}
+|-
+| '''24''' || {{PDCFlag|Michael Smith|avg=105.98|b=1}} || {{dart score|3|0}} || {{PDCFlag|Brody Klinge|avg=89.30}} || {{dart score|3|1}} || {{dart score|3|0}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Tuesday, 15 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''25''' || rowspan="4" | 1 || {{PDCFlag|Justin Hood|avg=93.60|b=1}} || {{dart score|3|1}} || {{PDCFlag|Daniel Larsson |avg=86.80}} || {{dart score|3|1}} || {{dart score|3|1}} || {{dart score|0|3}} || {{dart score|3|0}} || {{n/a}}
+|-
+| '''26''' || {{PDCFlag|Daryl Gurney|avg=88.41|b=1}} || {{dart score|3|0}} || {{PDCFlag|András Borbély|avg= 82.90}} || {{dart score|3|0}} || {{dart score|3|2}} || {{dart score|3|0}} || colspan=2{{n/a}}
+
+|-
+| '''27''' || '{{PDCFlag|Alan Soutar|avg=96.69|b=1}} || {{dart score|3|0}} || {{PDCFlag|Alexander Merkx|avg=89.03}} || {{dart score|3|2}} || {{dart score|3|2}} || {{dart score|3|2}} || colspan=2{{n/a}}
+
+|-
+| '''28''' || {{PDCFlag|Ryan Searle|avg=95.96|b=1}} || {{dart score|3|2}} ||{{PDCFlag|Tom Sykes|avg=100.30}} || {{dart score|3|0}} || {{dart score|3|0}} || {{dart score|2|3}} || {{dart score|0|3}} || {{dart score|6|5}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''29''' || rowspan="4" | 1 || {{PDCFlag|Cristo Reyes|avg=86.46}} || {{dart score|1|3}} || {{PDCFlag|Archie Self|avg=88.31|b=1}} || {{dart score|2|3}} || {{dart score|3|2}} || {{dart score|0|3}} || {{dart score|1|3}} || {{n/a}}
+|-
+| '''30''' || {{PDCFlag|James Hurrell|avg=90.50}} || {{dart score|2|3}} || {{PDCFlag|Charlie Manby|avg=90.69|b=1}} || {{dart score|0|3}} || {{dart score|3|1}} ||  {{dart score|0|3}} || {{dart score|3|2}} || {{dart score|5|6}}
+|-
+| '''31''' || {{PDCFlag|Jonny Clayton|avg=93.62}} || {{dart score|2|3}} || {{PDCFlag|Joe Hunt|avg=87.45|b=1}} || {{dart score|2|3}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|1|3}}
+|-
+| '''32''' || {{PDCFlag|Damon Heta|avg=92.09|b=1}} || {{dart score|3|2}} || {{PDCFlag|Anton Östlund|avg=86.92}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|1|3}} || {{dart score|0|3}} || {{dart score|4|2}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Wednesday, 16 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''33''' || rowspan="4" | 1 || {{PDCFlag|Sebastian Białecki|avg=89.70}} || {{dart score|1|3}} || {{PDCFlag|Christian Perez||avg=93.10|b=1}}|| {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|1|3}} || {{dart score|0|3}} || {{n/a}}
+|-
+| '''34''' || {{PDCFlag|Rob Owen|avg=104.01|b=1}} || {{dart score|3|0}} || {{PDCFlag|David Cameron|avg=92.53}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|3|1}} ||  colspan=2{{n/a}}
+|-
+| '''35''' || {{PDCFlag|Kevin Doets|avg=84.45|b=1}} || {{dart score|3|0}} || {{PDCFlag|Dawid Herberg|avg=74.10}} || {{dart score|3|1}} || {{dart score|3|2}} || {{dart score|3|0}} ||  colspan=2{{n/a}}
+|-
+| '''36''' || {{PDCFlag|Josh Rock|avg=86.97}} || {{dart score|1|3}} ||{{PDCFlag|Adam Gawlas|avg=89.90|b=1}} || {{dart score|2|3}} || {{dart score|0|3}} || {{dart score|3|0}} || {{dart score|1|3}} || {{n/a}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''37''' || rowspan="4" | 1 || {{PDCFlag|Karel Sedláček|avg=80.93|b=1}} || {{dart score|3|0}} || {{PDCFlag|David Munyua|avg=76.27}} || {{dart score|3|0}} ||{{dart score|3|1}} || {{dart score|3|1}} ||  colspan=2{{n/a}}
+|-
+| '''38''' || {{PDCFlag|Raymond van Barneveld|avg=84.73|b=1}} || {{dart score|3|1}} || {{PDCFlag|Gemma Hayter|avg= 72.82}} || {{dart score|3|0}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|3|0}} || {{n/a}}
+|-
+| '''39''' || {{PDCFlag|Luke Humphries|avg= 96.76|b=1}} || {{dart score|3|0}} || {{PDCFlag|Owen Bates|avg= 91.84}} || {{dart score|3|0}} || {{dart score|3|2}} || {{dart score|3|0}} ||  colspan=2{{n/a}}
+|-
+| '''40''' || {{PDCFlag|Niko Springer|avg= 91.25|b=1}} || {{dart score|3|2}} || {{PDCFlag|Tom Bissell |avg=84.55}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|0|3}} || {{dart score|3|1}} || {{dart score|5|3}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Thursday, 17 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''41''' || rowspan="4" | 1 || {{PDCFlag|Mensur Suljović|avg= 88.20|b=1}} || {{dart score|3|0}} || {{PDCFlag|Stef Kosters |avg=81.74}} || {{dart score|3|1}} || {{dart score|3|0}} || {{dart score|3|0}} ||  colspan=2{{n/a}}
+|-
+| '''42''' || {{PDCFlag|Ritchie Edhouse|avg= 92.25|b=1}} || {{dart score|3|1}} || {{PDCFlag|Darius Labanauskas|avg= 88.36}} || {{dart score|2|3}} || {{dart score|3|1}} || {{dart score|3|0}} || {{dart score|3|0}} || {{n/a}}
+|-
+| '''43''' || {{PDCFlag|Dirk van Duijvenbode|avg=88.92|b=1}} || {{dart score|3|1}} || {{PDCFlag|Rudie van Staden|avg=88.83}} || {{dart score|3|0}} || {{dart score|2|3}} || {{dart score|3|1}} || {{dart score|3|2}} || {{n/a}}
+|-
+| '''44''' || {{PDCFlag|Stephen Bunting|avg= 86.20|b=1}} || {{dart score|3|0}} || {{PDCFlag|Motomu Sakai|avg=82.87}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|1}} ||  colspan=2{{n/a}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''45''' || rowspan="4" | 1 || {{PDCFlag|Bradley Brooks|avg= 82.68|b=1}} || {{dart score|3|2}} || {{PDCFlag|Paul Krohne|avg= 83.13}} || {{dart score|2|3}} || {{dart score|1|3}} || {{dart score|3|2}} || {{dart score|3|0}} || {{dart score|3|0}} 
+|-
+| '''46''' || {{PDCFlag|Jermaine Wattimena|avg= 91.94|b=1}} || {{dart score|3|0}} || {{PDCFlag|Jesús Sálate|avg= 88.25}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|1}} ||  colspan=2{{n/a}}
+|-
+| '''47''' || {{PDCFlag|Gerwyn Price|avg= 90.11}} || {{dart score|2|3}} || {{PDCFlag|Raymond Smith|avg= 92.52|b=1}} || {{dart score|3|2}} || {{dart score|2|3}} || {{dart score|3|1}} || {{dart score|1|3}} || {{dart score|1|3}}
+|-
+| '''48''' || {{PDCFlag|Ricky Evans|avg= 88.27|b=1}} || {{dart score|3|0}} || {{PDCFlag|Darryl Pilgrim|avg=86.10}} || {{dart score|3|2}} || {{dart score|3|0}} || {{dart score|3|2}} || colspan=2{{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Friday, 18 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''49''' || rowspan="4" | 1 || {{PDCFlag|Brendan Dolan|avg=91.28|flag=IRL}} || {{dart score|2|3}} || {{PDCFlag|Ryuta Arihara|avg=90.99|b=1}} || {{dart score|3|1}} || {{dart score|1|3}} || {{dart score|2|3}} || {{dart score|3|1}}  || {{dart score|5|6}}
+|-
+| '''50''' || {{PDCFlag|Ryan Joyce|avg=89.49|b=1}} || {{dart score|3|2}} || {{PDCFlag|Leon Weber|avg=81.87}} || {{dart score|2|3}} || {{dart score|1|3}} || {{dart score|3|0}} || {{dart score|3|2}} || {{dart score|3|0}}
+|-
+| '''51''' || {{PDCFlag|Peter Wright|avg=89.00}} || {{dart score|1|3}} || {{PDCFlag|Henry Coates|avg=99.17|b=1}} || {{dart score|1|3}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|0|3}} || {{n/a}}
+|-
+| '''52''' || {{PDCFlag|Martin Schindler|avg=95.98|b=1}} || {{dart score|3|1}} || {{PDCFlag|Mario Vandenbogaerde|avg=86.41}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|3|1}} || {{dart score|3|1}} || {{n/a}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''53''' || rowspan="4" | 1 || {{PDCFlag|Mickey Mansell|avg=84.27|flag=IRL}} || {{dart score|0|3}} || {{PDCFlag|Cam Crabtree|avg=86.80|b=1}} || {{dart score|1|3}} || {{dart score|2|3}} || {{dart score|2|3}} || colspan=2{{n/a}}
+|-
+| '''54''' || {{PDCFlag|Keane Barry|avg=94.46|b=1}} || {{dart score|3|1}} || {{PDCFlag|Fallon Sherrock|avg=85.28}} || {{dart score|3|0}} || {{dart score|3|0}} || {{dart score|1|3}} || {{dart score|3|2}} || {{n/a}}
+|-
+| '''55''' || {{PDCFlag|Michael van Gerwen|avg=96.19|b=1}} || {{dart score|3|0}} || {{PDCFlag|José Marquês|avg=93.96}} || {{dart score|3|2}} || {{dart score|3|2}} || {{dart score|3|0}} || colspan=2{{n/a}}
+|-
+| '''56''' || {{PDCFlag|William O'Connor|avg=95.53|b=1}} || {{dart score|3|0}} || {{PDCFlag|Lihao Wen|avg=85.17}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|1}} || colspan=2{{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Saturday, 19 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''57''' || rowspan="4" | 1 || {{PDCFlag|Richard Veenstra|avg=86.48}} || {{dart score|0|3}} || {{PDCFlag|Man Lok Leung|avg=90.23|b=1}} || {{dart score|0|3}} || {{dart score|1|3}} || {{dart score|2|3}} || colspan=2{{n/a}}
+|-
+| '''58''' || {{PDCFlag|Dave Chisnall|avg=88.32|b=1}} || {{dart score|3|0}} || {{PDCFlag|Lisa Ashton|avg=80.43}} || {{dart score|3|1}} || {{dart score|3|0}} || {{dart score|3|1}} || colspan=2{{n/a}}
+|-
+| '''59''' || {{PDCFlag|Krzysztof Ratajski|avg=97.48|b=1}} || {{dart score|3|0}} || {{PDCFlag|Jim Long|avg=88.33}} || {{dart score|3|1}} || {{dart score|3|2}} || {{dart score|3|1}} || colspan=2{{n/a}}
+|-
+| '''60''' || {{PDCFlag|Danny Noppert|avg=93.19|b=1}} || {{dart score|3|2}} || {{PDCFlag|Brayden Hall|avg=83.63}} || {{dart score|3|1}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|2|3}} || {{dart score|3|0}}
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''61''' || rowspan="4" | 1 || {{PDCFlag|Mike De Decker|avg=84.54}} || {{dart score|2|3}} || {{PDCFlag|Nitin Kumar|avg=85.88|b=1}} || {{dart score|3|1}} || {{dart score|2|3}} || {{dart score|2|3}} || {{dart score|3|0}} || {{dart score|0|3}}
+|-
+| '''62''' || {{PDCFlag|Ricardo Pietreczko|avg=92.34|b=1}} || {{dart score|3|0}} || {{PDCFlag|Daniel Klose|avg=89.43}} || {{dart score|3|2}} || {{dart score|3|1}} || {{dart score|3|2}} || colspan=2{{n/a}}
+|-
+| '''63''' || {{PDCFlag|Nathan Aspinall|avg=104.56|b=1}} || {{dart score|3|1}} || {{PDCFlag|Jimmy van Schie|avg=94.95}} || {{dart score|1|3}} || {{dart score|3|1}} || {{dart score|3|2}} || {{dart score|3|1}} || {{n/a}}
+|-
+| '''64''' || {{PDCFlag|Luke Woodhouse|avg=97.54|b=1}} || {{dart score|3|1}} || {{PDCFlag|Ben Robb|avg=85.96}} || {{dart score|3|2}} || {{dart score|2|3}} || {{dart score|3|1}} || {{dart score|3|2}} || {{n/a}}
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Sunday, 20 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''65''' || rowspan="4" | 2 || {{PDCFlag|Cor Dekker|avg=}} ||  || {{PDCFlag|Ian White|avg=}} ||  ||  ||  ||  || 
+|-
+| '''66''' || {{PDCFlag|Andrew Gilding|avg=}} ||  || {{PDCFlag|Haruki Muramatsu|avg=}} ||  ||  ||  ||  || 
+|-
+| '''67''' || {{PDCFlag|Jack Drayton|avg=}} ||  || {{PDCFlag|Jeffrey de Graaf|avg=}} ||  ||  ||  ||  || 
+|-
+| '''68''' || {{PDCFlag|Joe Cullen|avg=}} ||  || {{PDCFlag|Scott Williams|avg=}} ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''69''' || rowspan="4" | 2 || {{PDCFlag|Kevin Doets|avg=}} ||  || {{PDCFlag|Connor Scutt|avg=}} ||  ||  ||  ||  || 
+|-
+| '''70''' || {{PDCFlag|Beau Greaves|avg=}} ||  || {{PDCFlag|Gabriel Clemens|avg=}} ||  ||  ||  ||  || 
+|-
+| '''71''' || {{PDCFlag|Luke Littler|avg=}} ||  || {{PDCFlag|Adam Sevada|avg=}} ||  ||  ||  ||  || 
+|-
+| '''72''' || {{PDCFlag|Jermaine Wattimena|avg=}} ||  || {{PDCFlag|Ricky Evans|avg=}} ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Monday, 21 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''73''' || rowspan="4" | 2 || {{PDCFlag|William O'Connor|avg=}} || || {{PDCFlag|Ritchie Edhouse|avg=}} || || || || ||
+|-
+| '''74''' || {{PDCFlag|Krzysztof Ratajski|avg=}} || || {{PDCFlag|Christian Perez|avg=}} || || || || ||
+|-
+| '''75''' || {{PDCFlag|Adam Gawlas|avg=}} || || {{PDCFlag|Charlie Manby|avg=}} || || || || ||
+|-
+| '''76''' || {{PDCFlag|Rob Cross|avg=}} || || {{PDCFlag|Ricardo Pietreczko|avg=}} || || || || ||
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''77''' || rowspan="4" | 2 || {{PDCFlag|Martin Schindler|avg=}} || || {{PDCFlag|Karel Sedláček|avg=}} || || || || ||
+|-
+| '''78''' || {{PDCFlag|Joe Hunt|avg=}} || || {{PDCFlag|Archie Self|avg=}} || || || || ||
+|-
+| '''79''' || {{PDCFlag|Luke Humphries|avg=}} || || {{PDCFlag|Bradley Brooks|avg=}} || || || || ||
+|-
+| '''80''' || {{PDCFlag|Nathan Aspinall|avg=}} || || {{PDCFlag|Callan Rydz|avg=}} || || || || ||
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Tuesday, 22 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''81''' || rowspan="4" | 2 || {{PDCFlag|Daryl Gurney|avg=}} ||  || {{PDCFlag|Mensur Suljovic|avg=}} || || || || ||
+|-
+| '''82''' || {{PDCFlag|Niels Zonneveld|avg=}} ||  || {{PDCFlag|Paolo Nebrida|avg=}} || || || || ||
+|-
+| '''83''' || {{PDCFlag|Danny Noppert|avg=}} ||  || {{PDCFlag|Justin Hood|avg=}} || || || || ||
+|-
+| '''84''' || {{PDCFlag|Stephen Bunting|avg=}} ||  || {{PDCFlag|Lukas Wenig|avg=}} || || || || ||
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''85''' || rowspan="4" | 2 || {{PDCFlag|Dirk van Duijvenbode|avg=}} ||  || {{PDCFlag|Raymond van Barneveld|avg=}} || || || || ||
+|-
+| '''86''' || {{PDCFlag|Gary Anderson|avg=}} ||  || {{PDCFlag|Michael Smith|avg=}} || || || || ||
+|-
+| '''87''' || {{PDCFlag|Gian van Veen|avg=}} ||  || {{PDCFlag|Henry Coates|avg=}} || || || || ||
+|-
+| '''88''' || {{PDCFlag|Ross Smith|avg=}} ||  || {{PDCFlag|Rob Owen|avg=}} || || || || ||
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Wednesday, 23 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''89''' || rowspan="4" | 2 || {{PDCFlag|Niko Springer|avg=}} ||  || {{PDCFlag|Ryuta Arihara|avg=}} ||  ||  ||  ||  || 
+|-
+| '''90''' || {{PDCFlag|Ryan Joyce|avg=}} ||  || {{PDCFlag|Nitin Kumar|avg=}} ||  ||  ||  ||  || 
+|-
+| '''91''' || {{PDCFlag|Raymond Smith|avg=}} ||  || {{PDCFlag|Alan Soutar|avg=}} ||  ||  ||  ||  || 
+|-
+| '''92''' || {{PDCFlag|Luke Woodhouse|avg=}} ||  || {{PDCFlag|Man Lok Leung|avg=}} ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+|-
+| '''93''' || rowspan="4" | 2 || {{PDCFlag|Wessel Nijman|avg=}} ||  || {{PDCFlag|Max Hopp|avg=}} ||  ||  ||  ||  || 
+|-
+| '''94''' || {{PDCFlag|Ryan Searle|avg=}} ||  || {{PDCFlag|Cam Crabtree|avg=}} ||  ||  ||  ||  || 
+|-
+| '''95''' || {{PDCFlag|Michael van Gerwen|avg=}} ||  || {{PDCFlag|Keane Barry|avg=}} ||  ||  ||  ||  || 
+|-
+| '''96''' || {{PDCFlag|Damon Heta|avg=}} ||  || {{PDCFlag|Dave Chisnall|avg=}} ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Sunday, 27 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''97''' || rowspan="3" | 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''98''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''99''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''100''' || rowspan="3" | 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''101''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''102''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Monday, 28 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''103''' || rowspan="3" | 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''104''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''105''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''106''' || rowspan="3" | 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''107''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''108''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Tuesday, 29 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''109''' || rowspan="3" | 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''110''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''111''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''112''' || 3 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|- style="border-top:2px solid #a2a9b1;"
+| '''113''' || rowspan="2" | 4 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''114''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Wednesday, 30 December 2026}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''115''' || rowspan="3" | 4 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''116''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''117''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+|-
+| '''118''' || rowspan="3" | 4 || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''119''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''120''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Friday, 1 January 2027}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Afternoon session (12:30 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+! width="3%" | Set 8
+! width="3%" | Set 9
+|-
+| '''121''' || rowspan="2" | QF || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''122''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+! width="3%" | Set 8
+! width="3%" | Set 9
+|-
+| '''123''' || rowspan="2" | QF || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''124''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Saturday, 2 January 2027}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+! width="3%" | Set 8
+! width="3%" | Set 9
+! width="3%" | Set 10
+! width="3%" | Set 11
+|-
+| '''125''' || rowspan="2" | SF || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|-
+| '''126''' || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+{{hidden begin|expanded=yes|titlestyle=text-align:center;background:#FFFFFF; border-top:#CE1126 2px solid; border-bottom:#CE1126 2px solid;|title=Sunday, 3 January 2027}}
+{| class="wikitable" style="text-align: center;"
+|+ '''Evening session (19:00 [[Greenwich Mean Time|GMT]])'''
+! width="2%" | Match no.
+! width="2%" | Round
+! width="15%" | Player 1
+! width="5%" | Score
+! width="15%" | Player 2
+! width="3%" | Set 1
+! width="3%" | Set 2
+! width="3%" | Set 3
+! width="3%" | Set 4
+! width="3%" | Set 5
+! width="3%" | Set 6
+! width="3%" | Set 7
+! width="3%" | Set 8
+! width="3%" | Set 9
+! width="3%" | Set 10
+! width="3%" | Set 11
+! width="3%" | Set 12
+! width="3%" | Set 13
+|-
+| '''127''' || F || style="text-align:center;" |  ||  || style="text-align:center;" |  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || 
+|}
+{{hidden end}}
+
+==Draw==

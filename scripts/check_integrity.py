@@ -115,6 +115,28 @@ def check_results(feed: dict, grid: dict[tuple[int, int], dict]) -> None:
                 fail(f"{where}: winner {m['winner']} does not fit {sa}:{sb}.")
 
 
+def check_times(feed: dict, grid: dict[tuple[int, int], dict]) -> None:
+    """Start times from the order of play may only reorder slots within the schedule's timetable."""
+    times = feed.get("times", [])
+    if not isinstance(times, list):
+        fail("results.json: times must be a list.")
+    effective = {key: (m["date"], m["time"]) for key, m in grid.items()}
+    for t in times:
+        key = (t.get("round"), t.get("slot"))
+        if key not in grid:
+            fail(f"results.json times: unknown match {key}.")
+        start({"id": f"times {key}", **t})
+        effective[key] = (t["date"], t["time"])
+    timetable = Counter((m["date"], m["time"]) for m in grid.values())
+    if Counter(effective.values()) != timetable:
+        fail("results.json times: start times must fill the schedule's timetable, one match per time slot.")
+    for (number, slot), when in effective.items():
+        for side in (0, 1):
+            feeder = effective.get((number - 1, slot * 2 + side))
+            if feeder and feeder >= when:
+                fail(f"results.json times: round {number}, slot {slot} starts before its feeding match.")
+
+
 def check_site() -> None:
     manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
     for key in ("name", "short_name", "start_url", "display", "icons"):
@@ -156,6 +178,7 @@ def main() -> None:
     grid = check_schedule(schedule)
     feed = json.loads(RESULTS.read_text(encoding="utf-8"))
     check_results(feed, grid)
+    check_times(feed, grid)
     check_site()
     finished = sum(m["status"] == "finished" for r in feed["rounds"] for m in r)
     print(f"Integrity OK: 127 matches in 7 rounds, 128 players, feed consistent ({finished} finished), site files present.")

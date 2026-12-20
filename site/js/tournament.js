@@ -25,12 +25,26 @@ function validFeed(results) {
   return results && results.status === 'ok' && Array.isArray(results.rounds) ? results.rounds : [];
 }
 
+// Start times from the published order of play. schedule.json only knows each
+// day's timetable; which bracket slot plays in which time slot comes from the feed.
+function feedTimes(results) {
+  const times = new Map();
+  if (!results || results.status !== 'ok' || !Array.isArray(results.times)) return times;
+  for (const t of results.times) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t?.date) && /^\d{2}:\d{2}$/.test(t?.time)) times.set(`${t.round}-${t.slot}`, t);
+  }
+  return times;
+}
+
 export function createTournament(schedule, results) {
   const rounds = schedule.rounds.map(r => ({ ...r, wins: (r.bestOf + 1) / 2 }));
   const feed = validFeed(results);
+  const times = feedTimes(results);
   const grid = rounds.map(() => []);
 
-  for (const entry of schedule.matches) {
+  for (const planned of schedule.matches) {
+    const when = times.get(`${planned.round}-${planned.slot}`);
+    const entry = when ? { ...planned, date: when.date, time: when.time } : planned;
     const round = rounds[entry.round - 1];
     const result = feed[entry.round - 1]?.[entry.slot] || {};
     const status = ['open', 'live', 'finished'].includes(result.status) ? result.status : 'open';
