@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-20T21:03:48Z",
- "updatedAt": "2026-12-20T21:03:48Z",
+ "checkedAt": "2026-12-20T21:54:01Z",
+ "updatedAt": "2026-12-20T21:54:01Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -169,7 +169,7 @@
    {"a": "Dave Chisnall", "b": "Lisa Ashton", "sa": 3, "sb": 0, "status": "finished", "winner": "Dave Chisnall"}
   ],
   [
-   {"a": "Luke Littler", "b": "Adam Sevada", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Littler", "b": "Adam Sevada", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Littler"},
    {"a": "Joe Cullen", "b": "Scott Williams", "sa": 0, "sb": 3, "status": "finished", "winner": "Scott Williams"},
    {"a": "Cor Dekker", "b": "Ian White", "sa": 3, "sb": 1, "status": "finished", "winner": "Cor Dekker"},
    {"a": "Kevin Doets", "b": "Connor Scutt", "sa": 3, "sb": 1, "status": "finished", "winner": "Kevin Doets"},
@@ -203,7 +203,7 @@
    {"a": "Damon Heta", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
-   {"a": null, "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Littler", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cor Dekker", "b": "Kevin Doets", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
