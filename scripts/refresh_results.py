@@ -24,6 +24,7 @@ SOURCE_URL = "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php"
 WIKI_URL = "https://en.wikipedia.org/wiki/2027_PDC_World_Darts_Championship"
 WIKI_API = ("https://en.wikipedia.org/w/api.php?action=parse&page=2027_PDC_World_Darts_Championship"
             "&prop=wikitext&redirects=1&format=json&formatversion=2")
+WIKI_RAW = "https://en.wikipedia.org/w/index.php?title=2027_PDC_World_Darts_Championship&action=raw"
 USER_AGENT = "DartsWMResults/2.0 (+https://github.com/Lennartx7/darts-wm-2026-27)"
 SCHEDULE = ROOT / "site" / "data" / "schedule.json"
 OUTPUT = ROOT / "site" / "data" / "results.json"
@@ -35,7 +36,8 @@ def clean_text(value: str) -> str:
 
 
 def fold(value: str) -> str:
-    value = unicodedata.normalize("NFKD", str(value or ""))
+    # ł, ø and đ do not decompose, so "Białecki" would never meet "Bialecki".
+    value = unicodedata.normalize("NFKD", str(value or "").translate(str.maketrans("łŁøØđĐ", "lLoOdD")))
     value = "".join(ch for ch in value if not unicodedata.combining(ch))
     return re.sub(r"[^a-z0-9]", "", value.lower())
 
@@ -203,6 +205,63 @@ def extract_wikipedia_bracket(wikitext: str) -> list[list[tuple[int, str]]]:
     return rounds
 
 
+MONTHS = {m: i for i, m in enumerate(("January", "February", "March", "April", "May", "June", "July",
+                                      "August", "September", "October", "November", "December"), start=1)}
+
+
+def extract_wikipedia_order(wikitext: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """Order of play from the article's Schedule section: (ISO date, [(player, player), ...]) per day.
+    Rows whose players are not known yet are left out."""
+    start, end = wikitext.find("==Schedule=="), wikitext.find("==Draw==")
+    if start < 0 or end < start:
+        raise ValueError("Wikipedia: no Schedule section.")
+    section = wikitext[start:end]
+    heads = list(re.finditer(r"title=\w+, (\d{1,2}) (\w+) (\d{4})\}\}", section))
+    days = []
+    for head, following in zip(heads, heads[1:] + [None]):
+        block = section[head.end():following.start() if following else len(section)]
+        day, month, year = int(head.group(1)), MONTHS[head.group(2)], int(head.group(3))
+        pairs = []
+        for row in re.split(r"\n\|-", block):
+            if not re.match(r"\s*\|\s*'''\d+'''", row):
+                continue
+            names = [wiki_name(flag) for flag in re.findall(r"\{\{\s*PDCFlag\s*\|[^{}]*\}\}", row)]
+            if len(names) >= 2 and all(names[:2]):
+                pairs.append((names[0], names[1]))
+        days.append((f"{year:04d}-{month:02d}-{day:02d}", pairs))
+    return days
+
+
+def match_times(order: list[tuple[str, list[tuple[str, str]]]], rounds: list[list[dict]], schedule: dict) -> list[dict]:
+    """Start times per match as actually drawn up, matched by players.
+
+    schedule.json knows each day's timetable (13:45, 14:45, ...), but which bracket
+    slot plays when is only known once the order of play is out. A day is used only
+    if every timetable slot has a listed match that is found in the bracket.
+    """
+    timetable: dict[str, list[str]] = {}
+    for m in schedule["matches"]:
+        timetable.setdefault(m["date"], []).append(m["time"])
+    # Keyed by surnames: sources spell first names differently ("Rob" / "Robert Owen").
+    def key(pair) -> frozenset:
+        return frozenset(fold(name.split()[-1]) for name in pair)
+
+    where: dict[frozenset, tuple[int, int] | None] = {}
+    for r, matches in enumerate(rounds, start=1):
+        for s, m in enumerate(matches):
+            if m["a"] and m["b"]:
+                k = key((m["a"], m["b"]))
+                where[k] = None if k in where else (r, s)  # ambiguous surnames: never guess
+    times = []
+    for date, pairs in order:
+        slots = sorted(timetable.get(date, []))
+        found = [where.get(key(pair)) for pair in pairs]
+        if len(pairs) != len(slots) or None in found:
+            continue
+        times += [{"round": r, "slot": s, "date": date, "time": t} for (r, s), t in zip(found, slots)]
+    return sorted(times, key=lambda x: (x["round"], x["slot"]))
+
+
 def load_schedule(path: Path = SCHEDULE) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -322,8 +381,12 @@ def parse_stamp(value: object) -> datetime | None:
 
 def format_feed(payload: dict) -> str:
     """JSON with one match per line, so result commits show readable diffs."""
-    head = {key: value for key, value in payload.items() if key != "rounds"}
-    lines = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ',\n "rounds": [']
+    head = {key: value for key, value in payload.items() if key not in ("rounds", "times")}
+    lines = [json.dumps(head, ensure_ascii=False, indent=1)[:-2] + ","]
+    if "times" in payload:
+        body = ",\n".join("  " + json.dumps(t, ensure_ascii=False) for t in payload["times"])
+        lines.append(' "times": [\n' + body + "\n ]," if body else ' "times": [],')
+    lines.append(' "rounds": [')
     for index, matches in enumerate(payload["rounds"]):
         body = ",\n".join("   " + json.dumps(m, ensure_ascii=False) for m in matches)
         lines.append("  [\n" + body + "\n  ]" + ("," if index < len(payload["rounds"]) - 1 else ""))
@@ -331,7 +394,16 @@ def format_feed(payload: dict) -> str:
     return "\n".join(lines)
 
 
-def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = None, source: str = SOURCE_URL) -> str:
+def previous_times(output: Path) -> list[dict]:
+    try:
+        times = json.loads(output.read_text(encoding="utf-8")).get("times")
+    except (OSError, json.JSONDecodeError):
+        return []
+    return times if isinstance(times, list) else []
+
+
+def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = None, source: str = SOURCE_URL,
+               times: list[dict] | None = None) -> str:
     """Write the feed and return "changed", "heartbeat" or "unchanged".
 
     An unchanged feed is rewritten at most once per hour, so checkedAt stays
@@ -343,7 +415,8 @@ def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = No
         previous = {}
     now = now or datetime.now(timezone.utc)
     stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
-    changed = previous.get("rounds") != rounds
+    times = times or []
+    changed = previous.get("rounds") != rounds or previous.get("times", []) != times
     last_check = parse_stamp(previous.get("checkedAt"))
     # A source switch is written at once, so the app names the source it really shows.
     if not changed and previous.get("source") == source and last_check and now - last_check < HEARTBEAT:
@@ -353,6 +426,7 @@ def write_feed(output: Path, rounds: list[list[dict]], now: datetime | None = No
         "source": source,
         "checkedAt": stamp,
         "updatedAt": stamp if changed else previous.get("updatedAt", stamp),
+        "times": times,
         "rounds": rounds,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -366,19 +440,28 @@ def main() -> int:
     parser.add_argument("--html", type=Path, help="Parse a saved Darts1 page instead of fetching.")
     parser.add_argument("--wikitext", type=Path, help="Parse saved Wikipedia wikitext instead of fetching.")
     args = parser.parse_args()
+    read_order = lambda: fetch(WIKI_RAW, "text/plain")  # noqa: E731
     sources = SOURCES
     if args.html:
         sources = ((SOURCE_URL, lambda: extract_bracket(args.html.read_text(encoding="utf-8"))),)
     elif args.wikitext:
         sources = ((WIKI_URL, lambda: extract_wikipedia_bracket(args.wikitext.read_text(encoding="utf-8"))),)
+        read_order = lambda: args.wikitext.read_text(encoding="utf-8")  # noqa: E731
     try:
         source, rounds = collect(load_schedule(), sources)
     except Exception as exc:  # The previous feed stays untouched.
         print(f"::error::Could not refresh results: {exc}", file=sys.stderr)
         return 1
-    outcome = write_feed(args.output, rounds, source=source)
+    schedule = load_schedule()
+    known = {(t["round"], t["slot"]): t for t in previous_times(args.output)}
+    try:
+        known.update({(t["round"], t["slot"]): t for t in match_times(extract_wikipedia_order(read_order()), rounds, schedule)})
+    except Exception as exc:  # The order of play is extra; the last known times stay.
+        print(f"::warning::Order of play not updated: {exc}", file=sys.stderr)
+    times = [known[k] for k in sorted(known)]
+    outcome = write_feed(args.output, rounds, source=source, times=times)
     finished = sum(m["status"] == "finished" for r in rounds for m in r)
-    print(f"Parsed {source}: {finished} of 127 matches finished, feed {outcome}.")
+    print(f"Parsed {source}: {finished} of 127 matches finished, {len(times)} start times, feed {outcome}.")
     return 0
 
 
