@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-20T14:16:43Z",
- "updatedAt": "2026-12-20T14:16:43Z",
+ "checkedAt": "2026-12-20T14:51:53Z",
+ "updatedAt": "2026-12-20T14:51:53Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -182,7 +182,7 @@
    {"a": "Adam Gawlas", "b": "Charlie Manby", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Jermaine Wattimena", "b": "Ricky Evans", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Joe Hunt", "b": "Archie Self", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Andrew Gilding", "b": "Haruki Muramatsu", "sa": 3, "sb": 1, "status": "finished", "winner": "Andrew Gilding"},
    {"a": "Martin Schindler", "b": "Karel Sedláček", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Krzysztof Ratajski", "b": "Christian Perez", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Gian van Veen", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -209,7 +209,7 @@
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
