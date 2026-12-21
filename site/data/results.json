@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-21T21:58:38Z",
- "updatedAt": "2026-12-21T21:58:38Z",
+ "checkedAt": "2026-12-21T22:53:53Z",
+ "updatedAt": "2026-12-21T22:53:53Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -175,7 +175,7 @@
    {"a": "Kevin Doets", "b": "Connor Scutt", "sa": 3, "sb": 1, "status": "finished", "winner": "Kevin Doets"},
    {"a": "Beau Greaves", "b": "Gabriel Clemens", "sa": 3, "sb": 2, "status": "finished", "winner": "Beau Greaves"},
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 3, "sb": 2, "status": "finished", "winner": "Jack Drayton"},
-   {"a": "Nathan Aspinall", "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Nathan Aspinall", "b": "Callan Rydz", "sa": 1, "sb": 3, "status": "finished", "winner": "Callan Rydz"},
    {"a": "Rob Cross", "b": "Ricardo Pietreczko", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Cross"},
    {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Humphries"},
    {"a": "William O'Connor", "b": "Ritchie Edhouse", "sa": 2, "sb": 3, "status": "finished", "winner": "Ritchie Edhouse"},
@@ -206,7 +206,7 @@
    {"a": "Luke Littler", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cor Dekker", "b": "Kevin Doets", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Callan Rydz", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Archie Self", "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
