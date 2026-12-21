@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-21T21:12:56Z",
- "updatedAt": "2026-12-21T21:12:56Z",
+ "checkedAt": "2026-12-21T21:58:38Z",
+ "updatedAt": "2026-12-21T21:58:38Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -177,7 +177,7 @@
    {"a": "Jack Drayton", "b": "Jeffrey de Graaf", "sa": 3, "sb": 2, "status": "finished", "winner": "Jack Drayton"},
    {"a": "Nathan Aspinall", "b": "Callan Rydz", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Rob Cross", "b": "Ricardo Pietreczko", "sa": 3, "sb": 0, "status": "finished", "winner": "Rob Cross"},
-   {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Humphries", "b": "Bradley Brooks", "sa": 3, "sb": 0, "status": "finished", "winner": "Luke Humphries"},
    {"a": "William O'Connor", "b": "Ritchie Edhouse", "sa": 2, "sb": 3, "status": "finished", "winner": "Ritchie Edhouse"},
    {"a": "Adam Gawlas", "b": "Charlie Manby", "sa": 3, "sb": 1, "status": "finished", "winner": "Adam Gawlas"},
    {"a": "Jermaine Wattimena", "b": "Ricky Evans", "sa": 3, "sb": 0, "status": "finished", "winner": "Jermaine Wattimena"},
@@ -207,7 +207,7 @@
    {"a": "Cor Dekker", "b": "Kevin Doets", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Humphries", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Archie Self", "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Martin Schindler", "b": "Krzysztof Ratajski", "sa": 0, "sb": 0, "status": "open", "winner": null},
