@@ -45,6 +45,7 @@ site/                 veröffentlichte App (GitHub Pages)
   js/app.js           Oberfläche, Ansichten, Speicher
   js/tournament.js    Turnierbaum aus Spielplan und Feed
   js/ics.js           Kalenderexport
+  js/sheet.js         Spielerprofil nach unten wischen
   sw.js               Service Worker für den Offline-Betrieb
   data/               schedule.json, results.json
 scripts/

@@ -10,6 +10,7 @@ const CORE = [
   "./js/app.js",
   "./js/tournament.js",
   "./js/ics.js",
+  "./js/sheet.js",
   "./data/schedule.json",
   "./data/results.json",
   "./fonts/barlow-condensed-600.woff2",

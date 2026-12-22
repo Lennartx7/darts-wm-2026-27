@@ -1,18 +1,22 @@
 // Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
 import {
-  berlinDay, createTournament, currentRound, favoriteRelevance, foldText, isConfirmed,
-  matchSearchText, playerPath, possiblePlayers, scoreFor, session, sideLabel,
+  berlinDay, createTournament, currentRound, daySpan, favoriteRelevance, foldText, isConfirmed,
+  matchSearchText, mayPlayOn, playerPath, possiblePlayers, scoreFor, session, sideLabel,
 } from './tournament.js';
 import { buildCalendar } from './ics.js';
+import { swipeToClose } from './sheet.js';
 
 const KEYS = {
   favorites: 'darts-wm-2027-favorites-v1',
   state: 'darts-wm-2027-state-v2',
+  results: 'darts-wm-2027-results-v1',
 };
 const VIEWS = ['heute', 'spielplan', 'turnier', 'meine'];
 const RESULTS_INTERVAL = 2 * 60e3;
 // The refresh chain checks Darts1 (Wikipedia as fallback) every five minutes and rewrites the feed at least hourly.
 const STALE_AFTER = 90 * 60e3;
+// How long the first visit waits for the results before it shows the bare schedule.
+const FIRST_RESULTS_WAIT = 2500;
 
 const store = {
   read(key, fallback) {
@@ -45,6 +49,15 @@ const ui = { view: 'heute', filter: 'all', query: '', round: 'all', bracketRound
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 
+// Rewrites a list only when its markup changed, so an unchanged refresh never replaces what a finger is on.
+const painted = new WeakMap();
+function paint(selector, html) {
+  const el = $(selector);
+  if (painted.get(el) === html) return;
+  painted.set(el, html);
+  el.innerHTML = html;
+}
+
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 }
@@ -52,7 +65,7 @@ function esc(value) {
 const dayName = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
 const shortDay = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'Europe/Berlin' });
 const numericDay = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Berlin' });
-const longDate = date => new Date(`${date}T12:00:00+01:00`).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
+const longDate = date => daySpan([date]);
 const clock = date => date.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
 
 const ICONS = {
@@ -114,17 +127,21 @@ function statusBadge(match) {
 
 const canMarkSeen = match => match.status !== 'open' || match.start <= new Date();
 
+// "29.12." or "27. bis 29.12." while the day is open.
+const shortSpan = match => match.date ? numericDay(match.date)
+  : `${Number(match.days[0].slice(8))}. bis ${numericDay(match.days[match.days.length - 1])}`;
+
 function matchRow(match, { context = 'round' } = {}) {
   const relevance = favoriteRelevance(match, favorites);
   const seen = isSeen(match);
   const classes = ['match', `is-${match.status}`];
   if (relevance) classes.push(`fav-${relevance}`);
   if (match.highlight) classes.push('is-highlight');
-  const sub = context === 'date' ? numericDay(match.date) : context === 'round' ? match.roundName : '';
+  const sub = context === 'date' ? shortSpan(match).replace('bis ', 'bis\n') : context === 'round' ? match.roundName : '';
   const note = match.highlight && match.note ? `<p class="match-note"><span class="note-tag">Highlight</span> ${esc(match.note)}</p>` : '';
   const possible = relevance === 'possible' ? '<p class="match-hint">Ein Favorit kann hier noch hinkommen.</p>' : '';
   return `<article class="${classes.join(' ')}" data-id="${esc(match.id)}">
-    <div class="match-when"><time datetime="${esc(`${match.date}T${match.time}+01:00`)}">${esc(match.time)}</time><span>${esc(sub)}</span></div>
+    <div class="match-when">${match.timeOpen ? '<b><span class="vh">Uhrzeit </span>offen</b>' : `<time datetime="${esc(`${match.date}T${match.time}+01:00`)}">${esc(match.time)}</time>`}<span>${esc(sub)}</span></div>
     <div class="match-board">${sideMarkup(match, 0)}${sideMarkup(match, 1)}</div>
     <div class="match-tail">${statusBadge(match)}${canMarkSeen(match) ? `<button type="button" class="seen-toggle" data-seen="${esc(match.id)}" aria-pressed="${seen}" aria-label="${seen ? 'Als gesehen markiert' : 'Als gesehen markieren'}" title="Gesehen">${ICONS.check}</button>` : ''}</div>
     ${note}${possible}
@@ -134,10 +151,11 @@ function matchRow(match, { context = 'round' } = {}) {
 function groupBySession(list) {
   const groups = [];
   for (const match of list) {
-    const key = `${match.date} ${session(match)}`;
+    const name = match.timeOpen ? 'Uhrzeit offen' : session(match);
+    const key = `${match.days} ${name}`;
     let group = groups[groups.length - 1];
     if (!group || group.key !== key) {
-      group = { key, date: match.date, name: session(match), matches: [] };
+      group = { key, date: match.date, days: match.days, name, matches: [] };
       groups.push(group);
     }
     group.matches.push(match);
@@ -145,11 +163,13 @@ function groupBySession(list) {
   return groups;
 }
 
+const dayTitle = days => days.length === 1 ? dayName(days[0]) : daySpan(days);
+
 function sessionBlock(group, { withDate }) {
   const rounds = [...new Set(group.matches.map(m => m.roundName))].join(' und ');
   const bestOf = [...new Set(group.matches.map(m => m.bestOf))].map(n => `Best of ${n} Sets`).join(', ');
-  return `<section class="session" aria-label="${esc(`${dayName(group.date)}, ${group.name}`)}">
-    <header class="session-head">${withDate ? `<h3>${esc(dayName(group.date))}</h3>` : ''}<p><strong>${esc(group.name)}</strong> <span>${esc(rounds)}, ${esc(bestOf)}</span></p></header>
+  return `<section class="session" aria-label="${esc(`${dayTitle(group.days)}, ${group.name}`)}">
+    <header class="session-head">${withDate ? `<h3>${esc(dayTitle(group.days))}</h3>` : ''}<p><strong>${esc(group.name)}</strong> <span>${esc(rounds)}, ${esc(bestOf)}</span></p></header>
     ${group.matches.map(m => matchRow(m, { context: group.matches.some(x => x.round !== m.round) ? 'round' : 'none' })).join('')}
   </section>`;
 }
@@ -159,6 +179,7 @@ function sessionBlock(group, { withDate }) {
 function relativeStart(match, now) {
   const minutes = Math.round((match.start - now) / 60e3);
   if (match.status === 'live') return 'Läuft gerade';
+  if (match.timeOpen) return `${daySpan(match.days)}, Uhrzeit offen`;
   if (minutes <= 0) return 'Sollte jetzt beginnen';
   if (minutes < 60) return `In ${minutes} Min.`;
   if (berlinDay(match.start) === berlinDay(now)) return `In ${Math.floor(minutes / 60)} Std.${minutes % 60 ? ` ${minutes % 60} Min.` : ''}`;
@@ -168,7 +189,7 @@ function relativeStart(match, now) {
 
 function renderToday(now = new Date()) {
   const today = berlinDay(now);
-  const days = [...new Set(tournament.matches.map(m => m.date))];
+  const { days } = tournament;
   const dayIndex = days.indexOf(today);
   const nextDay = days.find(day => day >= today);
   const shownDay = dayIndex >= 0 ? today : nextDay;
@@ -195,16 +216,16 @@ function renderToday(now = new Date()) {
     ? `<section class="spotlight" aria-labelledby="spotlight-title">
         <h3 id="spotlight-title">Dein nächstes Spiel</h3>
         <p class="spotlight-when">${esc(relativeStart(next, now))}</p>
-        ${matchRow(next, { context: berlinDay(next.start) === berlinDay(now) ? 'round' : 'date' })}
-        ${upcoming.length > 1 ? `<h4 class="spotlight-sub">Danach</h4><ul class="spotlight-more">${upcoming.slice(1).map(m => `<li><time datetime="${esc(`${m.date}T${m.time}+01:00`)}">${esc(`${shortDay(m.date)} ${m.time}`)}</time><span>${esc(sideLabel(m, 0))} gegen ${esc(sideLabel(m, 1))}</span></li>`).join('')}</ul>` : ''}
+        ${matchRow(next, { context: next.timeOpen || next.date === today ? 'round' : 'date' })}
+        ${upcoming.length > 1 ? `<h4 class="spotlight-sub">Danach</h4><ul class="spotlight-more">${upcoming.slice(1).map(m => `<li>${m.timeOpen ? `<b>${esc(shortSpan(m))}</b>` : `<time datetime="${esc(`${m.date}T${m.time}+01:00`)}">${esc(`${shortDay(m.date)} ${m.time}`)}</time>`}<span>${esc(sideLabel(m, 0))} gegen ${esc(sideLabel(m, 1))}</span></li>`).join('')}</ul>` : ''}
       </section>`
     : `<section class="spotlight is-empty"><h3>Dein nächstes Spiel</h3><p>${favorites.length ? 'Für deine Favoriten steht gerade kein Spiel an.' : 'Wähle unter „Meine“ deine Lieblingsspieler, dann siehst du hier ihr nächstes Spiel.'}</p></section>`;
 
-  const list = shownDay ? tournament.matches.filter(m => m.date === shownDay) : [final];
+  const list = shownDay ? tournament.matches.filter(m => mayPlayOn(m, shownDay)) : [final];
   $('#todayTitle').textContent = heading;
   $('#todayLead').textContent = lead;
-  $('#todaySpotlight').innerHTML = spotlight;
-  $('#todayList').innerHTML = groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 })).join('');
+  paint('#todaySpotlight', spotlight);
+  paint('#todayList', groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join(''));
 }
 
 function planMatches() {
@@ -222,16 +243,22 @@ function planMatches() {
 function renderPlan() {
   const list = planMatches();
   const groups = groupBySession(list);
-  const byDay = [];
+  const byDay = new Map();
   for (const group of groups) {
-    const last = byDay[byDay.length - 1];
-    if (last && last.date === group.date) last.groups.push(group);
-    else byDay.push({ date: group.date, groups: [group] });
+    const id = `day-${group.days.join('-')}`;
+    if (byDay.has(id)) byDay.get(id).groups.push(group);
+    else byDay.set(id, { id, days: group.days, groups: [group] });
   }
   $('#planCount').textContent = list.length === 1 ? '1 Spiel' : `${list.length} Spiele`;
-  $('#planList').innerHTML = byDay.length
-    ? byDay.map(day => `<section class="day" aria-labelledby="day-${day.date}"><h3 class="day-title" id="day-${day.date}">${esc(dayName(day.date))}</h3>${day.groups.map(g => sessionBlock(g, { withDate: false })).join('')}</section>`).join('')
-    : `<div class="empty"><p>Keine Spiele passen zu deiner Auswahl.</p><button type="button" class="button" data-reset-filters>Filter zurücksetzen</button></div>`;
+  paint('#planList', byDay.size
+    ? [...byDay.values()].map(day => `<section class="day" aria-labelledby="${day.id}"><h3 class="day-title" id="${day.id}">${esc(dayTitle(day.days))}</h3>${day.groups.map(g => sessionBlock(g, { withDate: false })).join('')}</section>`).join('')
+    : `<div class="empty"><p>Keine Spiele passen zu deiner Auswahl.</p><button type="button" class="button" data-reset-filters>Filter zurücksetzen</button></div>`);
+}
+
+function meeting(next) {
+  if (!next.timeOpen) return `Die Sieger treffen am ${shortDay(next.date)} um ${next.time} Uhr ${IN_ROUND[next.round]} aufeinander.`;
+  const when = next.date ? `am ${longDate(next.date)}` : `zwischen dem ${daySpan(next.days).replace(' bis ', ' und ')}`;
+  return `Die Sieger treffen ${when} ${IN_ROUND[next.round]} aufeinander. Die Uhrzeit ist noch offen.`;
 }
 
 function renderBracket() {
@@ -240,18 +267,18 @@ function renderBracket() {
   $$('#roundSwitch button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.round) === roundNumber)));
   const round = tournament.rounds[roundNumber - 1];
   const list = tournament.grid[roundNumber - 1];
-  const dates = [...new Set(list.map(m => m.date))].sort();
+  const dates = round.days;
   $('#bracketTitle').textContent = round.name;
   $('#bracketLead').textContent = `${list.length === 1 ? 'Ein Spiel' : `${list.length} Spiele`}, Best of ${round.bestOf} Sets, ${round.wins} gewonnene Sätze zum Sieg. ${dates.length > 1 ? `Gespielt vom ${longDate(dates[0])} bis ${longDate(dates[dates.length - 1])}.` : `Gespielt am ${dayName(dates[0])}.`}`;
 
   const pairs = [];
   for (let i = 0; i < list.length; i += 2) pairs.push(list.slice(i, i + 2));
-  $('#bracketList').innerHTML = pairs.map(pair => {
+  paint('#bracketList', pairs.map(pair => {
     const next = pair[0].next;
-    const meets = next ? `<p class="pair-next">Die Sieger treffen am ${esc(shortDay(next.date))} um ${esc(next.time)} Uhr ${esc(IN_ROUND[next.round])} aufeinander.</p>` : '';
+    const meets = next ? `<p class="pair-next">${esc(meeting(next))}</p>` : '';
     const champion = !next && pair[0].winner ? `<p class="pair-next is-champion">${esc(pair[0].winner)} ist Weltmeister.</p>` : '';
     return `<div class="pair">${pair.map(m => matchRow(m, { context: 'date' })).join('')}${meets}${champion}</div>`;
-  }).join('');
+  }).join(''));
 }
 
 function renderMine() {
@@ -288,7 +315,8 @@ function renderDataStatus() {
   const wiki = /wikipedia\.org/.test(results?.source || '');
   const source = wiki ? 'Wikipedia, da Darts1 gerade nicht lesbar ist,' : 'Darts1,';
   let text;
-  if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
+  if (feedInfo.state === 'loading' && results) text = `Stand: ${when}. Neue Ergebnisse werden geladen.`;
+  else if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
   else if (feedInfo.state === 'error' && !results) text = 'Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.';
   else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von ${source} geprüft ${when}.`;
   else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand von ${source} zuletzt geprüft ${when}.`;
@@ -326,7 +354,10 @@ function render() {
   if (open.open && open.dataset.name) renderPlayer(open.dataset.name);
 }
 
+const scrollPositions = {};
+
 function setView(view, { focus = false } = {}) {
+  scrollPositions[ui.view] = window.scrollY;
   ui.view = VIEWS.includes(view) ? view : 'heute';
   VIEWS.forEach(name => { $(`#view-${name}`).hidden = name !== ui.view; });
   $$('[data-nav]').forEach(link => {
@@ -335,7 +366,7 @@ function setView(view, { focus = false } = {}) {
   });
   render();
   if (focus) $(`#view-${ui.view} h2`).focus({ preventScroll: true });
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: scrollPositions[ui.view] ?? 0 });
 }
 
 /* ---------- player sheet ---------- */
@@ -344,7 +375,8 @@ const IN_ROUND = { 1: 'in der 1. Runde', 2: 'in der 2. Runde', 3: 'in der 3. Run
 
 function pathEntry(match, name) {
   const score = scoreFor(match, name);
-  const when = `${shortDay(match.date)}, ${match.time} Uhr`;
+  let when = match.timeOpen ? daySpan(match.days) : `${shortDay(match.date)}, ${match.time} Uhr`;
+  if (match.timeOpen && match.status === 'open') when += ', Uhrzeit offen';
   let text;
   if (match.status === 'finished' && score) {
     text = `${match.winner === name ? 'Gewonnen' : 'Verloren'} ${score.own}:${score.other} gegen ${score.opponent}`;
@@ -429,6 +461,7 @@ async function loadResults({ manual = false } = {}) {
     // An older request that answers late must not overwrite a newer feed.
     if (request !== resultsRequest) return;
     results = data;
+    store.write(KEYS.results, data);
     feedInfo = { state: response.headers.get('X-Darts-Data-Source') === 'cache' ? 'cache' : 'network', fetchedAt: new Date() };
     tournament = createTournament(schedule, results);
   } catch {
@@ -444,6 +477,12 @@ async function loadResults({ manual = false } = {}) {
   if (manual) toast(feedInfo.state === 'error' ? 'Ergebnisse gerade nicht erreichbar.' : 'Ergebnisse sind aktuell.');
 }
 
+// The feed of the last visit, shown until the network answers.
+function lastResults() {
+  const data = store.read(KEYS.results, null);
+  return data?.status === 'ok' && Array.isArray(data.rounds) ? data : null;
+}
+
 async function loadSchedule() {
   const response = await fetch('data/schedule.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -453,7 +492,7 @@ async function loadSchedule() {
 function exportCalendar() {
   const now = new Date();
   const entries = tournament.matches
-    .filter(m => m.status === 'open' && m.start > now && (favoriteRelevance(m, favorites) || m.highlight))
+    .filter(m => m.status === 'open' && !m.timeOpen && m.start > now && (favoriteRelevance(m, favorites) || m.highlight))
     .map(m => {
       const relevance = favoriteRelevance(m, favorites);
       const title = isConfirmed(m) ? `Darts-WM: ${m.a} gegen ${m.b}` : `Darts-WM ${m.roundName}: ${sideLabel(m, 0)} gegen ${sideLabel(m, 1)}`;
@@ -465,7 +504,7 @@ function exportCalendar() {
       return { match: m, title, description };
     });
   if (!entries.length) {
-    toast('Für deine Auswahl stehen keine offenen Spiele an.');
+    toast('Für deine Auswahl steht gerade kein Spiel mit fester Uhrzeit an.');
     return;
   }
   const blob = new Blob([buildCalendar(entries)], { type: 'text/calendar;charset=utf-8' });
@@ -482,7 +521,11 @@ function exportCalendar() {
 function bindEvents() {
   window.addEventListener('hashchange', () => setView(location.hash.slice(1), { focus: true }));
 
+  // iOS only applies :active styles once the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   document.addEventListener('click', event => {
+    if (event.target.closest(`a[href="#${ui.view}"]`)) window.scrollTo({ top: 0 });
     const player = event.target.closest('[data-player]');
     if (player) {
       openPlayer(player.dataset.player);
@@ -543,6 +586,7 @@ function bindEvents() {
   const dialog = $('#player');
   $('#playerClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  swipeToClose(dialog);
   $('#playerFavorite').addEventListener('click', () => {
     const name = dialog.dataset.name;
     const wasFavorite = favorites.includes(name);
@@ -586,7 +630,7 @@ function fillRoundControls() {
   const short = { 1: 'R1', 2: 'R2', 3: 'R3', 4: 'AF', 5: 'VF', 6: 'HF', 7: 'F' };
   $('#roundSwitch').innerHTML = schedule.rounds.map(r => `<button type="button" data-round="${r.round}" aria-pressed="false"><span aria-hidden="true">${short[r.round]}</span><span class="vh">${esc(r.name)}</span></button>`).join('');
   $('#formatTable').innerHTML = schedule.rounds.map(r => {
-    const dates = [...new Set(schedule.matches.filter(m => m.round === r.round).map(m => m.date))].sort();
+    const dates = tournament.rounds[r.round - 1].days;
     const span = dates.length > 1 ? `${shortDay(dates[0])} bis ${shortDay(dates[dates.length - 1])}` : shortDay(dates[0]);
     return `<tr><th scope="row">${esc(r.name)}</th><td>${esc(span)}</td><td>Best of ${r.bestOf}</td></tr>`;
   }).join('');
@@ -624,13 +668,17 @@ async function start() {
     $('#view-heute').hidden = true;
     return;
   }
-  tournament = createTournament(schedule, null);
+  results = lastResults();
+  tournament = createTournament(schedule, results);
   loadPersonal();
   fillRoundControls();
   bindEvents();
+  history.scrollRestoration = 'manual';
+  const loading = loadResults();
+  if (!results) await Promise.race([loading, new Promise(resolve => setTimeout(resolve, FIRST_RESULTS_WAIT))]);
   setView(location.hash.slice(1));
   document.body.classList.remove('is-loading');
-  await loadResults();
+  await loading;
   registerServiceWorker();
 }
 

@@ -209,9 +209,9 @@ MONTHS = {m: i for i, m in enumerate(("January", "February", "March", "April", "
                                       "August", "September", "October", "November", "December"), start=1)}
 
 
-def extract_wikipedia_order(wikitext: str) -> list[tuple[str, list[tuple[str, str]]]]:
+def extract_wikipedia_order(wikitext: str) -> list[tuple[str, list[tuple[str, str] | None]]]:
     """Order of play from the article's Schedule section: (ISO date, [(player, player), ...]) per day.
-    Rows whose players are not known yet are left out."""
+    A row whose players are not known yet is None, so the other rows keep their place in the day."""
     start, end = wikitext.find("==Schedule=="), wikitext.find("==Draw==")
     if start < 0 or end < start:
         raise ValueError("Wikipedia: no Schedule section.")
@@ -226,22 +226,25 @@ def extract_wikipedia_order(wikitext: str) -> list[tuple[str, list[tuple[str, st
             if not re.match(r"\s*\|\s*'''\d+'''", row):
                 continue
             names = [wiki_name(flag) for flag in re.findall(r"\{\{\s*PDCFlag\s*\|[^{}]*\}\}", row)]
-            if len(names) >= 2 and all(names[:2]):
-                pairs.append((names[0], names[1]))
+            pairs.append((names[0], names[1]) if len(names) >= 2 and all(names[:2]) else None)
         days.append((f"{year:04d}-{month:02d}-{day:02d}", pairs))
     return days
 
 
-def match_times(order: list[tuple[str, list[tuple[str, str]]]], rounds: list[list[dict]], schedule: dict) -> list[dict]:
+def match_times(order: list[tuple[str, list[tuple[str, str] | None]]], rounds: list[list[dict]], schedule: dict) -> list[dict]:
     """Start times per match as actually drawn up, matched by players.
 
     schedule.json knows each day's timetable (13:45, 14:45, ...), but which bracket
     slot plays when is only known once the order of play is out. A day is used only
-    if every timetable slot has a listed match that is found in the bracket.
+    if every timetable slot has a listed row. In rounds one and two every row must
+    also be found in the bracket; later the known matches count on their own, because
+    a day can end with matches whose players are decided earlier that same day.
     """
     timetable: dict[str, list[str]] = {}
+    round_days: dict[int, set[str]] = {}
     for m in schedule["matches"]:
         timetable.setdefault(m["date"], []).append(m["time"])
+        round_days.setdefault(m["round"], set()).add(m["date"])
     # Keyed by surnames: sources spell first names differently ("Rob" / "Robert Owen").
     def key(pair) -> frozenset:
         return frozenset(fold(name.split()[-1]) for name in pair)
@@ -255,11 +258,20 @@ def match_times(order: list[tuple[str, list[tuple[str, str]]]], rounds: list[lis
     times = []
     for date, pairs in order:
         slots = sorted(timetable.get(date, []))
-        found = [where.get(key(pair)) for pair in pairs]
-        if len(pairs) != len(slots) or None in found:
+        found = [where.get(key(pair)) if pair else None for pair in pairs]
+        if len(pairs) != len(slots) or None in found and date in round_days[1] | round_days[2]:
             continue
-        times += [{"round": r, "slot": s, "date": date, "time": t} for (r, s), t in zip(found, slots)]
+        times += [{"round": f[0], "slot": f[1], "date": date, "time": t}
+                  for f, t in zip(found, slots) if f and date in round_days[f[0]]]
     return sorted(times, key=lambda x: (x["round"], x["slot"]))
+
+
+def merge_times(previous: list[dict], found: list[dict]) -> list[dict]:
+    """Newly read start times win over earlier ones for the same match and for the same time slot."""
+    matches = {(t["round"], t["slot"]) for t in found}
+    slots = {(t["date"], t["time"]) for t in found}
+    kept = [t for t in previous if (t["round"], t["slot"]) not in matches and (t["date"], t["time"]) not in slots]
+    return sorted(kept + found, key=lambda t: (t["round"], t["slot"]))
 
 
 def load_schedule(path: Path = SCHEDULE) -> dict:
@@ -453,12 +465,11 @@ def main() -> int:
         print(f"::error::Could not refresh results: {exc}", file=sys.stderr)
         return 1
     schedule = load_schedule()
-    known = {(t["round"], t["slot"]): t for t in previous_times(args.output)}
+    times = previous_times(args.output)
     try:
-        known.update({(t["round"], t["slot"]): t for t in match_times(extract_wikipedia_order(read_order()), rounds, schedule)})
+        times = merge_times(times, match_times(extract_wikipedia_order(read_order()), rounds, schedule))
     except Exception as exc:  # The order of play is extra; the last known times stay.
         print(f"::warning::Order of play not updated: {exc}", file=sys.stderr)
-    times = [known[k] for k in sorted(known)]
     outcome = write_feed(args.output, rounds, source=source, times=times)
     finished = sum(m["status"] == "finished" for r in rounds for m in r)
     print(f"Parsed {source}: {finished} of 127 matches finished, {len(times)} start times, feed {outcome}.")

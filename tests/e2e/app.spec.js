@@ -177,6 +177,52 @@ test("calendar export creates an iCalendar file", async ({ page }) => {
   expect(starts.filter(stamp => stamp < "20261212T204000Z")).toEqual([]);
 });
 
+const withTimes = times => JSON.stringify({ ...JSON.parse(FEED), times });
+
+test("a match-free day shows the next round without invented start times", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T12:00:00+01:00"));
+  await page.goto("/#heute");
+  await expect(page.locator("#todayTitle")).toHaveText("Heute ist spielfrei");
+  await expect(page.locator(".spotlight-when")).toHaveText("27. bis 29. Dezember, Uhrzeit offen");
+  await expect(page.locator("#todayList .session-head")).toContainText("27. bis 29. Dezember");
+  await expect(page.locator("#todayList .match")).toHaveCount(16);
+  await expect(page.locator("#todayList time, .spotlight time")).toHaveCount(0);
+});
+
+test("the schedule groups matches without a start time under their round", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill({
+    contentType: "application/json", body: withTimes([{ round: 3, slot: 9, date: "2026-12-27", time: "13:45" }]),
+  }));
+  await page.goto("/#spielplan");
+  await page.locator("#roundFilter").selectOption("3");
+  await expect(page.locator("#planList .day-title")).toHaveText(["Sonntag, 27. Dezember", "27. bis 29. Dezember"]);
+  await expect(page.locator("#planList .day").first().locator(".match")).toHaveCount(1);
+  await expect(page.locator("#planList .day").last().locator(".session-head")).toContainText("Uhrzeit offen");
+  await expect(page.locator("#planList .day").last().locator(".match")).toHaveCount(15);
+  await page.locator("#roundFilter").selectOption("5");
+  await expect(page.locator("#planList .day-title")).toHaveText("Freitag, 1. Januar");
+});
+
+test("the bracket names the period while the next start time is open", async ({ page }) => {
+  await page.goto("/#turnier");
+  await page.locator("#roundSwitch [data-round='2']").click();
+  await expect(page.locator("#bracketList .pair-next").first()).toHaveText("Die Sieger treffen zwischen dem 27. und 29. Dezember in der 3. Runde aufeinander. Die Uhrzeit ist noch offen.");
+  await page.locator("#roundSwitch [data-round='4']").click();
+  await expect(page.locator("#bracketList .pair-next").first()).toHaveText("Die Sieger treffen am 1. Januar im Viertelfinale aufeinander. Die Uhrzeit ist noch offen.");
+  await expect(page.locator("#bracketLead")).toContainText("Gespielt vom 29. Dezember bis 30. Dezember.");
+});
+
+test("calendar export leaves out matches without a start time", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-24T12:00:00+01:00"));
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Luke Littler"])));
+  await page.goto("/#meine");
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Kalenderdatei laden" }).click();
+  const text = await (await (await download).createReadStream()).toArray().then(chunks => Buffer.concat(chunks).toString("utf8"));
+  // Only the final has a fixed slot before the order of play is out.
+  expect([...text.matchAll(/^DTSTART:(\d{8}T\d{6}Z)/gm)].map(m => m[1])).toEqual(["20270103T201500Z"]);
+});
+
 test("keeps working when the results feed fails", async ({ page }) => {
   await page.route("**/data/results.json", route => route.fulfill({ status: 500, body: "kaputt" }));
   await page.goto("/#spielplan");
