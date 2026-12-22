@@ -714,12 +714,13 @@ function bindEvents() {
   $('#roundFilter').addEventListener('change', event => { ui.round = event.target.value; applySearch(); });
   $('#planSearchToggle').addEventListener('click', () => {
     const open = $('#planSearch').hidden;
+    const { day } = ui;
     showSearch(open);
     if (open) $('#search').focus({ preventScroll: true });
-    else if (ui.query || ui.round !== 'all') {
+    if (!open && (ui.query || ui.round !== 'all')) {
       resetSearch();
       applySearch();
-    }
+    } else jumpToDay(day); // the bar changed its height
   });
   $('#planMine').addEventListener('click', () => {
     const { day } = ui;

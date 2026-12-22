@@ -155,14 +155,15 @@ main:focus { outline: none; }
   background: var(--paper); border-bottom: 1px solid var(--line);
 }
 .plan-head { display: flex; align-items: center; gap: 8px; padding: 0 0 10px 4px; }
-.plan-head h2 { flex: 1; font: 700 2.1rem/1 var(--display); letter-spacing: -.005em; }
+.plan-head h2 { flex: 1 0 auto; font: 700 2.1rem/1 var(--display); letter-spacing: -.005em; }
 .plan-head h2:focus { outline: none; }
 .plan-mine {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 1 auto;
   min-height: 44px; padding: 0 14px;
   border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); font-size: .875rem; font-weight: 600; white-space: nowrap;
+  background: var(--surface); font-size: .875rem; font-weight: 600; line-height: 1.15; text-align: left;
 }
+.plan-mine .icon { flex: none; }
 .plan-mine .icon { color: var(--green); }
 .plan-mine[aria-pressed="true"], .plan-bar .icon-button[aria-expanded="true"] { background: var(--green-soft); border-color: var(--green); }
 
@@ -535,6 +536,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
   main { padding-inline: 10px; }
   .plan-bar, .day-strip { margin-inline: -10px; padding-inline: 10px; }
   .plan-head { gap: 6px; }
+  .plan-head h2 { font-size: 1.9rem; }
   .plan-mine { padding: 0 10px; }
   .match { grid-template-columns: 3.1rem minmax(0, 1fr) auto; column-gap: 8px; padding-inline: 10px; }
   .match-when time { font-size: 1.3rem; }
