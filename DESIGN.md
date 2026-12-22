@@ -45,6 +45,7 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 
 - Text always names the state; color only supports it.
 - Confirmed players and results come from the feed. Possible opponents read "X oder Y" or "Sieger vom <date>, <time> Uhr".
+- From round three on, a match without a published start time shows the days its round still has free and "Uhrzeit offen", never the planned slot from `schedule.json`. It is left out of the calendar export, and the next round names it "Sieger aus dem Achtelfinale".
 - Times are scheduled start times in Europe/Berlin and may slip.
 - The results line names the last Darts1 check. Older than 90 minutes, it says the automatic check is stuck; a failed refresh says so and keeps the last results.
 

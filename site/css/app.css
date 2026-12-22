@@ -183,7 +183,7 @@ main:focus { outline: none; }
 .spotlight-sub { margin: 16px 2px 0; font: 600 1rem/1.2 var(--display); letter-spacing: .02em; color: #c9d1cc; }
 .spotlight-more { margin: 4px 2px 4px; padding: 0; list-style: none; font-size: .9375rem; color: #e3e8e5; }
 .spotlight-more li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid #2c3431; }
-.spotlight-more time { flex: none; width: 6.6rem; font: 600 1.05rem/1.35 var(--display); color: #c9d1cc; }
+.spotlight-more time, .spotlight-more b { flex: none; width: 6.6rem; font: 600 1.05rem/1.35 var(--display); color: #c9d1cc; }
 .spotlight.is-empty { padding-bottom: 16px; }
 .spotlight.is-empty p { margin-top: 6px; color: #e3e8e5; }
 
@@ -222,8 +222,10 @@ main:focus { outline: none; }
 
 .match-when { grid-area: when; display: flex; flex-direction: column; justify-content: center; }
 .match-when time { font: 700 1.45rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.match-when b { font: 600 1.15rem/1 var(--display); color: var(--muted); }
+.spotlight .match-when b { color: #c9d1cc; }
 .match-when span:empty { display: none; }
-.match-when span { white-space: nowrap; margin-top: 3px; font-size: .75rem; line-height: 1.2; color: var(--muted); }
+.match-when > span { white-space: pre; margin-top: 3px; font-size: .75rem; line-height: 1.2; color: var(--muted); }
 
 .match-board { grid-area: board; display: grid; align-content: center; max-width: 27rem; }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; align-items: stretch; min-height: 34px; }

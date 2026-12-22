@@ -46,6 +46,38 @@ class OrderOfPlayTests(unittest.TestCase):
         self.assertNotIn(("2026-12-20", "22:15"), found.values())
         self.assertIn(("2026-12-21", "13:45"), found.values())
 
+    def test_mixed_day_keeps_the_known_third_round_matches(self):
+        # 29.12.: four third-round matches, then two last-16 matches whose players are not known yet.
+        rounds = json.loads(json.dumps(ROUNDS))
+        order = []
+        for i in range(4):
+            a, b = f"Heim H{i}", f"Gast G{i}"
+            rounds[2][15 - i].update(a=a, b=b)
+            order.append((a, b))
+        found = refresh_results.match_times([("2026-12-29", order + [None, None])], rounds, SCHEDULE)
+        self.assertEqual([(t["slot"], t["time"]) for t in found],
+                         [(12, "20:15"), (13, "16:45"), (14, "15:15"), (15, "13:45")])
+
+    def test_match_listed_outside_its_rounds_days_is_ignored(self):
+        rounds = json.loads(json.dumps(ROUNDS))
+        rounds[2][0].update(a="Heim H", b="Gast G")
+        order = [("2026-12-30", [("Heim H", "Gast G")] + [None] * 5)]
+        self.assertEqual(refresh_results.match_times(order, rounds, SCHEDULE), [])
+
+    def test_rows_without_players_keep_their_place_in_the_day(self):
+        row = "\n|-\n| '''{}''' || 3 || {} ||  || {}"
+        flag = "{{{{PDCFlag|{}|avg=}}}}".format
+        text = ("==Schedule==\ntitle=Sunday, 27 December 2026}}" + row.format(97, "", "")
+                + row.format(98, flag("Luke Littler"), flag("Gerwyn Price")) + "\n==Draw==")
+        self.assertEqual(refresh_results.extract_wikipedia_order(text),
+                         [("2026-12-27", [None, ("Luke Littler", "Gerwyn Price")])])
+
+    def test_new_times_replace_whatever_held_their_slot(self):
+        old = [{"round": 3, "slot": 0, "date": "2026-12-27", "time": "13:45"},
+               {"round": 3, "slot": 1, "date": "2026-12-27", "time": "15:15"}]
+        new = [{"round": 3, "slot": 2, "date": "2026-12-27", "time": "13:45"}]
+        self.assertEqual(refresh_results.merge_times(old, new), [old[1], new[0]])
+
     def test_missing_section_raises(self):
         with self.assertRaises(ValueError):
             refresh_results.extract_wikipedia_order("no schedule here")

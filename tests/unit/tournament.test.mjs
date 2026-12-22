@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  createTournament, currentRound, favoriteRelevance, playerPath, possiblePlayers, sideLabel, startsAt, surname,
+  createTournament, currentRound, daySpan, favoriteRelevance, mayPlayOn, playerPath, possiblePlayers, sideLabel, startsAt, surname,
 } from '../../site/js/tournament.js';
 
 const schedule = JSON.parse(readFileSync(new URL('../../site/data/schedule.json', import.meta.url)));
@@ -44,7 +44,9 @@ test('finished first-round matches send their winner into round two', () => {
 test('deeper rounds name the feeding match instead of a long list', () => {
   const t = createTournament(schedule, results);
   const final = t.grid[6][0];
-  assert.match(sideLabel(final, 0), /^Sieger vom 2\.1\., 20:45 Uhr$/);
+  assert.equal(sideLabel(final, 0), 'Sieger aus dem Halbfinale'); // the semi-final's start time is not known yet
+  const timed = createTournament(schedule, { ...results, times: [{ round: 6, slot: 0, date: '2027-01-02', time: '20:45' }] });
+  assert.equal(sideLabel(timed.grid[6][0], 0), 'Sieger vom 2.1., 20:45 Uhr');
   assert.equal(possiblePlayers(final, 0).length, 61); // 64 in the top half minus Kist, Morris and Fidler
 });
 
@@ -93,4 +95,48 @@ test('start times from the order of play override the planned slot times', () =>
   assert.deepEqual([opener.a, opener.b, opener.time], ['Cor Dekker', 'Ian White', '13:45']);
   const broken = { ...feed, times: [{ round: 2, slot: 0, date: 'morgen', time: '22:15' }] };
   assert.equal(createTournament(schedule, broken).grid[1][0].time, '22:15'); // invalid entry ignored, schedule value stays
+});
+
+const planned = (round, slots) => schedule.matches.filter(m => m.round === round && slots.includes(m.slot))
+  .map(({ slot, date, time }) => ({ round, slot, date, time }));
+const upTo = (round, count) => planned(round, [...Array(count).keys()]);
+
+test('from round three on a start time is open until the order of play names it', () => {
+  const t = createTournament(schedule, results);
+  assert.ok(t.grid.slice(0, 2).flat().every(m => !m.timeOpen && m.date && m.time));
+  const third = t.grid[2][0];
+  assert.deepEqual([third.timeOpen, third.date, third.time], [true, null, null]);
+  assert.deepEqual(third.days, ['2026-12-27', '2026-12-28', '2026-12-29']);
+  assert.equal(third.start.toISOString(), '2026-12-29T19:15:00.000Z'); // last free slot, so it never counts as over too early
+  const quarter = t.grid[4][0];
+  assert.deepEqual([quarter.timeOpen, quarter.date, quarter.time], [true, '2027-01-01', null]); // the whole round is on one day
+  const final = t.grid[6][0];
+  assert.deepEqual([final.timeOpen, final.date, final.time], [false, '2027-01-03', '21:15']); // one match, one slot
+});
+
+test('published times narrow down the days left for the other matches', () => {
+  const t = createTournament(schedule, { ...results, times: upTo(3, 12) });
+  assert.deepEqual([t.grid[2][0].timeOpen, t.grid[2][0].time], [false, '13:45']);
+  assert.deepEqual([t.grid[2][15].timeOpen, t.grid[2][15].date], [true, '2026-12-29']);
+  const last = createTournament(schedule, { ...results, times: upTo(3, 15) }).grid[2][15];
+  assert.deepEqual([last.timeOpen, last.date, last.time], [false, '2026-12-29', '20:15']); // only one slot is left
+});
+
+test('a match with an open time may be played on every day still free', () => {
+  const t = createTournament(schedule, { ...results, times: upTo(3, 6) });
+  assert.equal(mayPlayOn(t.grid[2][0], '2026-12-27'), true);
+  assert.equal(mayPlayOn(t.grid[2][8], '2026-12-27'), false);
+  assert.equal(mayPlayOn(t.grid[2][8], '2026-12-29'), true);
+  assert.equal(mayPlayOn(t.grid[3][0], '2026-12-28'), false);
+});
+
+test('all days of the tournament stay known while times are open', () => {
+  assert.equal(createTournament(schedule, null).days.length, 20);
+});
+
+test('day spans read naturally', () => {
+  assert.equal(daySpan(['2026-12-29']), '29. Dezember');
+  assert.equal(daySpan(['2026-12-29', '2026-12-30']), '29. und 30. Dezember');
+  assert.equal(daySpan(['2026-12-27', '2026-12-28', '2026-12-29']), '27. bis 29. Dezember');
+  assert.equal(daySpan(['2026-12-30', '2027-01-01']), '30. Dezember und 1. Januar');
 });
