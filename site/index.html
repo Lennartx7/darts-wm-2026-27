@@ -52,48 +52,45 @@
     </section>
 
     <section class="view" id="view-spielplan" aria-labelledby="planTitle" hidden>
-      <header class="view-head">
-        <h2 id="planTitle" tabindex="-1">Spielplan</h2>
-        <p>Alle Spiele vom 11. Dezember bis zum Finale am 3. Januar. Die Zeiten sind deutsche Ortszeit.</p>
+      <header class="plan-bar" id="planBar">
+        <div class="plan-head">
+          <h2 id="planTitle" tabindex="-1">Spielplan</h2>
+          <button type="button" class="plan-mine" id="planMine" aria-pressed="false"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>Meine Spieler</button>
+          <button type="button" class="icon-button" id="planSearchToggle" aria-expanded="false" aria-controls="planSearch" aria-label="Suche und Rundenwahl" title="Suche und Rundenwahl"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        </div>
+        <div class="toolbar" id="planSearch" hidden>
+          <label class="field field-search">
+            <span class="vh">Spieler suchen</span>
+            <input id="search" type="search" placeholder="Spieler suchen" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field">
+            <span class="vh">Runde</span>
+            <select id="roundFilter"><option value="all">Alle Runden</option></select>
+          </label>
+        </div>
+        <div class="day-strip" id="dayStrip" role="group" aria-label="Tag wählen"></div>
       </header>
-      <div class="toolbar">
-        <label class="field field-search">
-          <span class="vh">Spieler suchen</span>
-          <input id="search" type="search" placeholder="Spieler suchen" autocomplete="off" spellcheck="false">
-        </label>
-        <label class="field">
-          <span class="vh">Runde</span>
-          <select id="roundFilter"><option value="all">Alle Runden</option></select>
-        </label>
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Spiele filtern">
-        <button type="button" data-filter="all" aria-pressed="true">Alle</button>
-        <button type="button" data-filter="favorites" aria-pressed="false">Meine Spieler</button>
-        <button type="button" data-filter="highlights" aria-pressed="false">Highlights</button>
-        <button type="button" data-filter="open" aria-pressed="false">Noch offen</button>
-      </div>
-      <p class="count" id="planCount" aria-live="polite"></p>
+      <p class="vh" id="planCount" aria-live="polite"></p>
       <div id="planList"></div>
     </section>
 
     <section class="view" id="view-turnier" aria-labelledby="bracketHeading" hidden>
       <header class="view-head">
         <h2 id="bracketHeading" tabindex="-1">Turnierbaum</h2>
-        <p>Die Paarungen ergeben sich aus den Ergebnissen. Wer gewinnt, rückt automatisch in die nächste Runde.</p>
       </header>
-      <div class="round-switch" id="roundSwitch" role="group" aria-label="Runde wählen"></div>
-      <div class="round-head">
-        <h3 id="bracketTitle"></h3>
-        <p id="bracketLead"></p>
+      <div class="tree-tabs" id="treeTabs" role="group" aria-label="Teil des Turnierbaums wählen"></div>
+      <div class="tree-layout">
+        <div class="tree" id="tree"></div>
+        <section class="way" id="way" aria-label="Weg ins Finale" aria-live="polite"></section>
       </div>
-      <div id="bracketList"></div>
+      <p class="note tree-note">Der Baum beginnt mit der 3. Runde. Die Ergebnisse davor stehen im <a href="#spielplan">Spielplan</a>.</p>
       <section class="panel" aria-labelledby="formatTitle">
         <h3 id="formatTitle">Spielmodus je Runde</h3>
         <table class="format-table">
           <thead><tr><th scope="col">Runde</th><th scope="col">Termine</th><th scope="col">Sets</th></tr></thead>
           <tbody id="formatTable"></tbody>
         </table>
-        <p class="note">Ab der 3. Runde erscheint eine Uhrzeit erst, wenn die Reihenfolge der Spiele veröffentlicht ist. Anwurfzeiten verschieben sich, wenn ein Spiel davor länger dauert.</p>
+        <p class="note">Alle Zeiten sind deutsche Ortszeit. Ab der 3. Runde erscheint eine Uhrzeit erst, wenn die Reihenfolge der Spiele veröffentlicht ist. Anwurfzeiten verschieben sich, wenn ein Spiel davor länger dauert.</p>
       </section>
     </section>
 

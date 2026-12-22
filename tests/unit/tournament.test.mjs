@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  createTournament, currentRound, daySpan, favoriteRelevance, mayPlayOn, playerPath, possiblePlayers, sideLabel, startsAt, surname,
+  createTournament, currentRound, daySpan, favoriteRelevance, mayPlayOn, playerPath, possiblePlayers, sideLabel, slotPlayers, startsAt, surname, wayToFinal,
 } from '../../site/js/tournament.js';
 
 const schedule = JSON.parse(readFileSync(new URL('../../site/data/schedule.json', import.meta.url)));
@@ -139,4 +139,44 @@ test('day spans read naturally', () => {
   assert.equal(daySpan(['2026-12-29', '2026-12-30']), '29. und 30. Dezember');
   assert.equal(daySpan(['2026-12-27', '2026-12-28', '2026-12-29']), '27. bis 29. Dezember');
   assert.equal(daySpan(['2026-12-30', '2027-01-01']), '30. Dezember und 1. Januar');
+});
+
+// Littler's part of the bracket up to the quarter-final, played to the end.
+const LATE = feedWith([
+  [2, 0, { a: 'Luke Littler', b: 'Adam Sevada', status: 'finished', sa: 3, sb: 0, winner: 'Luke Littler' }],
+  [2, 1, { a: 'Scott Williams', b: 'Joe Cullen', status: 'finished', sa: 3, sb: 1, winner: 'Scott Williams' }],
+  [3, 0, { a: 'Luke Littler', b: 'Scott Williams', status: 'finished', sa: 2, sb: 4, winner: 'Scott Williams' }],
+]);
+
+test('seeds come from the schedule', () => {
+  const t = createTournament(schedule, results);
+  assert.equal(t.seeds.get('Luke Littler'), 1);
+  assert.equal(t.seeds.get('Joe Cullen'), 32);
+  assert.equal(t.seeds.get('Christian Kist'), undefined);
+});
+
+test('a bracket slot lists everyone who can still hold it, best seed first', () => {
+  const t = createTournament(schedule, results);
+  assert.deepEqual(slotPlayers(t, 3, 0), ['Luke Littler', 'Maik Kuivenhoven', 'Adam Sevada']);
+  assert.equal(slotPlayers(t, 6, 0)[0], 'Luke Littler');
+  assert.equal(slotPlayers(t, 8, 0).length, 124); // the champion's slot: 128 minus four finished matches
+  const late = createTournament(schedule, LATE);
+  assert.deepEqual(slotPlayers(late, 3, 0), ['Luke Littler']);
+  assert.deepEqual(slotPlayers(late, 4, 0), ['Scott Williams']);
+});
+
+test('the way to the final names the possible opponents of every round from round three on', () => {
+  const t = createTournament(schedule, results);
+  const way = wayToFinal(t, 'Luke Littler');
+  assert.deepEqual(way.map(step => step.match.round), [3, 4, 5, 6, 7]);
+  assert.ok(way[0].opponents.includes('Joe Cullen'));
+  assert.ok(!way.some(step => step.opponents.includes('Luke Littler')));
+  assert.equal(way[4].opponents[0], 'Gian van Veen');
+});
+
+test('the way to the final stops at a defeat', () => {
+  const late = createTournament(schedule, LATE);
+  assert.deepEqual(wayToFinal(late, 'Luke Littler').map(step => [step.match.round, step.opponents]), [[3, ['Scott Williams']]]);
+  assert.equal(wayToFinal(late, 'Scott Williams').length, 5);
+  assert.deepEqual(wayToFinal(late, 'Christian Kist'), []);
 });

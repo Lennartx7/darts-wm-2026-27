@@ -15,6 +15,15 @@ def entry(round_, slot, date, time):
     return {"round": round_, "slot": slot, "date": date, "time": time}
 
 
+class CheckScheduleTests(unittest.TestCase):
+    def test_two_seeds_who_could_meet_in_round_two_are_rejected(self):
+        schedule = refresh_results.load_schedule()
+        check_integrity.check_schedule(schedule)
+        schedule["seeds"] = [*schedule["seeds"][:-1], "Christian Kist"]  # Littler's first opponent
+        with self.assertRaises(SystemExit):
+            check_integrity.check_schedule(schedule)
+
+
 class CheckTimesTests(unittest.TestCase):
     def assertRejected(self, *times):
         with self.assertRaises(SystemExit):

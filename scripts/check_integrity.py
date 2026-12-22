@@ -69,6 +69,11 @@ def check_schedule(schedule: dict) -> dict[tuple[int, int], dict]:
     unknown = sorted(set(schedule["defaultFavorites"]) - set(players))
     if unknown:
         fail(f"Default favorites missing from the schedule: {unknown}")
+    # The draw spreads the 32 seeds so that no two can meet before round three.
+    seeds = schedule["seeds"]
+    eighths = [set(players[i:i + 4]) for i in range(0, 128, 4)]
+    if len(seeds) != 32 or any(len(four & set(seeds)) != 1 for four in eighths):
+        fail("Expected 32 seeds, one in every group of four first-round players.")
     for match in matches:
         note = match.get("note", "")
         if "–" in note or "—" in note:

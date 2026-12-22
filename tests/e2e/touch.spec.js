@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { playedUntil } from "../helpers/late-feed.mjs";
 
 const FEED = readFileSync(path.join(__dirname, "../fixtures/results-2026-12-12.json"), "utf8");
 const feedRoute = route => route.fulfill({ contentType: "application/json", body: FEED });
@@ -68,10 +69,16 @@ test("touch targets are at least 44 px high", async ({ page }) => {
     ["first player", row.locator(".player-link").first()],
     ["second player", row.locator(".player-link").last()],
     ["seen", row.locator(".seen-toggle")],
-    ["filter", page.locator("#filters button").first()],
+    ["my players", page.locator("#planMine")],
+    ["day", page.locator("#dayStrip [aria-pressed='true']")],
   ]) expect(await height(locator), name).toBeGreaterThanOrEqual(43.5);
+  await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: JSON.stringify(playedUntil(JSON.parse(FEED), 2)) }));
+  await page.reload();
   await page.goto("/#turnier");
-  expect(await height(page.locator("#roundSwitch button").first()), "round").toBeGreaterThanOrEqual(43.5);
+  for (const [name, selector] of [["quarter", "#treeTabs button"], ["first name", '[data-slot="3-0"]'], ["second name", '[data-slot="3-1"]'], ["profile", ".way-profile"]]) {
+    if (name === "quarter" && !(await page.locator("#treeTabs").isVisible())) continue; // a laptop shows all quarters
+    expect(await height(page.locator(selector).first()), name).toBeGreaterThanOrEqual(43.5);
+  }
   await page.goto("/#meine");
   expect(await height(page.locator("#favoriteChips .chip").first()), "chip").toBeGreaterThanOrEqual(43.5);
 });
@@ -94,9 +101,21 @@ test("every view remembers its scroll position", async ({ page }) => {
   await page.goBack();
   await expect(page.locator("#view-spielplan")).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(3000);
-  // Tapping the current tab goes back to the top, as in native apps.
+  await expect(page.locator("#dayStrip [aria-pressed='true']")).toBeInViewport();
+  // A refresh leaves a strip alone that someone is swiping.
+  await page.evaluate(() => { document.querySelector("#dayStrip").scrollLeft = 0; document.querySelector("#refreshResults").click(); });
+  await expect(page.locator("#toast")).toContainText("Ergebnisse sind aktuell.");
+  expect(await page.evaluate(() => document.querySelector("#dayStrip").scrollLeft)).toBe(0);
+  // Tapping the current tab goes back to where the view opens: here to today.
   await page.evaluate(() => document.querySelector(".bottombar [data-nav='spielplan'], .tabs [data-nav='spielplan']").click());
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("#dayStrip [aria-pressed='true']")).toHaveAccessibleName("Samstag, 12. Dezember");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(2000);
+  // The next day the schedule opens at that day instead of the old place.
+  await page.clock.setFixedTime(new Date("2026-12-13T10:00:00+01:00"));
+  await page.evaluate(() => { location.hash = "#heute"; });
+  await expect(page.locator("#view-heute")).toBeVisible();
+  await page.evaluate(() => { location.hash = "#spielplan"; });
+  await expect(page.locator("#dayStrip [aria-pressed='true']")).toHaveAccessibleName("Sonntag, 13. Dezember");
   await expect(nav("spielplan")).toHaveAttribute("aria-current", "page");
 });
 

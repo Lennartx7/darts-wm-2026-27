@@ -101,7 +101,8 @@ export function createTournament(schedule, results) {
   const matches = grid.flat().sort((x, y) => x.start - y.start || x.round - y.round || x.slot - y.slot);
   const players = grid[0].flatMap(m => [m.a, m.b]);
   const days = [...new Set(schedule.matches.map(m => m.date))].sort();
-  return { rounds, grid, matches, players, days, results: feed.length ? results : null };
+  const seeds = new Map((schedule.seeds || []).map((name, index) => [name, index + 1]));
+  return { rounds, grid, matches, players, seeds, days, results: feed.length ? results : null };
 }
 
 // Players who can still reach this side of the match.
@@ -185,6 +186,29 @@ export function playerPath(tournament, name) {
   const last = path[path.length - 1];
   const champion = last.status === 'finished' && last.winner === name && !last.next;
   return { matches: path, state: champion ? 'champion' : 'in' };
+}
+
+const bySeed = (tournament, names) => [...names].sort((x, y) => (tournament.seeds.get(x) ?? 99) - (tournament.seeds.get(y) ?? 99));
+
+// Everyone who can still stand in this slot of a round, best seed first. The round after the final is the champion's.
+export function slotPlayers(tournament, round, slot) {
+  const { grid } = tournament;
+  if (round <= grid.length) return bySeed(tournament, possiblePlayers(grid[round - 1][slot >> 1], slot % 2));
+  const final = grid[grid.length - 1][0];
+  return final.winner ? [final.winner] : bySeed(tournament, [...possiblePlayers(final, 0), ...possiblePlayers(final, 1)]);
+}
+
+// The player's matches from round three to the final with all possible opponents, up to a defeat.
+export function wayToFinal(tournament, name) {
+  const way = [];
+  let match = tournament.grid[0].find(m => m.a === name || m.b === name);
+  while (match) {
+    const other = possiblePlayers(match, 0).includes(name) ? 1 : 0;
+    if (match.round >= 3) way.push({ match, opponents: bySeed(tournament, possiblePlayers(match, other)) });
+    if (match.status === 'finished' && match.winner !== name) break;
+    match = match.next;
+  }
+  return way;
 }
 
 export function currentRound(tournament, now = new Date()) {
