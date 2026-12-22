@@ -4,6 +4,7 @@ import {
   matchSearchText, mayPlayOn, playerPath, possiblePlayers, scoreFor, session, sideLabel,
 } from './tournament.js';
 import { buildCalendar } from './ics.js';
+import { swipeToClose } from './sheet.js';
 
 const KEYS = {
   favorites: 'darts-wm-2027-favorites-v1',
@@ -13,6 +14,8 @@ const VIEWS = ['heute', 'spielplan', 'turnier', 'meine'];
 const RESULTS_INTERVAL = 2 * 60e3;
 // The refresh chain checks Darts1 (Wikipedia as fallback) every five minutes and rewrites the feed at least hourly.
 const STALE_AFTER = 90 * 60e3;
+// How long the first visit waits for the results before it shows the bare schedule.
+const FIRST_RESULTS_WAIT = 2500;
 
 const store = {
   read(key, fallback) {
@@ -44,6 +47,15 @@ const ui = { view: 'heute', filter: 'all', query: '', round: 'all', bracketRound
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
+
+// Rewrites a list only when its markup changed, so an unchanged refresh never replaces what a finger is on.
+const painted = new WeakMap();
+function paint(selector, html) {
+  const el = $(selector);
+  if (painted.get(el) === html) return;
+  painted.set(el, html);
+  el.innerHTML = html;
+}
 
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -211,8 +223,8 @@ function renderToday(now = new Date()) {
   const list = shownDay ? tournament.matches.filter(m => mayPlayOn(m, shownDay)) : [final];
   $('#todayTitle').textContent = heading;
   $('#todayLead').textContent = lead;
-  $('#todaySpotlight').innerHTML = spotlight;
-  $('#todayList').innerHTML = groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join('');
+  paint('#todaySpotlight', spotlight);
+  paint('#todayList', groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join(''));
 }
 
 function planMatches() {
@@ -237,9 +249,9 @@ function renderPlan() {
     else byDay.set(id, { id, days: group.days, groups: [group] });
   }
   $('#planCount').textContent = list.length === 1 ? '1 Spiel' : `${list.length} Spiele`;
-  $('#planList').innerHTML = byDay.size
+  paint('#planList', byDay.size
     ? [...byDay.values()].map(day => `<section class="day" aria-labelledby="${day.id}"><h3 class="day-title" id="${day.id}">${esc(dayTitle(day.days))}</h3>${day.groups.map(g => sessionBlock(g, { withDate: false })).join('')}</section>`).join('')
-    : `<div class="empty"><p>Keine Spiele passen zu deiner Auswahl.</p><button type="button" class="button" data-reset-filters>Filter zurücksetzen</button></div>`;
+    : `<div class="empty"><p>Keine Spiele passen zu deiner Auswahl.</p><button type="button" class="button" data-reset-filters>Filter zurücksetzen</button></div>`);
 }
 
 function meeting(next) {
@@ -260,12 +272,12 @@ function renderBracket() {
 
   const pairs = [];
   for (let i = 0; i < list.length; i += 2) pairs.push(list.slice(i, i + 2));
-  $('#bracketList').innerHTML = pairs.map(pair => {
+  paint('#bracketList', pairs.map(pair => {
     const next = pair[0].next;
     const meets = next ? `<p class="pair-next">${esc(meeting(next))}</p>` : '';
     const champion = !next && pair[0].winner ? `<p class="pair-next is-champion">${esc(pair[0].winner)} ist Weltmeister.</p>` : '';
     return `<div class="pair">${pair.map(m => matchRow(m, { context: 'date' })).join('')}${meets}${champion}</div>`;
-  }).join('');
+  }).join(''));
 }
 
 function renderMine() {
@@ -302,7 +314,8 @@ function renderDataStatus() {
   const wiki = /wikipedia\.org/.test(results?.source || '');
   const source = wiki ? 'Wikipedia, da Darts1 gerade nicht lesbar ist,' : 'Darts1,';
   let text;
-  if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
+  if (feedInfo.state === 'loading' && results) text = `Stand: ${when}. Neue Ergebnisse werden geladen.`;
+  else if (feedInfo.state === 'loading') text = 'Ergebnisse werden geladen.';
   else if (feedInfo.state === 'error' && !results) text = 'Die Ergebnisse sind gerade nicht erreichbar. Der Spielplan funktioniert trotzdem.';
   else if (feedInfo.state === 'error') text = `Neuer Abruf gerade nicht möglich. Angezeigt wird der Stand von ${source} geprüft ${when}.`;
   else if (feedInfo.state === 'cache') text = `Offline. Angezeigt wird der gespeicherte Stand von ${source} zuletzt geprüft ${when}.`;
@@ -340,7 +353,10 @@ function render() {
   if (open.open && open.dataset.name) renderPlayer(open.dataset.name);
 }
 
+const scrollPositions = {};
+
 function setView(view, { focus = false } = {}) {
+  scrollPositions[ui.view] = window.scrollY;
   ui.view = VIEWS.includes(view) ? view : 'heute';
   VIEWS.forEach(name => { $(`#view-${name}`).hidden = name !== ui.view; });
   $$('[data-nav]').forEach(link => {
@@ -349,7 +365,7 @@ function setView(view, { focus = false } = {}) {
   });
   render();
   if (focus) $(`#view-${ui.view} h2`).focus({ preventScroll: true });
-  window.scrollTo({ top: 0 });
+  window.scrollTo({ top: scrollPositions[ui.view] ?? 0 });
 }
 
 /* ---------- player sheet ---------- */
@@ -459,6 +475,16 @@ async function loadResults({ manual = false } = {}) {
   if (manual) toast(feedInfo.state === 'error' ? 'Ergebnisse gerade nicht erreichbar.' : 'Ergebnisse sind aktuell.');
 }
 
+// The service worker keeps the last feed it loaded.
+async function lastResults() {
+  try {
+    const data = await (await caches.match('data/results.json'))?.json();
+    return data?.status === 'ok' && Array.isArray(data.rounds) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 async function loadSchedule() {
   const response = await fetch('data/schedule.json');
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -497,7 +523,11 @@ function exportCalendar() {
 function bindEvents() {
   window.addEventListener('hashchange', () => setView(location.hash.slice(1), { focus: true }));
 
+  // iOS only applies :active styles once the page listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
   document.addEventListener('click', event => {
+    if (event.target.closest(`a[href="#${ui.view}"]`)) window.scrollTo({ top: 0 });
     const player = event.target.closest('[data-player]');
     if (player) {
       openPlayer(player.dataset.player);
@@ -558,6 +588,7 @@ function bindEvents() {
   const dialog = $('#player');
   $('#playerClose').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  swipeToClose(dialog);
   $('#playerFavorite').addEventListener('click', () => {
     const name = dialog.dataset.name;
     const wasFavorite = favorites.includes(name);
@@ -639,13 +670,17 @@ async function start() {
     $('#view-heute').hidden = true;
     return;
   }
-  tournament = createTournament(schedule, null);
+  results = await lastResults();
+  tournament = createTournament(schedule, results);
   loadPersonal();
   fillRoundControls();
   bindEvents();
+  history.scrollRestoration = 'manual';
+  const loading = loadResults();
+  if (!results) await Promise.race([loading, new Promise(resolve => setTimeout(resolve, FIRST_RESULTS_WAIT))]);
   setView(location.hash.slice(1));
   document.body.classList.remove('is-loading');
-  await loadResults();
+  await loading;
   registerServiceWorker();
 }
 

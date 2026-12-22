@@ -36,7 +36,11 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 
 - Touch targets at least 44 x 44 px; inputs at least 16 px text.
 - Visible `:focus-visible` everywhere; every icon-only control has an accessible name.
-- The player profile is a native `<dialog>` with `showModal()`, Escape closes it and focus returns to the trigger.
+- Small controls reach 44 px through an invisible `::after` tap area instead of a taller row.
+- `:hover` rules live in one block for devices that can hover; every control also has an `:active` state. Press feedback changes color at once, without motion.
+- The player profile is a native `<dialog>` with `showModal()`, Escape closes it and focus returns to the trigger. Below 720 px it can also be swiped down (`site/js/sheet.js`).
+- The app starts with the last results the service worker kept and only rewrites a list when its content changed.
+- Each view keeps its scroll position; tapping the current tab goes to the top.
 - Status messages use `aria-live="polite"`; the toast offers an undo where an action replaces data.
 - `prefers-reduced-motion` turns off transitions.
 - Safe-area insets keep the bottom bar clear of the home indicator.
