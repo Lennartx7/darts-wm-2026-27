@@ -44,7 +44,7 @@ let feedInfo = { state: 'loading', fetchedAt: null };
 let favorites = [];
 let marks = {};
 let installPrompt = null;
-const ui = { view: 'heute', mine: false, query: '', round: 'all', day: null, part: null, way: null, editor: false, editorQuery: '' };
+const ui = { view: 'heute', mine: false, query: '', round: 'all', day: null, part: null, way: null, editor: false, editorQuery: '', treeQuery: '' };
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -337,7 +337,11 @@ function shortName(name) {
 }
 
 const seeded = name => tournament.seeds.has(name) ? `${shortName(name)} (${tournament.seeds.get(name)})` : shortName(name);
-const quarterLeader = quarter => slotPlayers(tournament, TREE_FROM + 3, quarter)[0];
+const quarterPlayers = quarter => slotPlayers(tournament, TREE_FROM + 3, quarter);
+const quarterLeader = quarter => quarterPlayers(quarter)[0];
+const partName = part => part === FINALS ? 'Halbfinale und Finale' : `${part + 1}. Viertel`;
+// The player's place in the first column, or -1 when he went out before the tree begins.
+const firstSlot = name => Array.from({ length: 32 }, (_, slot) => slot).findIndex(slot => slotPlayers(tournament, TREE_FROM, slot).includes(name));
 
 function treeSlot(part, round, slot) {
   const names = slotPlayers(tournament, round, slot);
@@ -368,7 +372,7 @@ function treeSlot(part, round, slot) {
   } else if (round === TREE_FROM) {
     content = text('noch offen');
   } else if (round === TREE_FROM + 3 && part === FINALS) {
-    content = text(`Viertel ${esc(shortName(names[0]))}`);
+    content = text(partName(slot));
   } else {
     content = '<span class="vh">noch offen</span>';
   }
@@ -385,7 +389,8 @@ function treePart(part) {
     const slots = Array.from({ length: size >> step }, (_, i) => treeSlot(part, round, (start >> step) + i));
     columns.push(`<div class="tree-col"><h3>${esc(tournament.rounds[round - 1]?.name ?? 'Weltmeister')}</h3><ol>${slots.join('')}</ol></div>`);
   }
-  return `<section class="tree-part${part === FINALS ? ' is-finals' : ''}" data-part="${part}" aria-label="${esc(part === FINALS ? 'Halbfinale und Finale' : `Viertel ${quarterLeader(part)}`)}">${columns.join('')}</section>`;
+  const note = columns[0].includes('is-pair') ? '<p class="note tree-pairs">Zwei Namen auf einem Platz spielen noch gegeneinander.</p>' : '';
+  return `<section class="tree-part${part === FINALS ? ' is-finals' : ''}" data-part="${part}" aria-label="${partName(part)}"><p class="tree-title" aria-hidden="true">${partName(part)}</p>${columns.join('')}${note}</section>`;
 }
 
 function wayStep({ match, opponents }) {
@@ -393,6 +398,49 @@ function wayStep({ match, opponents }) {
   let text = opponents.length > 2 ? `${seeded(opponents[0])} oder ${opponents.length - 1} weitere` : opponents.map(seeded).join(' oder ');
   if (score) text = `${score.own}:${score.other} gegen ${text}${match.status === 'live' ? ', läuft gerade' : ''}`;
   return `<div><dt>${esc(match.roundName)}</dt><dd>${esc(text)}</dd></div>`;
+}
+
+// A player in the tree leads to his slot, anyone else to his profile.
+function treeTarget(name) {
+  const slot = firstSlot(name);
+  return slot < 0
+    ? { attribute: `data-player="${esc(name)}"`, place: `${IN_ROUND[playerPath(tournament, name).lostIn?.round]} ausgeschieden` }
+    : { attribute: `data-jump="${esc(name)}"`, place: partName(slot >> 3) };
+}
+
+function renderTreeSearch() {
+  const query = foldText(ui.treeQuery.trim());
+  $('#treeResults').hidden = !query;
+  $('#treeFavorites').hidden = Boolean(query) || !favorites.length;
+  if (!query) return;
+  const names = [...tournament.players].sort((x, y) => x.localeCompare(y, 'de')).filter(name => foldText(name).includes(query));
+  paint('#treeResults', names.map(name => {
+    const { attribute, place } = treeTarget(name);
+    return `<button type="button" ${attribute}>${esc(name)} <span>${esc(place)}</span></button>`;
+  }).join('') || '<p role="status">Kein Spieler mit diesem Namen.</p>');
+}
+
+function renderTreeFavorites() {
+  const chips = favorites.map(name => ({ name, label: shortName(name), out: firstSlot(name) < 0 }))
+    .sort((x, y) => x.out - y.out || x.label.localeCompare(y.label, 'de'));
+  paint('#treeFavorites', chips.map(({ name, label, out }) => {
+    const { attribute, place } = treeTarget(name);
+    return `<button type="button" class="chip${out ? ' is-out' : ''}" ${attribute}>${esc(label)}${out ? `<span class="vh">, ${esc(place)}</span>` : ''}</button>`;
+  }).join(''));
+  for (const chip of $$('#treeFavorites [data-jump]')) chip.setAttribute('aria-pressed', String(chip.dataset.jump === ui.way));
+}
+
+function jumpToPlayer(name) {
+  const slot = firstSlot(name);
+  if (slot < 0) return;
+  ui.way = name;
+  ui.part = slot >> 3;
+  ui.treeQuery = '';
+  $('#treeSearch').value = '';
+  renderBracket();
+  const place = $(`[data-slot="${TREE_FROM}-${slot}"]`);
+  place.focus({ preventScroll: true });
+  place.scrollIntoView({ block: 'nearest' });
 }
 
 function renderBracket() {
@@ -404,8 +452,13 @@ function renderBracket() {
     renderBracket();
     return;
   }
-  const names = [0, 1, 2, 3].map(quarter => shortName(quarterLeader(quarter)));
-  paint('#treeTabs', [...names, 'Finale'].map((name, part) => `<button type="button" data-part="${part}" aria-pressed="false">${esc(name)}</button>`).join(''));
+  // The best seed left and the best favorite, or else the next seed, tell the quarters apart.
+  const tabs = [0, 1, 2, 3].map(quarter => {
+    const [leader, ...others] = quarterPlayers(quarter);
+    const second = others.find(name => favorites.includes(name)) ?? others[0];
+    return [partName(quarter), shortName(leader), ...(second ? [shortName(second)] : [])];
+  });
+  paint('#treeTabs', [...tabs, ['Finale', 'und', 'Halbfinale']].map(([title, ...lines], part) => `<button type="button" data-part="${part}" aria-pressed="false">${esc(title)} ${lines.map(line => `<span>${esc(line)}</span>`).join(' ')}</button>`).join(''));
   for (const button of $('#treeTabs').children) button.setAttribute('aria-pressed', String(Number(button.dataset.part) === ui.part));
   paint('#tree', [0, 1, 2, 3, FINALS].map(treePart).join(''));
   $$('.tree-part').forEach(part => part.classList.toggle('is-shown', Number(part.dataset.part) === ui.part));
@@ -417,6 +470,8 @@ function renderBracket() {
     html = `<header><h3>${esc(ui.way)}: ${esc(title)}</h3><button type="button" class="way-profile" data-player="${esc(ui.way)}">Profil<span class="vh"> von ${esc(ui.way)}</span></button></header><dl>${steps.map(wayStep).join('')}</dl>`;
   }
   paint('#way', html);
+  renderTreeFavorites();
+  renderTreeSearch();
 }
 
 /* ---------- my players ---------- */
@@ -466,7 +521,7 @@ function renderDataStatus() {
   if (el.textContent !== text) el.textContent = text;
 }
 
-const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-slot], [data-reset-filters]';
+const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-slot], [data-jump], [data-reset-filters]';
 
 // Lists are rebuilt with innerHTML; put keyboard focus back on the same control in the new markup.
 // The same match can sit in the spotlight and in the list, so the n-th control with the same data wins.
@@ -474,8 +529,8 @@ function keepFocus(update) {
   const active = document.activeElement;
   const scope = $(`#view-${ui.view}`);
   if (!scope.contains(active) || !active.matches(FOCUSABLE_IN_LIST)) return update();
-  const { seen, player, slot } = active.dataset;
-  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : slot ? `[data-slot="${CSS.escape(slot)}"]` : '[data-reset-filters]';
+  const { seen, player, slot, jump } = active.dataset;
+  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : slot ? `[data-slot="${CSS.escape(slot)}"]` : jump ? `[data-jump="${CSS.escape(jump)}"]` : '[data-reset-filters]';
   const index = [...scope.querySelectorAll(selector)].indexOf(active);
   update();
   if (!active.isConnected) scope.querySelectorAll(selector)[index]?.focus({ preventScroll: true });
@@ -696,6 +751,11 @@ function bindEvents() {
       jumpToDay(day.dataset.day);
       return;
     }
+    const jump = event.target.closest('[data-jump]');
+    if (jump) {
+      jumpToPlayer(jump.dataset.jump);
+      return;
+    }
     const way = event.target.closest('[data-way]');
     if (way) {
       ui.way = way.dataset.way;
@@ -731,6 +791,12 @@ function bindEvents() {
   window.addEventListener('scroll', followScroll, { passive: true });
   new ResizeObserver(() => document.documentElement.style.setProperty('--plan-bar', `${planBarHeight()}px`)).observe($('#planBar'));
 
+  $('#treeSearch').addEventListener('input', event => { ui.treeQuery = event.target.value; renderTreeSearch(); });
+  $('#treeSearch').addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault(); // or the same key press would also tap the slot that gets the focus
+    $('#treeResults:not([hidden]) button')?.click();
+  });
   $('#treeTabs').addEventListener('click', event => {
     const button = event.target.closest('[data-part]');
     if (!button) return;

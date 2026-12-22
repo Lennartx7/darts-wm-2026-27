@@ -316,18 +316,48 @@ main:focus { outline: none; }
 
 /* ---------- bracket ---------- */
 
-#view-turnier .view-head { padding-bottom: 14px; }
+#view-turnier .view-head { padding-bottom: 12px; }
+.tree-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.tree-head .field-search { flex: 1 1 130px; max-width: 280px; }
+
+/* Favorites scroll sideways on a phone and wrap where there is room. */
+.tree-favorites {
+  position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  margin: 0 -16px; padding: 2px 16px 12px;
+}
+.tree-favorites[hidden] { display: none; }
+.tree-favorites::-webkit-scrollbar { display: none; }
+.tree-favorites .chip { flex: none; }
+.tree-favorites .chip[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
+.tree-favorites .is-out { background: transparent; color: var(--muted); }
+
+.tree-results {
+  max-height: 276px; margin-bottom: 12px; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.tree-results button {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; align-content: center; gap: 0 12px;
+  width: 100%; min-height: 46px; padding: 6px 14px; border: 0; background: none; text-align: left; font-weight: 600;
+}
+.tree-results button + button { border-top: 1px solid var(--line); }
+.tree-results button:focus-visible { outline-offset: -3px; }
+.tree-results span { flex: none; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.tree-results p { padding: 12px 14px; color: var(--muted); }
 
 .tree-tabs {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, auto); gap: 2px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
   padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
 }
 .tree-tabs button {
-  min-height: 44px; padding: 0 2px; border: 0; border-radius: 9px; background: transparent;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font: 700 1rem/1 var(--display); color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-width: 0; min-height: 44px; padding: 8px 1px 7px; border: 0; border-radius: 9px; background: transparent;
+  white-space: nowrap; font: 700 1.0625rem/1.1 var(--display); color: var(--ink);
 }
+.tree-tabs span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .875rem; font-weight: 500; color: var(--muted); }
 .tree-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tree-tabs button[aria-pressed="true"] span { color: #c9d1cc; }
+.tree-pairs { grid-column: 1 / -1; margin-top: 10px; }
+.tree-title { display: none; grid-column: 1 / -1; margin-bottom: 6px; font: 700 1.35rem/1.15 var(--display); }
 
 .tree-part { display: none; margin-top: 14px; grid-template-columns: 34fr 23fr 22fr 21fr; }
 .tree-part.is-finals { grid-template-columns: 38fr 32fr 30fr; }
@@ -339,9 +369,9 @@ main:focus { outline: none; }
 /* A slot is a name on a line. --y is the line's height within the slot: at the bottom in the
    first column, then always halfway between the two lines that lead to it. */
 .slot { --y: 100%; --stroke: 2px; position: relative; color: #a9b1ad; }
-.tree-col:nth-child(2) .slot { --y: 75%; }
-.tree-col:nth-child(3) .slot { --y: 62.5%; }
-.tree-col:nth-child(4) .slot { --y: 56.25%; }
+.tree-col:nth-of-type(2) .slot { --y: 75%; }
+.tree-col:nth-of-type(3) .slot { --y: 62.5%; }
+.tree-col:nth-of-type(4) .slot { --y: 56.25%; }
 .slot::before, .slot::after { content: ""; position: absolute; background: currentColor; }
 .slot::before { left: 0; right: 0; top: calc(var(--y) - var(--stroke) / 2); height: var(--stroke); }
 .slot::after { right: calc(var(--stroke) / -2); top: calc(var(--y) - var(--stroke) / 2); width: var(--stroke); height: calc(50% + var(--stroke)); }
@@ -354,10 +384,11 @@ main:focus { outline: none; }
   display: flex; align-items: flex-end; gap: 4px; height: 44px; padding: 0 0 4px;
   border: 0; background: none; text-align: left;
   font: 600 1.0625rem/1.05 var(--display); color: var(--ink);
+  scroll-margin: 12px 0 calc(var(--bar) + 12px);
 }
-.tree-col:nth-child(n+2) .slot-name { left: 6px; right: 4px; font-size: .9375rem; }
+.tree-col:nth-of-type(n+2) .slot-name { left: 6px; right: 4px; font-size: .9375rem; }
 /* From the second column on there is room for a second line: "van / Duijvenbode". */
-.tree-col:nth-child(n+2) .slot-name > span:first-child { white-space: normal; }
+.tree-col:nth-of-type(n+2) .slot-name > span:first-child { white-space: normal; }
 .slot-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slot-name .icon { flex: none; width: 13px; height: 13px; margin-bottom: 2px; color: var(--green); }
 span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted); }
@@ -377,7 +408,6 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
 .way dt { font: 600 1rem/1.3 var(--display); color: #c9d1cc; }
 .way dd { margin: 0; }
 .way > p { padding-top: 6px; font-size: .9375rem; color: #e3e8e5; }
-.tree-note { margin: 12px 4px 0; }
 
 /* ---------- panels ---------- */
 
@@ -481,7 +511,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
   .player-link:hover { text-decoration-color: currentColor; }
   .chip:hover, .plan-mine:hover { border-color: var(--green); }
   .day-strip button:not(:disabled):hover { border-color: var(--ink); }
-  .tree-tabs button:not([aria-pressed="true"]):hover { color: var(--ink); }
+  .tree-tabs button:not([aria-pressed="true"]):hover, .tree-results button:hover { background: var(--paper); }
   button.slot-name:hover { text-decoration: underline; text-underline-offset: 3px; }
   /* A mouse without a horizontal wheel needs the scrollbar. */
   .day-strip { scrollbar-width: thin; }
@@ -490,7 +520,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
 }
 
 .button:active { background: #2a312e; }
-.button-quiet:active, .button[aria-pressed="true"]:active, .icon-button:active, .plan-mine:active, .day-strip button:active, .tree-tabs button:active { background: var(--line); }
+.button-quiet:active, .button[aria-pressed="true"]:active, .icon-button:active, .plan-mine:active, .day-strip button:active, .tree-tabs button:active, .tree-results button:active { background: var(--line); }
 .day-strip button[aria-pressed="true"]:active, .tree-tabs button[aria-pressed="true"]:active { background: #2a312e; }
 .slot-name:active, .way-profile:active { text-decoration: underline; }
 .seen-toggle:active, .chip:active { border-color: var(--green); }
@@ -506,6 +536,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
   .side-sets { font-size: 1.6rem; }
   .sheet { margin: auto; border-radius: 20px; }
   .plan-bar, .day-strip { margin-inline: -24px; padding-inline: 24px; }
+  .tree-favorites { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; }
 }
 
 @media (min-width: 960px) {
@@ -524,6 +555,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
   }
   .tree { display: contents; }
   .tree-part { display: grid; }
+  .tree-title { display: block; }
   .tree-part.is-finals { grid-area: 3 / 1; }
   .way { grid-area: 3 / 2; align-self: center; }
 }
@@ -535,16 +567,18 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
 
 @media (max-width: 380px) {
   main { padding-inline: 10px; }
-  .plan-bar, .day-strip { margin-inline: -10px; padding-inline: 10px; }
+  .plan-bar, .day-strip, .tree-favorites { margin-inline: -10px; padding-inline: 10px; }
   .plan-head { gap: 6px; }
   .plan-head h2 { font-size: 1.9rem; }
   .plan-mine { padding: 0 10px; }
   .match { grid-template-columns: 3.1rem minmax(0, 1fr) auto; column-gap: 8px; padding-inline: 10px; }
   .match-when time { font-size: 1.3rem; }
   .side { grid-template-columns: minmax(0, 1fr) 2.2rem; }
+  .tree-tabs { padding: 2px; gap: 0; }
   .tree-tabs button { font-size: .9375rem; }
+  .tree-tabs span { font-size: .8125rem; }
   .tree-col h3 { font-size: .8125rem; }
-  .slot-name, .tree-col:nth-child(n+2) .slot-name { font-size: .875rem; }
+  .slot-name, .tree-col:nth-of-type(n+2) .slot-name { font-size: .875rem; }
 }
 
 /* A phone held sideways has no room for a fixed bar. */

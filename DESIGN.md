@@ -31,7 +31,7 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 - A match row reads: time and round, players (favorites marked with a star), set strip. Open matches hide the strip.
 - Only "Live" gets a badge. Finished matches show the score and the winner in bold; no "Beendet" labels.
 - The schedule keeps one bar at the top of the page: title, "Meine Spieler", search (closed by default) and the day strip. One card per day, the round under each time, no highlight notes. It opens at the next match day.
-- The bracket starts at round three and draws names on lines. Below 960 px it shows one quarter or the finals, above that the whole tree. `.slot` in `app.css` places every line through `--y`; there are no positions in JavaScript.
+- The bracket starts at round three and draws names on lines. Below 960 px it shows one quarter or the finals, above that the whole tree. Quarters are numbered, with two players below the number to tell them apart. Search and favorites above the tree jump to a player's slot; a player who went out earlier leads to the profile. `.slot` in `app.css` places every line through `--y`; there are no positions in JavaScript.
 - No side stripes, nested cards, gradients or glass effects. Space and type carry hierarchy.
 
 ## Interaction

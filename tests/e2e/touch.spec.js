@@ -75,7 +75,7 @@ test("touch targets are at least 44 px high", async ({ page }) => {
   await page.route("**/data/results.json", route => route.fulfill({ contentType: "application/json", body: JSON.stringify(playedUntil(JSON.parse(FEED), 2)) }));
   await page.reload();
   await page.goto("/#turnier");
-  for (const [name, selector] of [["quarter", "#treeTabs button"], ["first name", '[data-slot="3-0"]'], ["second name", '[data-slot="3-1"]'], ["profile", ".way-profile"]]) {
+  for (const [name, selector] of [["quarter", "#treeTabs button"], ["first name", '[data-slot="3-0"]'], ["second name", '[data-slot="3-1"]'], ["profile", ".way-profile"], ["favorite", "#treeFavorites button"]]) {
     if (name === "quarter" && !(await page.locator("#treeTabs").isVisible())) continue; // a laptop shows all quarters
     expect(await height(page.locator(selector).first()), name).toBeGreaterThanOrEqual(43.5);
   }
