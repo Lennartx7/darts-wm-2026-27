@@ -353,7 +353,7 @@ main:focus { outline: none; }
   min-width: 0; min-height: 44px; padding: 8px 1px 7px; border: 0; border-radius: 9px; background: transparent;
   white-space: nowrap; font: 700 1.0625rem/1.1 var(--display); color: var(--ink);
 }
-.tree-tabs span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .875rem; font-weight: 500; color: var(--muted); }
+.tree-tabs span { max-width: 100%; margin-bottom: -3px; padding-bottom: 3px; overflow: hidden; text-overflow: ellipsis; font-size: .875rem; font-weight: 500; color: var(--muted); }
 .tree-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .tree-tabs button[aria-pressed="true"] span { color: #c9d1cc; }
 .tree-pairs { grid-column: 1 / -1; margin-top: 10px; }
@@ -389,11 +389,12 @@ main:focus { outline: none; }
 .tree-col:nth-of-type(n+2) .slot-name { left: 6px; right: 4px; font-size: .9375rem; }
 /* From the second column on there is room for a second line: "van / Duijvenbode". */
 .tree-col:nth-of-type(n+2) .slot-name > span:first-child { white-space: normal; }
-.slot-name > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The padding keeps the clip from cutting off descenders. */
+.slot-name > span:first-child { min-width: 0; margin-bottom: -3px; padding-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slot-name .icon { flex: none; width: 13px; height: 13px; margin-bottom: 2px; color: var(--green); }
 span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted); }
 .is-pair .slot-name { font-size: .9375rem; }
-.is-pair .slot-name > span > span:not(.vh) { display: block; overflow: hidden; text-overflow: ellipsis; }
+.is-pair .slot-name > span > span:not(.vh) { display: block; margin-bottom: -3px; padding-bottom: 3px; overflow: hidden; text-overflow: ellipsis; }
 .is-way .slot-name, .is-pair .is-chosen { font-weight: 700; color: var(--green); }
 .is-way.is-pair .slot-name { font-weight: 600; color: var(--muted); }
 .slot-sets { flex: none; margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
