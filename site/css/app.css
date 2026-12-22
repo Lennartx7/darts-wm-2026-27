@@ -187,7 +187,8 @@ main:focus { outline: none; }
 
 /* Tall enough for the first day to reach the bar, so a short result never moves the search field. */
 #planList { min-height: calc(100dvh - 140px); }
-html:has(#view-spielplan:not([hidden])) { scroll-padding: calc(var(--plan-bar, 0px) + 52px) 0 var(--bar); }
+/* Keyboard focus stays clear of the bars. On the rows, not as scroll padding: that would also push the search field in the bar. */
+#planList button { scroll-margin: calc(var(--plan-bar, 0px) + 52px) 0 var(--bar); }
 
 /* ---------- data bar ---------- */
 

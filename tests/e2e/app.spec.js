@@ -87,8 +87,9 @@ test("the schedule opens at today and jumps to a tapped day", async ({ page }) =
   await expect(page.locator("#dayStrip button")).toHaveCount(20);
   // Opening the search makes the bar taller; the day stays right below it.
   await page.getByRole("button", { name: "Suche und Rundenwahl" }).click();
-  await expect(pressed).toHaveAccessibleName("Samstag, 12. Dezember");
+  await page.waitForTimeout(300); // a browser may still scroll to the focused field
   expect(Math.abs(await gap("Heute, 12. Dezember"))).toBeLessThan(2);
+  await expect(pressed).toHaveAccessibleName("Samstag, 12. Dezember");
 
   await page.getByRole("button", { name: "Donnerstag, 17. Dezember" }).click();
   await expect(pressed).toHaveAccessibleName("Donnerstag, 17. Dezember");
