@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
 import {
   berlinDay, createTournament, currentRound, daySpan, favoriteRelevance, foldText, isConfirmed,
-  matchSearchText, mayPlayOn, playerPath, possiblePlayers, scoreFor, session, sideLabel,
+  matchSearchText, mayPlayOn, playerPath, possiblePlayers, scoreFor, session, sideLabel, slotPlayers, surname, wayToFinal,
 } from './tournament.js';
 import { buildCalendar } from './ics.js';
 import { swipeToClose } from './sheet.js';
@@ -44,7 +44,7 @@ let feedInfo = { state: 'loading', fetchedAt: null };
 let favorites = [];
 let marks = {};
 let installPrompt = null;
-const ui = { view: 'heute', filter: 'all', query: '', round: 'all', bracketRound: null, editor: false, editorQuery: '' };
+const ui = { view: 'heute', mine: false, query: '', round: 'all', day: null, part: null, way: null, editor: false, editorQuery: '' };
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -131,15 +131,15 @@ const canMarkSeen = match => match.status !== 'open' || match.start <= new Date(
 const shortSpan = match => match.date ? numericDay(match.date)
   : `${Number(match.days[0].slice(8))}. bis ${numericDay(match.days[match.days.length - 1])}`;
 
-function matchRow(match, { context = 'round' } = {}) {
+function matchRow(match, { context = 'round', notes = true } = {}) {
   const relevance = favoriteRelevance(match, favorites);
   const seen = isSeen(match);
   const classes = ['match', `is-${match.status}`];
   if (relevance) classes.push(`fav-${relevance}`);
   if (match.highlight) classes.push('is-highlight');
   const sub = context === 'date' ? shortSpan(match).replace('bis ', 'bis\n') : context === 'round' ? match.roundName : '';
-  const note = match.highlight && match.note ? `<p class="match-note"><span class="note-tag">Highlight</span> ${esc(match.note)}</p>` : '';
-  const possible = relevance === 'possible' ? '<p class="match-hint">Ein Favorit kann hier noch hinkommen.</p>' : '';
+  const note = notes && match.highlight && match.note ? `<p class="match-note"><span class="note-tag">Highlight</span> ${esc(match.note)}</p>` : '';
+  const possible = notes && relevance === 'possible' ? '<p class="match-hint">Ein Favorit kann hier noch hinkommen.</p>' : '';
   return `<article class="${classes.join(' ')}" data-id="${esc(match.id)}">
     <div class="match-when">${match.timeOpen ? '<b><span class="vh">Uhrzeit </span>offen</b>' : `<time datetime="${esc(`${match.date}T${match.time}+01:00`)}">${esc(match.time)}</time>`}<span>${esc(sub)}</span></div>
     <div class="match-board">${sideMarkup(match, 0)}${sideMarkup(match, 1)}</div>
@@ -228,58 +228,198 @@ function renderToday(now = new Date()) {
   paint('#todayList', groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join(''));
 }
 
+/* ---------- schedule ---------- */
+
 function planMatches() {
   const query = foldText(ui.query.trim());
   return tournament.matches.filter(m => {
     if (ui.round !== 'all' && String(m.round) !== ui.round) return false;
     if (query && !matchSearchText(m).includes(query)) return false;
-    if (ui.filter === 'favorites') return Boolean(favoriteRelevance(m, favorites));
-    if (ui.filter === 'highlights') return Boolean(m.highlight);
-    if (ui.filter === 'open') return m.status !== 'finished';
-    return true;
+    return !ui.mine || favoriteRelevance(m, favorites) === 'confirmed';
   });
 }
 
 function renderPlan() {
   const list = planMatches();
-  const groups = groupBySession(list);
-  const byDay = new Map();
-  for (const group of groups) {
-    const id = `day-${group.days.join('-')}`;
-    if (byDay.has(id)) byDay.get(id).groups.push(group);
-    else byDay.set(id, { id, days: group.days, groups: [group] });
+  const today = berlinDay(new Date());
+  const groups = new Map();
+  for (const match of list) {
+    const key = match.days.join(' ');
+    if (!groups.has(key)) groups.set(key, { key, days: match.days, matches: [] });
+    groups.get(key).matches.push(match);
   }
+  const title = days => days.length === 1 && days[0] === today ? `Heute, ${longDate(today)}` : dayTitle(days);
   $('#planCount').textContent = list.length === 1 ? '1 Spiel' : `${list.length} Spiele`;
-  paint('#planList', byDay.size
-    ? [...byDay.values()].map(day => `<section class="day" aria-labelledby="${day.id}"><h3 class="day-title" id="${day.id}">${esc(dayTitle(day.days))}</h3>${day.groups.map(g => sessionBlock(g, { withDate: false })).join('')}</section>`).join('')
+  paint('#planList', groups.size
+    ? [...groups.values()].map((group, index) => `<section class="day" data-days="${group.key}" aria-labelledby="day-${index}"><h3 class="day-title" id="day-${index}">${esc(title(group.days))}</h3><div class="session">${group.matches.map(m => matchRow(m, { notes: false })).join('')}</div></section>`).join('')
     : `<div class="empty"><p>Keine Spiele passen zu deiner Auswahl.</p><button type="button" class="button" data-reset-filters>Filter zurücksetzen</button></div>`);
+  paint('#dayStrip', tournament.days.map(day => {
+    const state = day === today ? ' class="is-today"' : day < today ? ' class="is-past"' : '';
+    const weekday = new Date(`${day}T12:00:00+01:00`).toLocaleDateString('de-DE', { weekday: 'short', timeZone: 'Europe/Berlin' }).replace('.', '');
+    return `<button type="button" data-day="${day}"${state} aria-pressed="false" ${list.some(m => mayPlayOn(m, day)) ? '' : 'disabled'}><span class="vh">${esc(dayName(day))}</span><span aria-hidden="true">${esc(weekday)}</span><b aria-hidden="true">${Number(day.slice(8))}</b></button>`;
+  }).join(''));
+  // A refresh in the background must not pull the strip away from a finger.
+  markDay(ui.day, { center: false });
 }
 
-function meeting(next) {
-  if (!next.timeOpen) return `Die Sieger treffen am ${shortDay(next.date)} um ${next.time} Uhr ${IN_ROUND[next.round]} aufeinander.`;
-  const when = next.date ? `am ${longDate(next.date)}` : `zwischen dem ${daySpan(next.days).replace(' bis ', ' und ')}`;
-  return `Die Sieger treffen ${when} ${IN_ROUND[next.round]} aufeinander. Die Uhrzeit ist noch offen.`;
+const nextMatchDay = () => tournament.days.find(day => day >= berlinDay(new Date())) ?? tournament.days[tournament.days.length - 1];
+
+function markDay(day, { center = true } = {}) {
+  ui.day = day;
+  const strip = $('#dayStrip');
+  for (const button of strip.children) button.setAttribute('aria-pressed', String(button.dataset.day === day));
+  const current = strip.querySelector('[aria-pressed="true"]');
+  if (current && center) strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+}
+
+const planBarHeight = () => {
+  const bar = $('#planBar');
+  return getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+};
+const daysOf = section => section.dataset.days.split(' ');
+
+// Where the last jump ended. A late section cannot reach the top of the page, so the tapped day stays marked until someone scrolls.
+let jumpedTo = -1;
+
+// Scrolls to the day, or to the next one that has matches in the current selection.
+function jumpToDay(day) {
+  const sections = $$('#planList .day');
+  const section = sections.find(s => daysOf(s).includes(day)) ?? sections.find(s => daysOf(s)[0] > day) ?? sections[sections.length - 1];
+  if (!section) return;
+  window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - planBarHeight() });
+  jumpedTo = window.scrollY;
+  markDay(daysOf(section).includes(day) ? day : daysOf(section)[0]);
+}
+
+function followScroll() {
+  if (ui.view !== 'spielplan' || Math.abs(window.scrollY - jumpedTo) < 2) return;
+  jumpedTo = -1;
+  const line = planBarHeight() + 60;
+  const sections = $$('#planList .day');
+  const section = sections.filter(s => s.getBoundingClientRect().top <= line).pop() ?? sections[0];
+  if (section && !daysOf(section).includes(ui.day)) markDay(daysOf(section)[0]);
+}
+
+// A search starts at the next match day, a chosen round at its first one.
+function applySearch() {
+  renderPlan();
+  jumpToDay(ui.round === 'all' ? nextMatchDay() : '');
+}
+
+function resetSearch() {
+  ui.query = '';
+  ui.round = 'all';
+  $('#search').value = '';
+  $('#roundFilter').value = 'all';
+}
+
+function showSearch(open) {
+  $('#planSearch').hidden = !open;
+  $('#planSearchToggle').setAttribute('aria-expanded', String(open));
+}
+
+function toggleMine(on) {
+  ui.mine = on;
+  $('#planMine').setAttribute('aria-pressed', String(on));
+}
+
+/* ---------- bracket ---------- */
+
+const TREE_FROM = 3;
+const FINALS = 4; // the part after the four quarters: semi-finals, final, champion
+
+// "Littler", or "M. Smith" when another player has the same surname, or the full name when the initial is taken too.
+function shortName(name) {
+  const last = surname(name);
+  const namesakes = tournament.players.filter(other => other !== name && surname(other) === last);
+  if (!namesakes.length) return last;
+  return namesakes.some(other => other[0] === name[0]) ? name : `${name[0]}. ${last}`;
+}
+
+const seeded = name => tournament.seeds.has(name) ? `${shortName(name)} (${tournament.seeds.get(name)})` : shortName(name);
+const quarterLeader = quarter => slotPlayers(tournament, TREE_FROM + 3, quarter)[0];
+
+function treeSlot(part, round, slot) {
+  const names = slotPlayers(tournament, round, slot);
+  const onWay = names.includes(ui.way);
+  const match = tournament.grid[round - 1]?.[slot >> 1];
+  const classes = ['slot'];
+  if (onWay) classes.push('is-way');
+  const button = (next, label) => `<button type="button" class="slot-name" data-slot="${round}-${slot}" data-way="${esc(next)}" aria-pressed="${onWay}">${label}</button>`;
+  const text = label => `<span class="slot-name">${label}</span>`;
+  let content;
+  if (names.length === 1) {
+    const [name] = names;
+    const star = favorites.includes(name) ? `${ICONS.star}<span class="vh">, Favorit</span>` : '';
+    if (match?.status === 'finished') classes.push(match.winner === name ? 'is-winner' : 'is-loser');
+    if (match?.status === 'live') classes.push('is-live');
+    const score = match && match.status !== 'open' ? scoreFor(match, name) : null;
+    const sets = score ? `<span class="slot-sets"><span class="vh">${match.status === 'live' ? ', läuft gerade, ' : ', '}</span>${esc(score.own)}<span class="vh"> ${score.own === 1 ? 'Satz' : 'Sätze'}</span></span>` : '';
+    // A long name and a score leave no room for the seed; the panel below names it.
+    const label = round > TREE_FROM || (score && shortName(name).length > 13) ? shortName(name) : seeded(name);
+    content = button(onWay ? '' : name, `<span>${esc(label)}</span>${round === TREE_FROM ? star : ''}${sets}`);
+  } else if (round === TREE_FROM && names.length === 2) {
+    // Each tap moves on: first player, second player, nobody.
+    const next = [...names, ''][names.indexOf(ui.way) + 1];
+    classes.push('is-pair');
+    content = button(next, `<span>${names.map(name => `<span${name === ui.way ? ' class="is-chosen"' : ''}>${esc(shortName(name))}</span>`).join('<span class="vh"> oder </span>')}</span>`);
+  } else if (onWay) {
+    content = button('', `<span><span class="vh">möglich: </span>${esc(shortName(ui.way))}</span>`);
+  } else if (round === TREE_FROM) {
+    content = text('noch offen');
+  } else if (round === TREE_FROM + 3 && part === FINALS) {
+    content = text(`Viertel ${esc(shortName(names[0]))}`);
+  } else {
+    content = '<span class="vh">noch offen</span>';
+  }
+  return `<li class="${classes.join(' ')}">${content}</li>`;
+}
+
+function treePart(part) {
+  const first = part === FINALS ? TREE_FROM + 3 : TREE_FROM;
+  const size = part === FINALS ? 4 : 8;
+  const start = part === FINALS ? 0 : part * 8;
+  const columns = [];
+  for (let step = 0; size >> step >= 1; step += 1) {
+    const round = first + step;
+    const slots = Array.from({ length: size >> step }, (_, i) => treeSlot(part, round, (start >> step) + i));
+    columns.push(`<div class="tree-col"><h3>${esc(tournament.rounds[round - 1]?.name ?? 'Weltmeister')}</h3><ol>${slots.join('')}</ol></div>`);
+  }
+  return `<section class="tree-part${part === FINALS ? ' is-finals' : ''}" data-part="${part}" aria-label="${esc(part === FINALS ? 'Halbfinale und Finale' : `Viertel ${quarterLeader(part)}`)}">${columns.join('')}</section>`;
+}
+
+function wayStep({ match, opponents }) {
+  const score = match.status === 'open' ? null : scoreFor(match, ui.way);
+  let text = opponents.length > 2 ? `${seeded(opponents[0])} oder ${opponents.length - 1} weitere` : opponents.map(seeded).join(' oder ');
+  if (score) text = `${score.own}:${score.other} gegen ${text}${match.status === 'live' ? ', läuft gerade' : ''}`;
+  return `<div><dt>${esc(match.roundName)}</dt><dd>${esc(text)}</dd></div>`;
 }
 
 function renderBracket() {
-  const roundNumber = ui.bracketRound ?? currentRound(tournament);
-  ui.bracketRound = roundNumber;
-  $$('#roundSwitch button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.round) === roundNumber)));
-  const round = tournament.rounds[roundNumber - 1];
-  const list = tournament.grid[roundNumber - 1];
-  const dates = round.days;
-  $('#bracketTitle').textContent = round.name;
-  $('#bracketLead').textContent = `${list.length === 1 ? 'Ein Spiel' : `${list.length} Spiele`}, Best of ${round.bestOf} Sets, ${round.wins} gewonnene Sätze zum Sieg. ${dates.length > 1 ? `Gespielt vom ${longDate(dates[0])} bis ${longDate(dates[dates.length - 1])}.` : `Gespielt am ${dayName(dates[0])}.`}`;
+  ui.part ??= currentRound(tournament) >= TREE_FROM + 3 ? FINALS : 0;
+  const steps = ui.way ? wayToFinal(tournament, ui.way) : [];
+  // Nobody chosen yet, or the chosen player lost before the tree begins.
+  if (ui.way === null || (ui.way && !steps.length)) {
+    ui.way = quarterLeader(ui.part === FINALS ? 0 : ui.part);
+    renderBracket();
+    return;
+  }
+  const names = [0, 1, 2, 3].map(quarter => shortName(quarterLeader(quarter)));
+  paint('#treeTabs', [...names, 'Finale'].map((name, part) => `<button type="button" data-part="${part}" aria-pressed="false">${esc(name)}</button>`).join(''));
+  for (const button of $('#treeTabs').children) button.setAttribute('aria-pressed', String(Number(button.dataset.part) === ui.part));
+  paint('#tree', [0, 1, 2, 3, FINALS].map(treePart).join(''));
+  $$('.tree-part').forEach(part => part.classList.toggle('is-shown', Number(part.dataset.part) === ui.part));
 
-  const pairs = [];
-  for (let i = 0; i < list.length; i += 2) pairs.push(list.slice(i, i + 2));
-  paint('#bracketList', pairs.map(pair => {
-    const next = pair[0].next;
-    const meets = next ? `<p class="pair-next">${esc(meeting(next))}</p>` : '';
-    const champion = !next && pair[0].winner ? `<p class="pair-next is-champion">${esc(pair[0].winner)} ist Weltmeister.</p>` : '';
-    return `<div class="pair">${pair.map(m => matchRow(m, { context: 'date' })).join('')}${meets}${champion}</div>`;
-  }).join(''));
+  let html = '<p>Tippe auf einen Namen, dann siehst du seinen Weg ins Finale und die möglichen Gegner.</p>';
+  if (ui.way) {
+    const path = playerPath(tournament, ui.way);
+    const title = { out: `${IN_ROUND[path.lostIn?.round]} ausgeschieden`, champion: 'Weltmeister 2027' }[path.state] ?? 'Weg ins Finale';
+    html = `<header><h3>${esc(ui.way)}: ${esc(title)}</h3><button type="button" class="way-profile" data-player="${esc(ui.way)}">Profil<span class="vh"> von ${esc(ui.way)}</span></button></header><dl>${steps.map(wayStep).join('')}</dl>`;
+  }
+  paint('#way', html);
 }
+
+/* ---------- my players ---------- */
 
 function renderMine() {
   $('#favoriteCount').textContent = favorites.length === 1 ? '1 Spieler ausgewählt' : `${favorites.length} Spieler ausgewählt`;
@@ -326,7 +466,7 @@ function renderDataStatus() {
   if (el.textContent !== text) el.textContent = text;
 }
 
-const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-reset-filters]';
+const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-slot], [data-reset-filters]';
 
 // Lists are rebuilt with innerHTML; put keyboard focus back on the same control in the new markup.
 // The same match can sit in the spotlight and in the list, so the n-th control with the same data wins.
@@ -334,8 +474,8 @@ function keepFocus(update) {
   const active = document.activeElement;
   const scope = $(`#view-${ui.view}`);
   if (!scope.contains(active) || !active.matches(FOCUSABLE_IN_LIST)) return update();
-  const { seen, player } = active.dataset;
-  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : '[data-reset-filters]';
+  const { seen, player, slot } = active.dataset;
+  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : slot ? `[data-slot="${CSS.escape(slot)}"]` : '[data-reset-filters]';
   const index = [...scope.querySelectorAll(selector)].indexOf(active);
   update();
   if (!active.isConnected) scope.querySelectorAll(selector)[index]?.focus({ preventScroll: true });
@@ -355,6 +495,13 @@ function render() {
 }
 
 const scrollPositions = {};
+let planOpenedOn = null;
+
+// The schedule opens at the next match day, every other view at the top.
+function goToStart() {
+  if (ui.view === 'spielplan') jumpToDay(nextMatchDay());
+  else window.scrollTo({ top: 0 });
+}
 
 function setView(view, { focus = false } = {}) {
   scrollPositions[ui.view] = window.scrollY;
@@ -366,7 +513,14 @@ function setView(view, { focus = false } = {}) {
   });
   render();
   if (focus) $(`#view-${ui.view} h2`).focus({ preventScroll: true });
-  window.scrollTo({ top: scrollPositions[ui.view] ?? 0 });
+  const today = berlinDay(new Date());
+  if (ui.view === 'spielplan' && planOpenedOn !== today) {
+    planOpenedOn = today;
+    goToStart();
+  } else {
+    window.scrollTo({ top: scrollPositions[ui.view] ?? 0 });
+    if (ui.view === 'spielplan') markDay(ui.day); // a hidden strip forgets its position
+  }
 }
 
 /* ---------- player sheet ---------- */
@@ -525,7 +679,7 @@ function bindEvents() {
   document.addEventListener('touchstart', () => {}, { passive: true });
 
   document.addEventListener('click', event => {
-    if (event.target.closest(`a[href="#${ui.view}"]`)) window.scrollTo({ top: 0 });
+    if (event.target.closest(`a[href="#${ui.view}"]`)) goToStart();
     const player = event.target.closest('[data-player]');
     if (player) {
       openPlayer(player.dataset.player);
@@ -537,28 +691,53 @@ function bindEvents() {
       render();
       return;
     }
+    const day = event.target.closest('[data-day]');
+    if (day) {
+      jumpToDay(day.dataset.day);
+      return;
+    }
+    const way = event.target.closest('[data-way]');
+    if (way) {
+      ui.way = way.dataset.way;
+      keepFocus(renderBracket);
+      return;
+    }
     if (event.target.closest('[data-reset-filters]')) {
-      ui.filter = 'all';
-      ui.query = '';
-      ui.round = 'all';
-      $('#search').value = '';
-      $('#roundFilter').value = 'all';
-      syncFilterChips();
-      renderPlan();
+      resetSearch();
+      showSearch(false);
+      toggleMine(false);
+      applySearch();
     }
   });
 
-  $('#search').addEventListener('input', event => { ui.query = event.target.value; renderPlan(); });
-  $('#roundFilter').addEventListener('change', event => { ui.round = event.target.value; renderPlan(); });
-  $$('#filters button').forEach(button => button.addEventListener('click', () => {
-    ui.filter = button.dataset.filter;
-    syncFilterChips();
+  $('#search').addEventListener('input', event => { ui.query = event.target.value; applySearch(); });
+  $('#roundFilter').addEventListener('change', event => { ui.round = event.target.value; applySearch(); });
+  $('#planSearchToggle').addEventListener('click', () => {
+    const open = $('#planSearch').hidden;
+    const { day } = ui;
+    showSearch(open);
+    if (open) $('#search').focus({ preventScroll: true });
+    if (!open && (ui.query || ui.round !== 'all')) {
+      resetSearch();
+      applySearch();
+    } else jumpToDay(day); // the bar changed its height
+  });
+  $('#planMine').addEventListener('click', () => {
+    const { day } = ui;
+    toggleMine(!ui.mine);
     renderPlan();
-  }));
-  $$('#roundSwitch button').forEach(button => button.addEventListener('click', () => {
-    ui.bracketRound = Number(button.dataset.round);
+    jumpToDay(day);
+  });
+  window.addEventListener('scroll', followScroll, { passive: true });
+  new ResizeObserver(() => document.documentElement.style.setProperty('--plan-bar', `${planBarHeight()}px`)).observe($('#planBar'));
+
+  $('#treeTabs').addEventListener('click', event => {
+    const button = event.target.closest('[data-part]');
+    if (!button) return;
+    ui.part = Number(button.dataset.part);
+    if (ui.part !== FINALS) ui.way = quarterLeader(ui.part);
     renderBracket();
-  }));
+  });
 
   $('#refreshResults').addEventListener('click', () => loadResults({ manual: true }));
   $('#editFavorites').addEventListener('click', () => {
@@ -621,14 +800,8 @@ function bindEvents() {
   setInterval(() => { if (document.visibilityState === 'visible' && ui.view === 'heute') keepFocus(renderToday); }, 60e3);
 }
 
-function syncFilterChips() {
-  $$('#filters button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === ui.filter)));
-}
-
 function fillRoundControls() {
   $('#roundFilter').insertAdjacentHTML('beforeend', schedule.rounds.map(r => `<option value="${r.round}">${esc(r.name)}</option>`).join(''));
-  const short = { 1: 'R1', 2: 'R2', 3: 'R3', 4: 'AF', 5: 'VF', 6: 'HF', 7: 'F' };
-  $('#roundSwitch').innerHTML = schedule.rounds.map(r => `<button type="button" data-round="${r.round}" aria-pressed="false"><span aria-hidden="true">${short[r.round]}</span><span class="vh">${esc(r.name)}</span></button>`).join('');
   $('#formatTable').innerHTML = schedule.rounds.map(r => {
     const dates = tournament.rounds[r.round - 1].days;
     const span = dates.length > 1 ? `${shortDay(dates[0])} bis ${shortDay(dates[dates.length - 1])}` : shortDay(dates[0]);

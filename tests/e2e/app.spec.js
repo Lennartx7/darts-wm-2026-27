@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { playedUntil } from "../helpers/late-feed.mjs";
 
 // Frozen feed: the live site/data/results.json changes with every refresh and would break the expected counts.
 const FEED = readFileSync(path.join(__dirname, "../fixtures/results-2026-12-12.json"), "utf8");
@@ -52,6 +53,10 @@ test("shows all 127 matches with finished results", async ({ page }) => {
 
 test("searches, filters by round and resets an empty result", async ({ page }) => {
   await page.goto("/#spielplan");
+  const toggle = page.getByRole("button", { name: "Suche und Rundenwahl" });
+  await expect(page.locator("#search")).toBeHidden();
+  await toggle.click();
+  await expect(page.locator("#search")).toBeFocused();
   await page.getByLabel("Spieler suchen").fill("sedlacek");
   await expect(page.locator("#planList .match")).toHaveCount(7); // first round plus every later round he can still reach
   await page.locator("#roundFilter").selectOption("1");
@@ -63,18 +68,60 @@ test("searches, filters by round and resets an empty result", async ({ page }) =
   await page.getByRole("button", { name: "Filter zurücksetzen" }).click();
   await expect(page.locator("#planList .match")).toHaveCount(127);
   await expect(page.locator("#roundFilter")).toHaveValue("all");
+
+  // Closing the search clears it, so no hidden filter shortens the list.
+  await toggle.click();
+  await page.getByLabel("Spieler suchen").fill("sedlacek");
+  await toggle.click();
+  await expect(page.locator("#search")).toBeHidden();
+  await expect(page.locator("#planList .match")).toHaveCount(127);
 });
 
-test("filter chips keep exactly one pressed state", async ({ page }) => {
+test("the schedule opens at today and jumps to a tapped day", async ({ page }) => {
   await page.goto("/#spielplan");
-  for (const [name, count] of [["Highlights", 19], ["Noch offen", 123], ["Alle", 127]]) {
-    await page.getByRole("button", { name, exact: true }).click();
-    await expect(page.locator("#filters [aria-pressed='true']")).toHaveText(name);
-    await expect(page.locator("#planList .match")).toHaveCount(count);
-  }
-  await page.getByRole("button", { name: "Meine Spieler", exact: true }).click();
-  const favoriteRows = await page.locator("#planList .match").count();
-  expect(favoriteRows).toBeGreaterThan(18);
+  const pressed = page.locator("#dayStrip [aria-pressed='true']");
+  // Distance between the bottom of the fixed bar and the heading of the day.
+  const gap = title => page.locator("#planList .day-title", { hasText: title }).evaluate(el => el.getBoundingClientRect().top - document.querySelector("#planBar").getBoundingClientRect().bottom);
+  await expect(pressed).toHaveAccessibleName("Samstag, 12. Dezember");
+  expect(Math.abs(await gap("Heute, 12. Dezember"))).toBeLessThan(2);
+  await expect(page.locator("#dayStrip button")).toHaveCount(20);
+  // Opening the search makes the bar taller; the day stays right below it.
+  await page.getByRole("button", { name: "Suche und Rundenwahl" }).click();
+  await page.waitForTimeout(300); // a browser may still scroll to the focused field
+  expect(Math.abs(await gap("Heute, 12. Dezember"))).toBeLessThan(2);
+  await expect(pressed).toHaveAccessibleName("Samstag, 12. Dezember");
+
+  await page.getByRole("button", { name: "Donnerstag, 17. Dezember" }).click();
+  await expect(pressed).toHaveAccessibleName("Donnerstag, 17. Dezember");
+  expect(Math.abs(await gap("Donnerstag, 17. Dezember"))).toBeLessThan(2);
+
+  // Matches of round three have no fixed day yet; each of its days leads to them and stays marked.
+  await page.getByRole("button", { name: "Montag, 28. Dezember" }).click();
+  await expect(pressed).toHaveAccessibleName("Montag, 28. Dezember");
+  expect(Math.abs(await gap("27. bis 29. Dezember"))).toBeLessThan(2);
+
+  await page.getByRole("button", { name: "Sonntag, 3. Januar" }).click();
+  await expect(page.locator("#planList .day").last()).toBeInViewport();
+  await page.waitForTimeout(100);
+  await expect(pressed).toHaveAccessibleName("Sonntag, 3. Januar");
+
+  // Scrolling by hand moves the mark along and keeps it in sight.
+  await page.locator("#planList .day-title", { hasText: "Dienstag, 15. Dezember" }).evaluate(el => window.scrollTo(0, el.parentElement.offsetTop + 200));
+  await expect(pressed).toHaveAccessibleName("Dienstag, 15. Dezember");
+  await expect(pressed).toBeInViewport();
+});
+
+test("only my players leaves days without them out", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Luke Littler"])));
+  await page.goto("/#spielplan");
+  const mine = page.locator("#planMine");
+  await mine.click();
+  await expect(mine).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#planList .match")).toHaveCount(2); // the first round and the next match; nothing he only might reach
+  await expect(page.locator("#dayStrip button:not(:disabled)")).toHaveCount(2);
+  await mine.click();
+  await expect(page.locator("#planList .match")).toHaveCount(127);
+  await expect(page.locator("#dayStrip button:disabled")).toHaveCount(0);
 });
 
 test("player sheet works with the keyboard and saves a favorite", async ({ page }) => {
@@ -107,17 +154,82 @@ test("player sheet shows the way through the bracket", async ({ page }) => {
   await expect(sheet).toContainText("Gegen Kuivenhoven oder Sevada");
 });
 
-test("bracket view shows advanced winners and open opponents", async ({ page }) => {
+const late = (round, last) => ({ contentType: "application/json", body: JSON.stringify(playedUntil(JSON.parse(FEED), round, last)) });
+const slot = (page, id) => page.locator(`[data-slot="${id}"]`);
+const parts = page => page.locator(".tree-part:visible");
+
+test("the bracket marks the way of a tapped player to the final", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill(late(2)));
   await page.goto("/#turnier");
-  await expect(page.locator("#roundSwitch [aria-pressed='true']")).toContainText("1. Runde");
-  await page.locator("#roundSwitch [data-round='2']").click();
-  await expect(page.locator("#bracketTitle")).toHaveText("2. Runde");
-  const first = page.locator("#bracketList .match").first();
-  await expect(first).toContainText("Luke Littler");
-  await expect(first).toContainText("Kuivenhoven oder Sevada");
-  await expect(page.locator("#bracketList .pair-next").first()).toContainText("in der 3. Runde");
-  await page.locator("#roundSwitch [data-round='7']").click();
-  await expect(page.locator("#bracketList .match")).toHaveCount(1);
+  await expect(slot(page, "3-0")).toHaveAttribute("aria-pressed", "true");
+  await expect(slot(page, "3-0")).toContainText("Littler (1)");
+  await expect(page.locator("#way h3")).toHaveText("Luke Littler: Weg ins Finale");
+  await expect(page.locator("#way dt")).toHaveText(["3. Runde", "Achtelfinale", "Viertelfinale", "Halbfinale", "Finale"]);
+  await expect(page.locator("#way dd").first()).toHaveText("Cullen (32)");
+  await expect(page.locator("#way dd").last()).toContainText("oder 15 weitere");
+
+  await slot(page, "3-1").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#way h3")).toHaveText("Joe Cullen: Weg ins Finale");
+  await expect(slot(page, "3-1")).toBeFocused();
+  await expect(slot(page, "4-0")).toHaveText("möglich: Cullen");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#way")).toContainText("Tippe auf einen Namen");
+  await expect(page.locator(".slot.is-way")).toHaveCount(0);
+
+  await slot(page, "3-0").click();
+  await page.locator("#way [data-player]").click();
+  await expect(page.getByRole("dialog", { name: "Luke Littler" })).toBeVisible();
+});
+
+test("the bracket switches between quarters on a phone and shows everything on a laptop", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/data/results.json", route => route.fulfill(late(2)));
+  await page.goto("/#turnier");
+  await expect(page.locator("#treeTabs button")).toHaveText(["Littler", "Humphries", "van Veen", "Price", "Finale"]);
+  await expect(parts(page)).toHaveCount(1);
+  await page.getByRole("button", { name: "van Veen", exact: true }).click();
+  await expect(parts(page)).toHaveAccessibleName("Viertel Gian van Veen");
+  await expect(page.locator("#way h3")).toHaveText("Gian van Veen: Weg ins Finale");
+  await page.getByRole("button", { name: "Finale", exact: true }).click();
+  await expect(parts(page).locator("h3")).toHaveText(["Halbfinale", "Finale", "Weltmeister"]);
+  await expect(parts(page)).toContainText("Viertel Littler");
+
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(parts(page)).toHaveCount(5);
+  await expect(page.locator("#treeTabs")).toBeHidden();
+});
+
+test("the bracket shows scores, live matches and where a player went out", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill(late(3, [{ round: 4, slot: 0, status: "live", sa: 2, sb: 1 }])));
+  await page.goto("/#turnier");
+  await expect(slot(page, "3-0")).toHaveText("Littler (1), Favorit, 4 Sätze");
+  await expect(slot(page, "4-0")).toHaveText("Littler, läuft gerade, 2 Sätze");
+  await expect(page.locator("#way dd").nth(1)).toContainText(/^2:1 gegen .*, läuft gerade$/);
+  await slot(page, "3-1").click();
+  await expect(page.locator("#way h3")).toHaveText("Joe Cullen: in der 3. Runde ausgeschieden");
+  await expect(page.locator("#way dd")).toHaveText(["0:4 gegen Littler (1)"]);
+});
+
+test("two possible players share a slot and can both be chosen", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill(late(1)));
+  await page.goto("/#turnier");
+  await expect(slot(page, "3-0")).toHaveText("Littler oder Kuivenhoven");
+  await expect(page.locator("#way h3")).toHaveText("Luke Littler: Weg ins Finale");
+  await slot(page, "3-0").click();
+  await expect(page.locator("#way h3")).toHaveText("Maik Kuivenhoven: Weg ins Finale");
+  await slot(page, "3-0").click();
+  await expect(page.locator("#way h3")).toHaveCount(0);
+});
+
+test("after the final the bracket opens with the champion", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-01-04T12:00:00+01:00"));
+  await page.route("**/data/results.json", route => route.fulfill(late(7)));
+  await page.goto("/#turnier");
+  await expect(slot(page, "8-0")).toHaveText("Littler");
+  await expect(page.locator("#way h3")).toHaveText("Luke Littler: Weltmeister 2027");
+  await page.goto("/#spielplan");
+  await expect(page.locator("#dayStrip [aria-pressed='true']")).toHaveAccessibleName("Sonntag, 3. Januar");
 });
 
 test("favorite editor saves at once and the reset can be undone", async ({ page }) => {
@@ -194,22 +306,14 @@ test("the schedule groups matches without a start time under their round", async
     contentType: "application/json", body: withTimes([{ round: 3, slot: 9, date: "2026-12-27", time: "13:45" }]),
   }));
   await page.goto("/#spielplan");
+  await page.getByRole("button", { name: "Suche und Rundenwahl" }).click();
   await page.locator("#roundFilter").selectOption("3");
   await expect(page.locator("#planList .day-title")).toHaveText(["Sonntag, 27. Dezember", "27. bis 29. Dezember"]);
   await expect(page.locator("#planList .day").first().locator(".match")).toHaveCount(1);
-  await expect(page.locator("#planList .day").last().locator(".session-head")).toContainText("Uhrzeit offen");
+  await expect(page.locator("#planList .day").last().locator(".match-when").first()).toContainText("Uhrzeit offen");
   await expect(page.locator("#planList .day").last().locator(".match")).toHaveCount(15);
   await page.locator("#roundFilter").selectOption("5");
   await expect(page.locator("#planList .day-title")).toHaveText("Freitag, 1. Januar");
-});
-
-test("the bracket names the period while the next start time is open", async ({ page }) => {
-  await page.goto("/#turnier");
-  await page.locator("#roundSwitch [data-round='2']").click();
-  await expect(page.locator("#bracketList .pair-next").first()).toHaveText("Die Sieger treffen zwischen dem 27. und 29. Dezember in der 3. Runde aufeinander. Die Uhrzeit ist noch offen.");
-  await page.locator("#roundSwitch [data-round='4']").click();
-  await expect(page.locator("#bracketList .pair-next").first()).toHaveText("Die Sieger treffen am 1. Januar im Viertelfinale aufeinander. Die Uhrzeit ist noch offen.");
-  await expect(page.locator("#bracketLead")).toContainText("Gespielt vom 29. Dezember bis 30. Dezember.");
 });
 
 test("calendar export leaves out matches without a start time", async ({ page }) => {
@@ -311,12 +415,16 @@ test("passes axe checks in every view and in the player sheet", async ({ page })
   for (const view of ["heute", "spielplan", "turnier", "meine"]) {
     await page.goto(`/#${view}`);
     await expect(page.locator(`#view-${view}`)).toBeVisible();
+    if (view === "spielplan") await page.getByRole("button", { name: "Suche und Rundenwahl" }).click();
     if (view === "meine") await page.getByRole("button", { name: "Spieler auswählen" }).click();
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations.map(v => `${view}: ${v.id}`)).toEqual([]);
   }
   await page.goto("/#spielplan");
   await page.locator('#planList [data-player="Luke Littler"]').first().click();
+  await page.hover("#playerFavorite"); // its pressed state once turned dark on dark under a mouse
+  // The sheet fades in; its colors only count once it stands still.
+  await page.evaluate(() => Promise.all(document.querySelector("#player").getAnimations({ subtree: true }).map(a => a.finished)));
   const result = await new AxeBuilder({ page }).include("#player").analyze();
   expect(result.violations.map(v => v.id)).toEqual([]);
 });

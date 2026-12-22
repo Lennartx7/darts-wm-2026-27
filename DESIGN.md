@@ -30,6 +30,8 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 - Four views with hash routing: `#heute`, `#spielplan`, `#turnier`, `#meine`.
 - A match row reads: time and round, players (favorites marked with a star), set strip. Open matches hide the strip.
 - Only "Live" gets a badge. Finished matches show the score and the winner in bold; no "Beendet" labels.
+- The schedule keeps one bar at the top of the page: title, "Meine Spieler", search (closed by default) and the day strip. One card per day, the round under each time, no highlight notes. It opens at the next match day.
+- The bracket starts at round three and draws names on lines. Below 960 px it shows one quarter or the finals, above that the whole tree. `.slot` in `app.css` places every line through `--y`; there are no positions in JavaScript.
 - No side stripes, nested cards, gradients or glass effects. Space and type carry hierarchy.
 
 ## Interaction
@@ -40,7 +42,9 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 - `:hover` rules live in one block for devices that can hover; every control also has an `:active` state. Press feedback changes color at once, without motion.
 - The player profile is a native `<dialog>` with `showModal()`, Escape closes it and focus returns to the trigger. Below 720 px it can also be swiped down (`site/js/sheet.js`).
 - The app starts with the results of the last visit (`localStorage`) and only rewrites a list when its content changed.
-- Each view keeps its scroll position; tapping the current tab goes to the top.
+- Each view keeps its scroll position; tapping the current tab goes to the top, in the schedule to today. On a new day the schedule opens at that day again.
+- Tapping a name in the bracket marks the way to the final in green and lists the possible opponents in the dark panel; tapping again clears it. A slot with two possible players moves from the first to the second to nobody.
+- Closing the search in the schedule clears it, so no hidden filter shortens the list.
 - Status messages use `aria-live="polite"`; the toast offers an undo where an action replaces data.
 - `prefers-reduced-motion` turns off transitions.
 - Safe-area insets keep the bottom bar clear of the home indicator.
@@ -50,6 +54,8 @@ Type: Barlow Condensed 600/700 (self-hosted woff2, OFL) for headings, times and 
 - Text always names the state; color only supports it.
 - Confirmed players and results come from the feed. Possible opponents read "X oder Y" or "Sieger vom <date>, <time> Uhr".
 - From round three on, a match without a published start time shows the days its round still has free and "Uhrzeit offen", never the planned slot from `schedule.json`. It is left out of the calendar export, and the next round names it "Sieger aus dem Achtelfinale".
+- In the bracket a marked name in a later round is a possibility, not a result; screen readers hear "möglich". Winners who reached a round stand there in ink, losers in muted text, each with their sets.
+- Bracket names are surnames, with the initial or the full name where two players share one, and the seed in brackets in round three.
 - Times are scheduled start times in Europe/Berlin and may slip.
 - The results line names the last Darts1 check. Older than 90 minutes, it says the automatic check is stuck; a failed refresh says so and keeps the last results.
 

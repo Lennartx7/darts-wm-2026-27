@@ -17,6 +17,7 @@
   {"round": 6, "name": "Halbfinale", "bestOf": 11, "matches": 2},
   {"round": 7, "name": "Finale", "bestOf": 13, "matches": 1}
  ],
+ "seeds": ["Luke Littler", "Gian van Veen", "Gerwyn Price", "Luke Humphries", "Jonny Clayton", "Michael van Gerwen", "Ross Smith", "James Wade", "Nathan Aspinall", "Stephen Bunting", "Wessel Nijman", "Martin Schindler", "Josh Rock", "Ryan Searle", "Danny Noppert", "Chris Dobey", "Kevin Doets", "Gary Anderson", "Luke Woodhouse", "Jermaine Wattimena", "Krzysztof Ratajski", "Damon Heta", "Dirk van Duijvenbode", "Rob Cross", "Cameron Menzies", "Niels Zonneveld", "Ryan Joyce", "Andrew Gilding", "William O'Connor", "Niko Springer", "Daryl Gurney", "Joe Cullen"],
  "defaultFavorites": ["Luke Littler", "Gian van Veen", "Luke Humphries", "Michael van Gerwen", "Gerwyn Price", "Stephen Bunting", "Martin Schindler", "Gary Anderson", "Niko Springer", "Ricardo Pietreczko", "Justin Hood", "Gabriel Clemens", "Max Hopp", "Lukas Wenig", "Leon Weber", "Daniel Klose", "Paul Krohne", "Ricky Evans"],
  "matches": [
   {"id": "r1-01", "round": 1, "slot": 2, "date": "2026-12-11", "time": "20:15", "a": "Joe Cullen", "b": "Tommy Morris", "highlight": true, "note": "Eröffnungsspiel. Tommy Morris stand zuletzt im Halbfinale der Players Championship Finals."},

@@ -7,8 +7,8 @@ Die App zeigt den Spielplan der PDC-Darts-WM 2026/27 im Ally Pally, führt den T
 ## Was die App kann
 
 - Heute: Spiele des Tages nach Nachmittags- und Abendsession, dazu das nächste Spiel eines Favoriten mit Countdown.
-- Spielplan: alle 127 Spiele von der 1. Runde bis zum Finale am 3. Januar, durchsuchbar und nach Runde, Favoriten, Highlights oder offenen Spielen filterbar.
-- Turnierbaum: jede Runde als Paarungsliste. Steht ein Gegner noch nicht fest, nennt die App beide möglichen Spieler oder das Spiel, aus dem der Sieger kommt.
+- Spielplan: alle 127 Spiele von der 1. Runde bis zum Finale am 3. Januar, geöffnet beim heutigen Tag. Die Tagesleiste oben springt zu jedem Spieltag, „Meine Spieler“ blendet alle anderen aus, und hinter der Lupe liegen Suche und Rundenwahl.
+- Turnierbaum: ab der 3. Runde je ein Viertel auf einen Blick, dazu Halbfinale und Finale, auf dem Laptop alles zusammen. Ein Tipp auf einen Namen markiert den Weg ins Finale und nennt die möglichen Gegner je Runde.
 - Spielerprofil: Weg durch das Turnier, nächstes Spiel und, falls ausgeschieden, die Runde, in der Schluss war.
 - Meine: Favoriten auswählen, Kalenderdatei mit Erinnerung laden, App installieren.
 
@@ -20,7 +20,7 @@ Auf dem iPhone oder iPad wird die Adresse in Safari geöffnet und über Teilen u
 
 ## Daten
 
-- `site/data/schedule.json` enthält den Spielplan mit allen Anwurfzeiten laut Darts1, die Rundenformate und die Highlights. Ab der 3. Runde stehen dort nur Zeiten, da die Spieler erst aus den Ergebnissen folgen.
+- `site/data/schedule.json` enthält den Spielplan mit allen Anwurfzeiten laut Darts1, die Rundenformate, die 32 Setzplätze und die Highlights. Ab der 3. Runde stehen dort nur Zeiten, da die Spieler erst aus den Ergebnissen folgen.
 - `site/data/results.json` ist der Ergebnisfeed. Er bildet den kompletten Turnierbaum von Darts1 ab und wird von `scripts/refresh_results.py` erzeugt.
 - Das Skript prüft jede Zeile gegen den Spielplan: Spieler müssen zum Baum passen, Sieger müssen weiterkommen und Satzstände müssen zum Format der Runde passen. Schlägt eine Prüfung fehl, bricht es ab und lässt den letzten gültigen Feed stehen.
 - Hat sich nichts geändert, schreibt das Skript den Feed höchstens einmal pro Stunde neu, damit `checkedAt` sichtbar bleibt, ohne alle fünf Minuten einen Commit zu erzeugen.
