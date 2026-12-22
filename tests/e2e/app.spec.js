@@ -158,6 +158,66 @@ const late = (round, last) => ({ contentType: "application/json", body: JSON.str
 const slot = (page, id) => page.locator(`[data-slot="${id}"]`);
 const parts = page => page.locator(".tree-part:visible");
 
+// The evening of December 22: the afternoon is played, `last` sets the evening. Round two has its real times here.
+const FEED_20 = readFileSync(path.join(__dirname, "../fixtures/results-2026-12-20.json"), "utf8");
+const AFTERNOON = [17, 21, 18, 22].map(slot => ({ round: 2, slot, status: "finished", sa: 3, sb: 1 }));
+const evening = last => {
+  const feed = playedUntil(JSON.parse(FEED_20), 1, [...AFTERNOON, ...last]);
+  for (const { slot } of AFTERNOON) feed.rounds[1][slot].winner = feed.rounds[1][slot].a;
+  return { contentType: "application/json", body: JSON.stringify(feed) };
+};
+
+test("the live match stands on top, whoever plays", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-22T20:40:00+01:00"));
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Gian van Veen"])));
+  await page.route("**/data/results.json", route => route.fulfill(evening([{ round: 2, slot: 23, status: "live", sa: 1, sb: 0 }])));
+  await page.goto("/");
+  const live = page.locator("#todayLive");
+  await expect(live.locator(".session-head")).toContainText("Läuft gerade");
+  await expect(live.locator(".match")).toHaveCount(1);
+  await expect(live).toContainText("Dirk van Duijvenbode");
+  await expect(live).toBeInViewport({ ratio: 1 });
+  await expect(page.locator(".spotlight")).toContainText("Gian van Veen");
+  const result = await new AxeBuilder({ page }).analyze();
+  expect(result.violations.map(v => v.id)).toEqual([]);
+});
+
+test("a favorite's live match moves up and the spotlight names the one after it", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-22T22:40:00+01:00"));
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Gian van Veen"])));
+  await page.route("**/data/results.json", route => route.fulfill(evening([{ round: 2, slot: 16, status: "live", sa: 1, sb: 0 }])));
+  await page.goto("/");
+  await expect(page.locator("#todayLive")).toContainText("Gian van Veen");
+  await expect(page.locator(".spotlight-when")).toHaveText("27. bis 29. Dezember, Uhrzeit offen");
+});
+
+test("an old feed does not call last night's match live", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-23T08:00:00+01:00"));
+  await page.route("**/data/results.json", route => route.fulfill(evening([{ round: 2, slot: 20, status: "live", sa: 1, sb: 0 }])));
+  await page.goto("/");
+  await expect(page.locator("#todayList .match").first()).toBeVisible();
+  await expect(page.locator("#todayLive")).toBeEmpty();
+});
+
+test("the finished afternoon folds up and stays open once tapped", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-22T20:40:00+01:00"));
+  let sets = 0;
+  await page.route("**/data/results.json", route => route.fulfill(evening([{ round: 2, slot: 23, status: "live", sa: sets, sb: 0 }])));
+  await page.goto("/");
+  const fold = page.locator("#todayList summary");
+  await expect(fold).toHaveText("Nachmittag 4 Ergebnisse");
+  await expect(page.locator("#todayList .match:visible")).toHaveCount(4);
+  await fold.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#todayList .match:visible")).toHaveCount(8);
+  // A new score redraws the list without closing it or losing the focus.
+  sets = 2;
+  await page.evaluate(() => document.querySelector("#refreshResults").click());
+  await expect(page.locator("#todayLive .side-sets").first()).toContainText("2");
+  await expect(page.locator("#todayList .match:visible")).toHaveCount(8);
+  await expect(fold).toBeFocused();
+});
+
 test("the bracket marks the way of a tapped player to the final", async ({ page }) => {
   await page.route("**/data/results.json", route => route.fulfill(late(2)));
   await page.goto("/#turnier");

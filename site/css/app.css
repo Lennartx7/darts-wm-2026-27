@@ -237,6 +237,21 @@ main:focus { outline: none; }
 .session-head p { font-size: .875rem; color: var(--muted); }
 .session-head strong { color: var(--ink); margin-right: 4px; }
 #todayList .session { margin-top: 14px; }
+#todayLive .session { margin: 0 0 14px; }
+#todayLive .session-head strong { font: 700 1.25rem/1.1 var(--display); }
+
+summary.session-head {
+  display: flex; align-items: center; gap: 6px; min-height: 48px;
+  border-bottom: 0; cursor: pointer; list-style: none; font-size: .875rem; color: var(--muted);
+}
+summary.session-head::-webkit-details-marker { display: none; }
+summary.session-head::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+[open] > summary.session-head { border-bottom: 1px solid var(--line); }
+[open] > summary.session-head::after { margin-top: 5px; transform: rotate(225deg); }
+summary.session-head:focus-visible { outline-offset: -3px; }
 
 /* ---------- match row ---------- */
 
@@ -526,7 +541,7 @@ span.slot-name, .is-loser .slot-name, .is-pair .slot-name { color: var(--muted);
 .slot-name:active, .way-profile:active { text-decoration: underline; }
 .seen-toggle:active, .chip:active { border-color: var(--green); }
 .player-link:active { text-decoration-color: currentColor; }
-.bottombar a:active, .option:active { background: var(--paper); }
+.bottombar a:active, .option:active, summary.session-head:active {background: var(--paper); }
 
 /* ---------- wider screens ---------- */
 

@@ -44,7 +44,7 @@ let feedInfo = { state: 'loading', fetchedAt: null };
 let favorites = [];
 let marks = {};
 let installPrompt = null;
-const ui = { view: 'heute', mine: false, query: '', round: 'all', day: null, part: null, way: null, editor: false, editorQuery: '', treeQuery: '' };
+const ui = { view: 'heute', mine: false, query: '', round: 'all', day: null, part: null, way: null, editor: false, editorQuery: '', treeQuery: '', unfolded: new Set() };
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
@@ -165,12 +165,23 @@ function groupBySession(list) {
 
 const dayTitle = days => days.length === 1 ? dayName(days[0]) : daySpan(days);
 
+const sessionRows = matches => matches.map(m => matchRow(m, { context: matches.some(x => x.round !== m.round) ? 'round' : 'none' })).join('');
+
+// A finished session behind one line. Which ones are open lives in ui.unfolded, so a refresh keeps them.
+function foldedSession(group) {
+  const count = group.matches.length === 1 ? '1 Ergebnis' : `${group.matches.length} Ergebnisse`;
+  return `<details class="session">
+    <summary class="session-head" data-fold="${esc(group.key)}"><strong>${esc(group.name)}</strong> <span>${count}</span></summary>
+    ${sessionRows(group.matches)}
+  </details>`;
+}
+
 function sessionBlock(group, { withDate }) {
   const rounds = [...new Set(group.matches.map(m => m.roundName))].join(' und ');
   const bestOf = [...new Set(group.matches.map(m => m.bestOf))].map(n => `Best of ${n} Sets`).join(', ');
   return `<section class="session" aria-label="${esc(`${dayTitle(group.days)}, ${group.name}`)}">
     <header class="session-head">${withDate ? `<h3>${esc(dayTitle(group.days))}</h3>` : ''}<p><strong>${esc(group.name)}</strong> <span>${esc(rounds)}, ${esc(bestOf)}</span></p></header>
-    ${group.matches.map(m => matchRow(m, { context: group.matches.some(x => x.round !== m.round) ? 'round' : 'none' })).join('')}
+    ${sessionRows(group.matches)}
   </section>`;
 }
 
@@ -178,7 +189,6 @@ function sessionBlock(group, { withDate }) {
 
 function relativeStart(match, now) {
   const minutes = Math.round((match.start - now) / 60e3);
-  if (match.status === 'live') return 'Läuft gerade';
   if (match.timeOpen) return `${daySpan(match.days)}, Uhrzeit offen`;
   if (minutes <= 0) return 'Sollte jetzt beginnen';
   if (minutes < 60) return `In ${minutes} Min.`;
@@ -208,9 +218,10 @@ function renderToday(now = new Date()) {
     lead = final.winner ? `${final.winner} ist Weltmeister.` : 'Das Finale ist gespielt.';
   }
 
-  const upcoming = tournament.matches
-    .filter(m => m.status !== 'finished' && favoriteRelevance(m, favorites) && m.start.getTime() + 4 * 3600e3 > now.getTime())
-    .slice(0, 3);
+  // An old feed can still call last night's match live; four hours after its start it no longer counts.
+  const current = tournament.matches.filter(m => m.status !== 'finished' && m.start.getTime() + 4 * 3600e3 > now.getTime());
+  const live = current.filter(m => m.status === 'live');
+  const upcoming = current.filter(m => m.status === 'open' && favoriteRelevance(m, favorites)).slice(0, 3);
   const next = upcoming[0];
   const spotlight = next
     ? `<section class="spotlight" aria-labelledby="spotlight-title">
@@ -224,8 +235,15 @@ function renderToday(now = new Date()) {
   const list = shownDay ? tournament.matches.filter(m => mayPlayOn(m, shownDay)) : [final];
   $('#todayTitle').textContent = heading;
   $('#todayLead').textContent = lead;
-  paint('#todaySpotlight', spotlight);
-  paint('#todayList', groupBySession(list).map(g => sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join(''));
+  paint('#todayLive', live.length ? sessionBlock({ days: [today], name: 'Läuft gerade', matches: live }, { withDate: false }) : '');
+  // While a favorite plays the final there is no next match left to announce.
+  paint('#todaySpotlight', !next && live.some(m => favoriteRelevance(m, favorites)) ? '' : spotlight);
+  // A finished session folds up once another one follows it, so the evening needs no scrolling.
+  const groups = groupBySession(list);
+  paint('#todayList', groups.map((g, index) => g.date && index < groups.length - 1 && g.matches.every(m => m.status === 'finished')
+    ? foldedSession(g)
+    : sessionBlock(g, { withDate: dayIndex < 0 || !g.date })).join(''));
+  for (const summary of $$('#todayList [data-fold]')) summary.parentElement.open = ui.unfolded.has(summary.dataset.fold);
 }
 
 /* ---------- schedule ---------- */
@@ -521,7 +539,7 @@ function renderDataStatus() {
   if (el.textContent !== text) el.textContent = text;
 }
 
-const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-slot], [data-jump], [data-reset-filters]';
+const FOCUSABLE_IN_LIST = '[data-seen], [data-player], [data-slot], [data-jump], [data-fold], [data-reset-filters]';
 
 // Lists are rebuilt with innerHTML; put keyboard focus back on the same control in the new markup.
 // The same match can sit in the spotlight and in the list, so the n-th control with the same data wins.
@@ -529,8 +547,8 @@ function keepFocus(update) {
   const active = document.activeElement;
   const scope = $(`#view-${ui.view}`);
   if (!scope.contains(active) || !active.matches(FOCUSABLE_IN_LIST)) return update();
-  const { seen, player, slot, jump } = active.dataset;
-  const selector = seen ? `[data-seen="${CSS.escape(seen)}"]` : player ? `[data-player="${CSS.escape(player)}"]` : slot ? `[data-slot="${CSS.escape(slot)}"]` : jump ? `[data-jump="${CSS.escape(jump)}"]` : '[data-reset-filters]';
+  const key = ['seen', 'player', 'slot', 'jump', 'fold'].find(name => name in active.dataset);
+  const selector = key ? `[data-${key}="${CSS.escape(active.dataset[key])}"]` : '[data-reset-filters]';
   const index = [...scope.querySelectorAll(selector)].indexOf(active);
   update();
   if (!active.isConnected) scope.querySelectorAll(selector)[index]?.focus({ preventScroll: true });
@@ -769,6 +787,13 @@ function bindEvents() {
       applySearch();
     }
   });
+
+  // toggle does not bubble, hence the capture phase.
+  $('#todayList').addEventListener('toggle', event => {
+    const { fold } = event.target.querySelector('[data-fold]').dataset;
+    if (event.target.open) ui.unfolded.add(fold);
+    else ui.unfolded.delete(fold);
+  }, true);
 
   $('#search').addEventListener('input', event => { ui.query = event.target.value; applySearch(); });
   $('#roundFilter').addEventListener('change', event => { ui.round = event.target.value; applySearch(); });
