@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-22T16:19:59Z",
- "updatedAt": "2026-12-22T15:19:37Z",
+ "checkedAt": "2026-12-22T16:35:08Z",
+ "updatedAt": "2026-12-22T16:35:08Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -187,7 +187,7 @@
    {"a": "Krzysztof Ratajski", "b": "Christian Perez", "sa": 3, "sb": 1, "status": "finished", "winner": "Krzysztof Ratajski"},
    {"a": "Gian van Veen", "b": "Henry Coates", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Mensur Suljović", "sa": 3, "sb": 2, "status": "finished", "winner": "Daryl Gurney"},
-   {"a": "Danny Noppert", "b": "Justin Hood", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Danny Noppert", "b": "Justin Hood", "sa": 1, "sb": 3, "status": "finished", "winner": "Justin Hood"},
    {"a": "Gary Anderson", "b": "Michael Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Rob Owen", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Niels Zonneveld", "b": "Paolo Nebrida", "sa": 3, "sb": 2, "status": "finished", "winner": "Niels Zonneveld"},
@@ -212,7 +212,7 @@
    {"a": "Archie Self", "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Martin Schindler", "b": "Krzysztof Ratajski", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Daryl Gurney", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Justin Hood", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Niels Zonneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
