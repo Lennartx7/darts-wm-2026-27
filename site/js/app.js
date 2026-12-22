@@ -9,6 +9,7 @@ import { swipeToClose } from './sheet.js';
 const KEYS = {
   favorites: 'darts-wm-2027-favorites-v1',
   state: 'darts-wm-2027-state-v2',
+  results: 'darts-wm-2027-results-v1',
 };
 const VIEWS = ['heute', 'spielplan', 'turnier', 'meine'];
 const RESULTS_INTERVAL = 2 * 60e3;
@@ -460,6 +461,7 @@ async function loadResults({ manual = false } = {}) {
     // An older request that answers late must not overwrite a newer feed.
     if (request !== resultsRequest) return;
     results = data;
+    store.write(KEYS.results, data);
     feedInfo = { state: response.headers.get('X-Darts-Data-Source') === 'cache' ? 'cache' : 'network', fetchedAt: new Date() };
     tournament = createTournament(schedule, results);
   } catch {
@@ -475,14 +477,10 @@ async function loadResults({ manual = false } = {}) {
   if (manual) toast(feedInfo.state === 'error' ? 'Ergebnisse gerade nicht erreichbar.' : 'Ergebnisse sind aktuell.');
 }
 
-// The service worker keeps the last feed it loaded.
-async function lastResults() {
-  try {
-    const data = await (await caches.match('data/results.json'))?.json();
-    return data?.status === 'ok' && Array.isArray(data.rounds) ? data : null;
-  } catch {
-    return null;
-  }
+// The feed of the last visit, shown until the network answers.
+function lastResults() {
+  const data = store.read(KEYS.results, null);
+  return data?.status === 'ok' && Array.isArray(data.rounds) ? data : null;
 }
 
 async function loadSchedule() {
@@ -670,7 +668,7 @@ async function start() {
     $('#view-heute').hidden = true;
     return;
   }
-  results = await lastResults();
+  results = lastResults();
   tournament = createTournament(schedule, results);
   loadPersonal();
   fillRoundControls();

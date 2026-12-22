@@ -13,10 +13,7 @@ test.beforeEach(async ({ page }) => {
 
 test("starts with the last loaded results while new ones are on their way", async ({ page }) => {
   await page.goto("/#spielplan");
-  await page.evaluate(async feed => {
-    const cache = await caches.open("darts-wm-app-test");
-    await cache.put("data/results.json", new Response(feed, { headers: { "Content-Type": "application/json" } }));
-  }, FEED);
+  await expect(page.locator("#dataStatus")).toContainText("zuletzt geprüft");
   let answer;
   const held = new Promise(resolve => { answer = resolve; });
   await page.route("**/data/results.json", async route => { await held; await feedRoute(route); });
