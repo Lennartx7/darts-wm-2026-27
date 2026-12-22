@@ -76,14 +76,22 @@
 
     <section class="view" id="view-turnier" aria-labelledby="bracketHeading" hidden>
       <header class="view-head">
-        <h2 id="bracketHeading" tabindex="-1">Turnierbaum</h2>
+        <div class="tree-head">
+          <h2 id="bracketHeading" tabindex="-1">Turnierbaum</h2>
+          <label class="field field-search">
+            <span class="vh">Spieler im Turnierbaum suchen</span>
+            <input id="treeSearch" type="search" placeholder="Spieler suchen" autocomplete="off" spellcheck="false" enterkeyhint="go">
+          </label>
+        </div>
+        <p>Der Baum beginnt mit der 3. Runde. Die Spiele davor stehen im <a href="#spielplan">Spielplan</a>.</p>
       </header>
+      <div class="tree-results" id="treeResults" hidden></div>
+      <div class="tree-favorites" id="treeFavorites" role="group" aria-label="Zu einem Favoriten springen"></div>
       <div class="tree-tabs" id="treeTabs" role="group" aria-label="Teil des Turnierbaums wählen"></div>
       <div class="tree-layout">
         <div class="tree" id="tree"></div>
         <section class="way" id="way" aria-label="Weg ins Finale" aria-live="polite"></section>
       </div>
-      <p class="note tree-note">Der Baum beginnt mit der 3. Runde. Die Ergebnisse davor stehen im <a href="#spielplan">Spielplan</a>.</p>
       <section class="panel" aria-labelledby="formatTitle">
         <h3 id="formatTitle">Spielmodus je Runde</h3>
         <table class="format-table">

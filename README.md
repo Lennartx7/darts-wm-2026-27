@@ -8,7 +8,7 @@ Die App zeigt den Spielplan der PDC-Darts-WM 2026/27 im Ally Pally, führt den T
 
 - Heute: Spiele des Tages nach Nachmittags- und Abendsession, dazu das nächste Spiel eines Favoriten mit Countdown.
 - Spielplan: alle 127 Spiele von der 1. Runde bis zum Finale am 3. Januar, geöffnet beim heutigen Tag. Die Tagesleiste oben springt zu jedem Spieltag, „Meine Spieler“ blendet alle anderen aus, und hinter der Lupe liegen Suche und Rundenwahl.
-- Turnierbaum: ab der 3. Runde je ein Viertel auf einen Blick, dazu Halbfinale und Finale, auf dem Laptop alles zusammen. Ein Tipp auf einen Namen markiert den Weg ins Finale und nennt die möglichen Gegner je Runde.
+- Turnierbaum: ab der 3. Runde je ein Viertel auf einen Blick, dazu Halbfinale und Finale, auf dem Laptop alles zusammen. Die Suche und die Favoriten darüber springen direkt zum Platz eines Spielers. Ein Tipp auf einen Namen markiert den Weg ins Finale und nennt die möglichen Gegner je Runde.
 - Spielerprofil: Weg durch das Turnier, nächstes Spiel und, falls ausgeschieden, die Runde, in der Schluss war.
 - Meine: Favoriten auswählen, Kalenderdatei mit Erinnerung laden, App installieren.
 

@@ -186,18 +186,59 @@ test("the bracket switches between quarters on a phone and shows everything on a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/data/results.json", route => route.fulfill(late(2)));
   await page.goto("/#turnier");
-  await expect(page.locator("#treeTabs button")).toHaveText(["Littler", "Humphries", "van Veen", "Price", "Finale"]);
+  await expect(page.locator("#treeTabs button")).toHaveText([/^1\. Viertel\s*Littler/, /^2\. Viertel\s*Humphries/, /^3\. Viertel\s*van Veen/, /^4\. Viertel\s*Price/, /^Finale/]);
   await expect(parts(page)).toHaveCount(1);
-  await page.getByRole("button", { name: "van Veen", exact: true }).click();
-  await expect(parts(page)).toHaveAccessibleName("Viertel Gian van Veen");
+  await page.getByRole("button", { name: "3. Viertel" }).click();
+  await expect(parts(page)).toHaveAccessibleName("3. Viertel");
   await expect(page.locator("#way h3")).toHaveText("Gian van Veen: Weg ins Finale");
-  await page.getByRole("button", { name: "Finale", exact: true }).click();
+  await page.locator("#treeTabs button").last().click();
   await expect(parts(page).locator("h3")).toHaveText(["Halbfinale", "Finale", "Weltmeister"]);
-  await expect(parts(page)).toContainText("Viertel Littler");
+  await expect(parts(page)).toContainText("1. Viertel");
 
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(parts(page)).toHaveCount(5);
   await expect(page.locator("#treeTabs")).toBeHidden();
+  await expect(page.locator(".tree-title:visible")).toHaveText(["1. Viertel", "2. Viertel", "3. Viertel", "4. Viertel", "Halbfinale und Finale"]);
+});
+
+test("the bracket search jumps to a player's slot in another quarter", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill(late(2)));
+  await page.goto("/#turnier");
+  const search = page.getByLabel("Spieler im Turnierbaum suchen");
+  await search.fill("van veen");
+  await expect(page.locator("#treeResults button")).toHaveText(/Gian van Veen\s*3\. Viertel/);
+  await search.press("Enter");
+  await expect(page.locator("#way h3")).toHaveText("Gian van Veen: Weg ins Finale");
+  const chosen = page.locator('.tree-part[data-part="2"] .tree-col:first-of-type .is-way [data-slot]');
+  await expect(chosen).toBeFocused();
+  await expect(chosen).toBeInViewport();
+  await expect(search).toHaveValue("");
+  await expect(page.locator("#treeResults")).toBeHidden();
+
+  await search.fill("zzz");
+  await expect(page.locator("#treeResults")).toHaveText("Kein Spieler mit diesem Namen.");
+});
+
+test("the bracket names players who went out before it begins", async ({ page }) => {
+  await page.route("**/data/results.json", route => route.fulfill(late(2)));
+  await page.goto("/#turnier");
+  await expect(page.locator("#treeFavorites .is-out").first()).toHaveText(/ausgeschieden$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.getByLabel("Spieler im Turnierbaum suchen").fill("tommy morris");
+  await expect(page.locator("#treeResults button")).toHaveText(/Tommy Morris\s*in der 1\. Runde ausgeschieden/);
+  await page.locator("#treeResults button").click();
+  await expect(page.getByRole("dialog", { name: "Tommy Morris" })).toBeVisible();
+});
+
+test("a favorite above the bracket jumps to its slot", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("darts-wm-2027-favorites-v1", JSON.stringify(["Gian van Veen", "Luke Humphries"])));
+  await page.route("**/data/results.json", route => route.fulfill(late(2)));
+  await page.goto("/#turnier");
+  await expect(page.locator("#treeFavorites button")).toHaveText(["Humphries", "van Veen"]);
+  await page.locator("#treeFavorites button").first().click();
+  await expect(page.locator("#way h3")).toHaveText("Luke Humphries: Weg ins Finale");
+  await expect(page.locator("#treeFavorites button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.tree-part[data-part="1"]')).toBeVisible();
 });
 
 test("the bracket shows scores, live matches and where a player went out", async ({ page }) => {
@@ -215,6 +256,7 @@ test("two possible players share a slot and can both be chosen", async ({ page }
   await page.route("**/data/results.json", route => route.fulfill(late(1)));
   await page.goto("/#turnier");
   await expect(slot(page, "3-0")).toHaveText("Littler oder Kuivenhoven");
+  await expect(page.locator(".tree-pairs:visible").first()).toHaveText("Zwei Namen auf einem Platz spielen noch gegeneinander.");
   await expect(page.locator("#way h3")).toHaveText("Luke Littler: Weg ins Finale");
   await slot(page, "3-0").click();
   await expect(page.locator("#way h3")).toHaveText("Maik Kuivenhoven: Weg ins Finale");
@@ -417,6 +459,7 @@ test("passes axe checks in every view and in the player sheet", async ({ page })
     await expect(page.locator(`#view-${view}`)).toBeVisible();
     if (view === "spielplan") await page.getByRole("button", { name: "Suche und Rundenwahl" }).click();
     if (view === "meine") await page.getByRole("button", { name: "Spieler auswählen" }).click();
+    if (view === "turnier") await page.getByLabel("Spieler im Turnierbaum suchen").fill("luke");
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations.map(v => `${view}: ${v.id}`)).toEqual([]);
   }
