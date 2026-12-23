@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-23T13:03:01Z",
- "updatedAt": "2026-12-22T22:57:44Z",
+ "checkedAt": "2026-12-23T13:38:31Z",
+ "updatedAt": "2026-12-23T13:38:31Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -194,7 +194,7 @@
    {"a": "Stephen Bunting", "b": "Lukas Wenig", "sa": 3, "sb": 0, "status": "finished", "winner": "Stephen Bunting"},
    {"a": "Dirk van Duijvenbode", "b": "Raymond van Barneveld", "sa": 1, "sb": 3, "status": "finished", "winner": "Raymond van Barneveld"},
    {"a": "Raymond Smith", "b": "Alan Soutar", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Niko Springer", "b": "Ryuta Arihara", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Niko Springer", "b": "Ryuta Arihara", "sa": 3, "sb": 1, "status": "finished", "winner": "Niko Springer"},
    {"a": "Ryan Searle", "b": "Cam Crabtree", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Woodhouse", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Michael van Gerwen", "b": "Keane Barry", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -215,7 +215,7 @@
    {"a": "Justin Hood", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Niels Zonneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Niko Springer", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
