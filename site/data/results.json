@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-23T20:51:10Z",
- "updatedAt": "2026-12-23T20:51:10Z",
+ "checkedAt": "2026-12-23T21:41:24Z",
+ "updatedAt": "2026-12-23T21:41:24Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -197,7 +197,7 @@
    {"a": "Niko Springer", "b": "Ryuta Arihara", "sa": 3, "sb": 1, "status": "finished", "winner": "Niko Springer"},
    {"a": "Ryan Searle", "b": "Cam Crabtree", "sa": 1, "sb": 3, "status": "finished", "winner": "Cam Crabtree"},
    {"a": "Luke Woodhouse", "b": "Man Lok Leung", "sa": 2, "sb": 3, "status": "finished", "winner": "Man Lok Leung"},
-   {"a": "Michael van Gerwen", "b": "Keane Barry", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Michael van Gerwen", "b": "Keane Barry", "sa": 3, "sb": 1, "status": "finished", "winner": "Michael van Gerwen"},
    {"a": "Ryan Joyce", "b": "Nitin Kumar", "sa": 3, "sb": 0, "status": "finished", "winner": "Ryan Joyce"},
    {"a": "Wessel Nijman", "b": "Max Hopp", "sa": 0, "sb": 3, "status": "finished", "winner": "Max Hopp"},
    {"a": "Damon Heta", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
@@ -217,7 +217,7 @@
    {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Alan Soutar", "b": "Niko Springer", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cam Crabtree", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Michael van Gerwen", "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Max Hopp", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
