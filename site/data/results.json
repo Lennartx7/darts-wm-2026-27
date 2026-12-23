@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-23T22:51:44Z",
- "updatedAt": "2026-12-23T22:51:44Z",
+ "checkedAt": "2026-12-23T23:41:57Z",
+ "updatedAt": "2026-12-23T23:41:57Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -99,7 +99,13 @@
   {"round": 2, "slot": 28, "date": "2026-12-23", "time": "22:15"},
   {"round": 2, "slot": 29, "date": "2026-12-23", "time": "14:45"},
   {"round": 2, "slot": 30, "date": "2026-12-23", "time": "20:15"},
-  {"round": 2, "slot": 31, "date": "2026-12-23", "time": "23:15"}
+  {"round": 2, "slot": 31, "date": "2026-12-23", "time": "23:15"},
+  {"round": 3, "slot": 0, "date": "2026-12-27", "time": "23:15"},
+  {"round": 3, "slot": 1, "date": "2026-12-27", "time": "15:15"},
+  {"round": 3, "slot": 2, "date": "2026-12-27", "time": "21:45"},
+  {"round": 3, "slot": 3, "date": "2026-12-27", "time": "16:45"},
+  {"round": 3, "slot": 5, "date": "2026-12-27", "time": "13:45"},
+  {"round": 3, "slot": 7, "date": "2026-12-27", "time": "20:15"}
  ],
  "rounds": [
   [
