@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-27T21:35:21Z",
- "updatedAt": "2026-12-27T20:35:08Z",
+ "checkedAt": "2026-12-27T22:00:27Z",
+ "updatedAt": "2026-12-27T22:00:27Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -217,7 +217,7 @@
   [
    {"a": "Luke Littler", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Cor Dekker", "b": "Kevin Doets", "sa": 4, "sb": 1, "status": "finished", "winner": "Cor Dekker"},
-   {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 4, "sb": 2, "status": "finished", "winner": "Beau Greaves"},
    {"a": "Callan Rydz", "b": "Rob Cross", "sa": 0, "sb": 4, "status": "finished", "winner": "Rob Cross"},
    {"a": "Luke Humphries", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Jermaine Wattimena", "sa": 2, "sb": 4, "status": "finished", "winner": "Jermaine Wattimena"},
@@ -234,7 +234,7 @@
   ],
   [
    {"a": null, "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Beau Greaves", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
