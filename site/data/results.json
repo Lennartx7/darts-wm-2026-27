@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-27T23:00:42Z",
- "updatedAt": "2026-12-27T22:00:27Z",
+ "checkedAt": "2026-12-27T23:15:46Z",
+ "updatedAt": "2026-12-27T23:15:46Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -215,7 +215,7 @@
    {"a": "Damon Heta", "b": "Dave Chisnall", "sa": 1, "sb": 3, "status": "finished", "winner": "Dave Chisnall"}
   ],
   [
-   {"a": "Luke Littler", "b": "Scott Williams", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Littler", "b": "Scott Williams", "sa": 4, "sb": 2, "status": "finished", "winner": "Luke Littler"},
    {"a": "Cor Dekker", "b": "Kevin Doets", "sa": 4, "sb": 1, "status": "finished", "winner": "Cor Dekker"},
    {"a": "Beau Greaves", "b": "Jack Drayton", "sa": 4, "sb": 2, "status": "finished", "winner": "Beau Greaves"},
    {"a": "Callan Rydz", "b": "Rob Cross", "sa": 0, "sb": 4, "status": "finished", "winner": "Rob Cross"},
@@ -233,7 +233,7 @@
    {"a": "Max Hopp", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
-   {"a": null, "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Luke Littler", "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
