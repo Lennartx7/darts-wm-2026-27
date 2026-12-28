@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-28T13:21:08Z",
- "updatedAt": "2026-12-27T23:15:46Z",
+ "checkedAt": "2026-12-28T13:46:17Z",
+ "updatedAt": "2026-12-28T13:46:17Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -227,7 +227,7 @@
    {"a": "Justin Hood", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Niels Zonneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Alan Soutar", "b": "Niko Springer", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Alan Soutar", "b": "Niko Springer", "sa": 4, "sb": 1, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Cam Crabtree", "b": "Man Lok Leung", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Michael van Gerwen", "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Max Hopp", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
@@ -239,7 +239,7 @@
    {"a": null, "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Alan Soutar", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
