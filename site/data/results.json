@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-28T22:18:26Z",
- "updatedAt": "2026-12-28T21:18:10Z",
+ "checkedAt": "2026-12-28T22:48:35Z",
+ "updatedAt": "2026-12-28T22:48:35Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -223,7 +223,7 @@
    {"a": "Adam Gawlas", "b": "Jermaine Wattimena", "sa": 2, "sb": 4, "status": "finished", "winner": "Jermaine Wattimena"},
    {"a": "Archie Self", "b": "Andrew Gilding", "sa": 2, "sb": 4, "status": "finished", "winner": "Andrew Gilding"},
    {"a": "Martin Schindler", "b": "Krzysztof Ratajski", "sa": 4, "sb": 2, "status": "finished", "winner": "Martin Schindler"},
-   {"a": "Gian van Veen", "b": "Daryl Gurney", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gian van Veen", "b": "Daryl Gurney", "sa": 3, "sb": 4, "status": "finished", "winner": "Daryl Gurney"},
    {"a": "Justin Hood", "b": "Gary Anderson", "sa": 1, "sb": 4, "status": "finished", "winner": "Gary Anderson"},
    {"a": "Ross Smith", "b": "Niels Zonneveld", "sa": 4, "sb": 1, "status": "finished", "winner": "Ross Smith"},
    {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -237,7 +237,7 @@
    {"a": "Beau Greaves", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Daryl Gurney", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Alan Soutar", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
