@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-28T14:46:27Z",
- "updatedAt": "2026-12-28T13:46:17Z",
+ "checkedAt": "2026-12-28T15:11:33Z",
+ "updatedAt": "2026-12-28T15:11:33Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -221,7 +221,7 @@
    {"a": "Callan Rydz", "b": "Rob Cross", "sa": 0, "sb": 4, "status": "finished", "winner": "Rob Cross"},
    {"a": "Luke Humphries", "b": "Ritchie Edhouse", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Adam Gawlas", "b": "Jermaine Wattimena", "sa": 2, "sb": 4, "status": "finished", "winner": "Jermaine Wattimena"},
-   {"a": "Archie Self", "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Archie Self", "b": "Andrew Gilding", "sa": 2, "sb": 4, "status": "finished", "winner": "Andrew Gilding"},
    {"a": "Martin Schindler", "b": "Krzysztof Ratajski", "sa": 4, "sb": 2, "status": "finished", "winner": "Martin Schindler"},
    {"a": "Gian van Veen", "b": "Daryl Gurney", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Justin Hood", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -236,7 +236,7 @@
    {"a": "Luke Littler", "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Beau Greaves", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Andrew Gilding", "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Alan Soutar", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
