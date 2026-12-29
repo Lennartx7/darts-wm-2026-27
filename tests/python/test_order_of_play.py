@@ -1,4 +1,6 @@
 # Copyright (c) 2026 Lennartx7. Alle Rechte vorbehalten. Siehe LICENSE.
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -71,6 +73,22 @@ class OrderOfPlayTests(unittest.TestCase):
                 + row.format(98, flag("Luke Littler"), flag("Gerwyn Price")) + "\n==Draw==")
         self.assertEqual(refresh_results.extract_wikipedia_order(text),
                          [("2026-12-27", [None, ("Luke Littler", "Gerwyn Price")])])
+
+    def test_styled_row_separator_does_not_hide_a_match(self):
+        # 29.12.: the article marks the change from round three to four with a styled separator.
+        flag = "{{{{PDCFlag|{}|avg=}}}}".format
+        text = ("==Schedule==\ntitle=Tuesday, 29 December 2026}}\n|-\n| '''112''' || 3 || "
+                + flag("Michael van Gerwen") + " ||  || " + flag("Ryan Joyce")
+                + "\n|- style=\"border-top:2px solid #a2a9b1;\"\n| '''113''' || rowspan=\"2\" | 4 || "
+                + flag("Beau Greaves") + " ||  || " + flag("Rob Cross") + "\n|}\n==Draw==")
+        self.assertEqual(refresh_results.extract_wikipedia_order(text),
+                         [("2026-12-29", [("Michael van Gerwen", "Ryan Joyce"), ("Beau Greaves", "Rob Cross")])])
+
+    def test_day_with_a_missing_row_is_reported(self):
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            found = refresh_results.match_times([("2026-12-29", [None] * 5)], ROUNDS, SCHEDULE)
+        self.assertEqual(found, [])
+        self.assertIn("2026-12-29: 5 rows for 6 time slots", err.getvalue())
 
     def test_new_times_replace_whatever_held_their_slot(self):
         old = [{"round": 3, "slot": 0, "date": "2026-12-27", "time": "13:45"},

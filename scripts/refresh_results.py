@@ -222,7 +222,8 @@ def extract_wikipedia_order(wikitext: str) -> list[tuple[str, list[tuple[str, st
         block = section[head.end():following.start() if following else len(section)]
         day, month, year = int(head.group(1)), MONTHS[head.group(2)], int(head.group(3))
         pairs = []
-        for row in re.split(r"\n\|-", block):
+        # Split at the match numbers: the separators between rows can carry a style.
+        for row in re.split(r"\n(?=\|\s*'''\d+''')", block):
             if not re.match(r"\s*\|\s*'''\d+'''", row):
                 continue
             names = [wiki_name(flag) for flag in re.findall(r"\{\{\s*PDCFlag\s*\|[^{}]*\}\}", row)]
@@ -259,7 +260,10 @@ def match_times(order: list[tuple[str, list[tuple[str, str] | None]]], rounds: l
     for date, pairs in order:
         slots = sorted(timetable.get(date, []))
         found = [where.get(key(pair)) if pair else None for pair in pairs]
-        if len(pairs) != len(slots) or None in found and date in round_days[1] | round_days[2]:
+        if len(pairs) != len(slots):
+            print(f"::warning::Order of play {date}: {len(pairs)} rows for {len(slots)} time slots, day skipped.", file=sys.stderr)
+            continue
+        if None in found and date in round_days[1] | round_days[2]:
             continue
         times += [{"round": f[0], "slot": f[1], "date": date, "time": t}
                   for f, t in zip(found, slots) if f and date in round_days[f[0]]]
