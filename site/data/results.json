@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-29T16:34:22Z",
- "updatedAt": "2026-12-29T16:34:22Z",
+ "checkedAt": "2026-12-29T16:44:28Z",
+ "updatedAt": "2026-12-29T16:44:28Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -235,7 +235,7 @@
    {"a": "Gian van Veen", "b": "Daryl Gurney", "sa": 3, "sb": 4, "status": "finished", "winner": "Daryl Gurney"},
    {"a": "Justin Hood", "b": "Gary Anderson", "sa": 1, "sb": 4, "status": "finished", "winner": "Gary Anderson"},
    {"a": "Ross Smith", "b": "Niels Zonneveld", "sa": 4, "sb": 1, "status": "finished", "winner": "Ross Smith"},
-   {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Stephen Bunting", "b": "Raymond van Barneveld", "sa": 4, "sb": 1, "status": "finished", "winner": "Stephen Bunting"},
    {"a": "Alan Soutar", "b": "Niko Springer", "sa": 4, "sb": 1, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Cam Crabtree", "b": "Man Lok Leung", "sa": 4, "sb": 2, "status": "finished", "winner": "Cam Crabtree"},
    {"a": "Michael van Gerwen", "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -247,7 +247,7 @@
    {"a": "Luke Humphries", "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Ross Smith", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Ross Smith", "b": "Stephen Bunting", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Alan Soutar", "b": "Cam Crabtree", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
