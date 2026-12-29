@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-29T21:31:27Z",
- "updatedAt": "2026-12-29T20:31:05Z",
+ "checkedAt": "2026-12-29T21:51:36Z",
+ "updatedAt": "2026-12-29T21:51:36Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -243,7 +243,7 @@
   ],
   [
    {"a": "Luke Littler", "b": "Cor Dekker", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Beau Greaves", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Beau Greaves", "b": "Rob Cross", "sa": 2, "sb": 4, "status": "finished", "winner": "Rob Cross"},
    {"a": "Luke Humphries", "b": "Jermaine Wattimena", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Andrew Gilding", "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
@@ -252,7 +252,7 @@
    {"a": "Ryan Joyce", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": null, "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
