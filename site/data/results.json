@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2026-12-30T13:52:06Z",
- "updatedAt": "2026-12-30T06:49:54Z",
+ "checkedAt": "2026-12-30T14:07:13Z",
+ "updatedAt": "2026-12-30T14:07:13Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -251,14 +251,14 @@
    {"a": "Andrew Gilding", "b": "Martin Schindler", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Daryl Gurney", "b": "Gary Anderson", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Ross Smith", "b": "Stephen Bunting", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Alan Soutar", "b": "Cam Crabtree", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Alan Soutar", "b": "Cam Crabtree", "sa": 4, "sb": 3, "status": "finished", "winner": "Alan Soutar"},
    {"a": "Ryan Joyce", "b": "Dave Chisnall", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
    {"a": "Luke Littler", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
+   {"a": "Alan Soutar", "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
