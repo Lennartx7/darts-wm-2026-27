@@ -1,8 +1,8 @@
 {
  "status": "ok",
  "source": "https://www.darts1.de/dart-wm/dart-wm-ergebnisse.php",
- "checkedAt": "2027-01-01T15:14:45Z",
- "updatedAt": "2027-01-01T14:14:26Z",
+ "checkedAt": "2027-01-01T15:44:57Z",
+ "updatedAt": "2027-01-01T15:44:57Z",
  "times": [
   {"round": 1, "slot": 0, "date": "2026-12-11", "time": "22:15"},
   {"round": 1, "slot": 1, "date": "2026-12-12", "time": "20:15"},
@@ -260,12 +260,12 @@
   [
    {"a": "Luke Littler", "b": "Rob Cross", "sa": 0, "sb": 0, "status": "open", "winner": null},
    {"a": "Luke Humphries", "b": "Andrew Gilding", "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": "Gary Anderson", "b": "Ross Smith", "sa": 0, "sb": 0, "status": "open", "winner": null},
+   {"a": "Gary Anderson", "b": "Ross Smith", "sa": 2, "sb": 5, "status": "finished", "winner": "Ross Smith"},
    {"a": "Alan Soutar", "b": "Ryan Joyce", "sa": 1, "sb": 5, "status": "finished", "winner": "Ryan Joyce"}
   ],
   [
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null},
-   {"a": null, "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null}
+   {"a": "Ross Smith", "b": "Ryan Joyce", "sa": 0, "sb": 0, "status": "open", "winner": null}
   ],
   [
    {"a": null, "b": null, "sa": 0, "sb": 0, "status": "open", "winner": null}
